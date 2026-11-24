@@ -2344,6 +2344,120 @@
             ans: "Ans. 21.87",
             sol: "<b>Solution:</b><br>From Taylor's tool life equation \\(V_1 T_1^{n} = V_2 T_2^{n}\\):<br>\\[60(60)^{n} = 100(10)^{n} \\implies 6^{n} = \\frac{100}{60} = \\frac{5}{3} \\implies n = \\frac{\\ln(5/3)}{\\ln(6)} \\approx 0.2851\\]<br>For \\(V_3 = 80\\text{ m/min}\\):<br>\\[80 \\cdot T_3^{0.2851} = 60(60)^{0.2851} \\implies T_3 = 60\\left(\\frac{60}{80}\\right)^{\\frac{1}{0.2851}} = 60(0.75)^{3.5075} \\approx 21.87\\text{ min}\\]",
             image: null
+        },
+		{
+            year: "2024",
+            qno: 4,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Calculus",
+            text: "The value of the surface integral \\(\\iint_{S} z\\,dx\\,dy\\), where S is the external surface of the sphere \\(x^{2} + y^{2} + z^{2} = R^{2}\\), is",
+            options: ["\\(4\\pi R^{3}\\)", "\\(\\frac{4\\pi R^{3}}{3}\\)", "\\(0\\)", "\\(\\pi R^{3}\\)"],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>By the divergence theorem over the volume enclosed by the sphere \\(x^{2} + y^{2} + z^{2} = R^{2}\\):<br>\\[\\iint_{S} z\\,dx\\,dy = \\iiint_{V} \\frac{\\partial z}{\\partial z}\\,dV = \\iiint_{V} 1\\,dV = \\text{Volume of sphere} = \\frac{4}{3}\\pi R^{3}\\]",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 5,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Calculus",
+            text: "Let \\(f(\\cdot)\\) be a twice differentiable function from \\(\\mathbb{R}^{2} \\to \\mathbb{R}\\). If \\(p, x_0 \\in \\mathbb{R}^{2}\\) where \\(\\|p\\|\\) is sufficiently small (here, \\(\\|\\cdot\\|\\) is the Euclidean norm or distance function), then \\[f(x_0 + p) = f(x_0) + \\nabla f(x_0)^{T}p + \\frac{1}{2}p^{T}\\nabla^{2}f(\\psi)p\\] where \\(\\psi \\in \\mathbb{R}^{2}\\) is a point on the line segment joining \\(x_0\\) and \\(x_0 + p\\). If \\(x_0\\) is a strict local minimum of \\(f(x)\\), then which one of the following statements is TRUE?",
+            options: [
+                "\\(\\nabla f(x_0)^{T}p = 0\\) and \\(p^{T}\\nabla^{2}f(\\psi)p > 0\\)",
+                "\\(\\nabla f(x_0)^{T}p = 0\\) and \\(p^{T}\\nabla^{2}f(\\psi)p = 0\\)",
+                "\\(\\nabla f(x_0)^{T}p > 0\\) and \\(p^{T}\\nabla^{2}f(\\psi)p = 0\\)",
+                "\\(\\nabla f(x_0)^{T}p = 0\\) and \\(p^{T}\\nabla^{2}f(\\psi)p < 0\\)"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>At a strict local minimum \\(x_0\\) of a smooth function \\(f\\), the first-order necessary condition gives \\(\\nabla f(x_0) = 0\\) (so \\(\\nabla f(x_0)^{T}p = 0\\)), and the second-order sufficiency condition requires the Hessian to be positive definite, so \\(p^{T}\\nabla^{2}f(\\psi)p > 0\\) for small non-zero \\(p\\).",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 8,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Linear Algebra",
+            text: "Consider the system of linear equations:<br>\\[x + 2y + z = 5\\]<br>\\[2x + ay + 4z = 12\\]<br>\\[2x + 4y + 6z = b\\]<br>The values of \\(a\\) and \\(b\\) such that there exists a non-trivial null space and the system admits infinite solutions are",
+            options: [
+                "\\(a = 4,\\; b = 12\\)",
+                "\\(a = 8,\\; b = 12\\)",
+                "\\(a = 4,\\; b = 14\\)",
+                "\\(a = 8,\\; b = 14\\)"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>Applying row operations on the augmented matrix:<br>\\[\\begin{bmatrix} 1 & 2 & 1 & : & 5 \\\\ 2 & a & 4 & : & 12 \\\\ 2 & 4 & 6 & : & b \\end{bmatrix} \\xrightarrow{\\substack{R_2 - 2R_1 \\\\ R_3 - 2R_1}} \\begin{bmatrix} 1 & 2 & 1 & : & 5 \\\\ 0 & a - 4 & 2 & : & 2 \\\\ 0 & 0 & 4 & : & b - 10 \\end{bmatrix}\\]<br>For rank of coefficient matrix \\(\\rho(A) = 2\\) and rank of augmented matrix \\(\\rho([A|B]) = 2\\) (infinitely many solutions), we need \\(a - 4 = 0 \\implies a = 4\\) and consistency/proportionality with the pivot row giving \\(b = 14\\).",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 9,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Complex Variables",
+            text: "Let \\(f(z)\\) be an analytic function, where \\(z = x + iy\\). If the real part of \\(f(z)\\) is \\(\\cosh x \\cos y\\), and the imaginary part of \\(f(z)\\) is zero for \\(y = 0\\), then \\(f(z)\\) is",
+            options: [
+                "\\(\\cosh x \\exp(-iy)\\)",
+                "\\(\\cosh z \\exp z\\)",
+                "\\(\\cosh z \\cos y\\)",
+                "\\(\\cosh z\\)"
+            ],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>Given \\(u(x,y) = \\cosh x \\cos y\\):<br>\\[u_x = \\sinh x \\cos y, \\quad u_y = -\\cosh x \\sin y\\]<br>At \\(y = 0\\): \\(u_x(z, 0) = \\sinh z\\) and \\(u_y(z, 0) = 0\\).<br>By Milne-Thomson method:<br>\\[f(z) = \\int [u_x(z,0) - i\\,u_y(z,0)]\\,dz + C = \\int \\sinh z\\,dz + C = \\cosh z + C\\]<br>With the boundary condition at \\(y = 0\\) (real \\(z = x\\), imaginary part zero), \\(C = 0\\), giving \\(f(z) = \\cosh z\\).",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 18,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Numerical Methods",
+            text: "In order to numerically solve the ordinary differential equation \\[\\frac{dy}{dt} = -y\\] for \\(t > 0\\), with an initial condition \\(y(0) = 1\\), the following scheme is employed:<br>\\[\\frac{y_{n+1} - y_n}{\\Delta t} = \\frac{1}{2}(y_{n+1} + y_n)\\]<br>Here, \\(\\Delta t\\) is the time step and \\(y_n = y(n\\Delta t)\\) for \\(n = 0, 1, 2, \\dots\\). This numerical scheme will yield a solution with non-physical oscillations for \\(\\Delta t > h\\). The value of \\(h\\) is",
+            options: ["1", "\\(\\frac{3}{2}\\)", "\\(\\frac{1}{2}\\)", "2"],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>Rearranging for \\(y_{n+1}\\):<br>\\[y_{n+1}\\left(1 - \\frac{\\Delta t}{2}\\right) = y_n\\left(1 + \\frac{\\Delta t}{2}\\right) \\implies y_{n+1} = \\frac{2 + \\Delta t}{2 - \\Delta t} y_n\\]<br>The amplification factor changes sign (causing alternating sign oscillations) when the denominator becomes negative, i.e., \\(2 - \\Delta t < 0 \\implies \\Delta t > 2\\). Thus \\(h = 2\\).",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 30,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Probability and Statistics",
+            text: "Let X be a continuous random variable defined on \\([0, 1]\\) such that its probability density function \\(f(x) = 1\\) for \\(0 \\le x \\le 1\\) and \\(0\\) otherwise. Let \\(Y = \\log_e(X + 1)\\). Then the expected value of Y is _____ (rounded off to 2 decimal places).",
+            options: [],
+            ans: "Ans. 0.39",
+            sol: "<b>Solution:</b><br>Since \\(X \\sim \\text{Uniform}(0, 1)\\):<br>\\[E[Y] = \\int_{0}^{1} \\ln(x + 1)(1)\\,dx\\]<br>Let \\(t = x + 1\\):<br>\\[E[Y] = \\int_{1}^{2} \\ln t\\,dt = [t\\ln t - t]_{1}^{2} = (2\\ln 2 - 2) - (0 - 1) = 2\\ln 2 - 1 \\approx 1.3863 - 1 = 0.3863 \\approx 0.39\\]",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 31,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Linear Algebra",
+            text: "The matrix \\[\\begin{bmatrix} 1 & a \\\\ 8 & 3 \\end{bmatrix}\\] (where \\(a > 0\\)) has a negative eigenvalue if \\(a\\) is greater than",
+            options: ["\\(\\frac{1}{8}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{3}{8}\\)", "\\(\\frac{1}{5}\\)"],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>For a \\(2 \\times 2\\) matrix with positive trace (\\(\\text{tr}(A) = 1 + 3 = 4 > 0\\)), at least one eigenvalue is negative if and only if the determinant is negative (product of eigenvalues \\(\\lambda_1 \\lambda_2 < 0\\)):<br>\\[\\det(A) = (1)(3) - (a)(8) = 3 - 8a < 0 \\implies a > \\frac{3}{8}\\]",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 34,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Differential Equations",
+            text: "If \\(x(t)\\) satisfies the differential equation \\[t\\frac{dx}{dt} + (t - x) = 0\\] subject to the condition \\(x(1) = 0\\), then the value of \\(x(2)\\) is _____ (rounded off to 2 decimal places).",
+            options: [],
+            ans: "Ans. -1.39",
+            sol: "<b>Solution:</b><br>Rewrite in standard linear form:<br>\\[\\frac{dx}{dt} - \\frac{1}{t}x = -1\\]<br>Integrating factor: \\(\\text{IF} = \\exp\\left(-\\int \\frac{1}{t}\\,dt\\right) = e^{-\\ln t} = \\frac{1}{t}\\).<br>Multiplying through:<br>\\[\\frac{d}{dt}\\left(\\frac{x}{t}\\right) = -\\frac{1}{t} \\implies \\frac{x}{t} = -\\ln t + C\\]<br>Using \\(x(1) = 0 \\implies 0 = 0 + C \\implies C = 0\\), so \\(x(t) = -t\\ln t\\).<br>At \\(t = 2\\):<br>\\[x(2) = -2\\ln 2 \\approx -1.3863 \\approx -1.39\\]",
+            image: null
+        },
+        {
+            year: "2024",
+            qno: 53,
+            main: "Section 1: Engineering Mathematics",
+            sub: "Calculus",
+            text: "If the value of the double integral \\[\\int_{x=3}^{4} \\int_{y=1}^{2} \\frac{dy\\,dx}{(x + y)^{2}}\\] is \\(\\log_e(a/24)\\), then \\(a\\) is _____ (answer in integer).",
+            options: [],
+            ans: "Ans. 25",
+            sol: "<b>Solution:</b><br>Integrate with respect to \\(y\\) first:<br>\\[\\int_{y=1}^{2} (x + y)^{-2}\\,dy = \\left[ -(x + y)^{-1} \\right]_{y=1}^{y=2} = \\frac{1}{x + 1} - \\frac{1}{x + 2}\\]<br>Now integrate with respect to \\(x\\) from \\(3\\) to \\(4\\):<br>\\[\\int_{3}^{4} \\left(\\frac{1}{x + 1} - \\frac{1}{x + 2}\\right)dx = \\left[ \\ln\\left(\\frac{x + 1}{x + 2}\\right) \\right]_{3}^{4} = \\ln\\left(\\frac{5}{6}\\right) - \\ln\\left(\\frac{4}{5}\\right) = \\ln\\left(\\frac{25}{24}\\right)\\]<br>Comparing with \\(\\log_e(a/24)\\) gives \\(a = 25\\).",
+            image: null
         }
     ];
 
