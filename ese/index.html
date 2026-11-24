@@ -93,8 +93,8 @@
                 <select id="ese-year">
                     <option value="all" selected>All Years</option>
                     <option value="2026">ESE 2026</option>
-					<option value="2025">ESE 2025</option>
-					<option value="2024">ESE 2024</option>
+                    <option value="2025">ESE 2025</option>
+                    <option value="2024">ESE 2024</option>
                 </select>
             </div>
             
@@ -137,61 +137,48 @@
     // 1. DEFINITIONS & DATA
     // ==========================================
     
-    // Explicitly define all sections and subsections
+    // Explicitly define all ESE Mechanical Engineering sections and subsections
     const sectionMap = {
-        "General Aptitude": [
-            "Verbal Ability", 
-            "Numerical Ability", 
-            "Logical Reasoning"
-        ],
-        "Section 1: Engineering Mathematics": [
-            "Linear Algebra", 
-            "Calculus", 
-            "Differential Equations", 
-            "Complex Variables", 
-            "Probability and Statistics", 
-            "Numerical Methods"
-        ],
-        "Section 2: Applied Mechanics and Design": [
-            "Engineering Mechanics", 
-            "Mechanics of Materials", 
-            "Theory of Machines", 
-            "Vibrations", 
+        "Applied Mechanics and Design": [
+            "Engineering Mechanics",
+            "Strength of Materials",
+            "Theory of Machines",
             "Machine Design"
         ],
-        "Section 3: Fluid Mechanics and Thermal Sciences": [
-            "Fluid Mechanics", 
-            "Heat Transfer", 
-            "Thermodynamics", 
-            "Applications"
+        "Thermal and Fluid Engineering": [
+            "Thermodynamics",
+            "Fluid Mechanics",
+            "Fluid Machinery",
+            "Heat Transfer",
+            "Power Plant Engineering",
+            "IC Engines",
+            "Refrigeration & Air-conditioning",
+            "Renewable Source of Energy"
         ],
-        "Section 4: Materials, Manufacturing and Industrial Engineering": [
-            "Engineering Materials", 
-            "Casting, Forming and Joining Processes", 
-            "Machining and Machine Tool Operations", 
-            "Additive Manufacturing", 
-            "Metrology and Inspection", 
-            "Computer Aided Manufacturing and Automation", 
-            "Production Planning and Control", 
-            "Operations Research"
+        "Materials, Manufacturing and Industrial Engineering": [
+            "Material Science",
+            "Manufacturing Engineering",
+            "Industrial Engineering"
+        ],
+        "Mechatronics and Robotics": [
+            "Mechatronics",
+            "Robotics"
         ]
     };
 
-    // Sample Data covering General Aptitude (will be replaced by full script later)
+    // Sample Data (will be replaced by full script later)
     const questionData = [
         {
             year: "2026",
             qno: 1,
-            main: "General Aptitude",
-            sub: "Verbal Ability",
-            text: "'The team _______ more than 300 runs in 20 overs _______ rains. However, some players needed to improve their batting skills.' Choose the option with the correct sequence of words to fill the blanks.",
-            options: ["score; despite", "scoring; instead of", "scored; despite", "scoring; in spite of"],
-            ans: "Ans. (c)",
-            sol: "<b>Solution:</b><br>The sentence describes a completed past action by the team, requiring the past tense verb <b>'scored'</b>. The second blank requires a preposition that introduces a contrasting condition (playing well even though it rained), making <b>'despite'</b> the correct fit.<br><br>The completed sentence is: 'The team <b>scored</b> more than 300 runs in 20 overs <b>despite</b> rains.'",
+            main: "Thermal and Fluid Engineering",
+            sub: "Power Plant Engineering",
+            text: "Consider the following statements regarding location of cooling tower: 1. The tower site should be such that it allows unrestricted air flow to the tower. 2. Open space, as far as possible, should be allowed between the cooling tower louvers and nearby structures. 3. The tower should be located in such a way that the piping running to and from it is minimum. Which of the above statements are correct?",
+            options: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>All three site selection guidelines help ensure adequate airflow, prevent recirculation, and minimize piping losses.",
             image: null
-        },
-
-
+        }
     ];
 
     // ==========================================
@@ -213,7 +200,7 @@
         mainSelect.appendChild(opt);
         
         // Trigger population of sub-sections for the first item
-        if(!firstMainSet) {
+        if (!firstMainSet) {
             populateSubSections(main);
             firstMainSet = true;
         }
@@ -258,7 +245,6 @@
 
         // Sort by Q.No to ensure they appear in order
         filteredQs.sort((a, b) => a.qno - b.qno);
-
 
         filteredQs.forEach((q, index) => {
             // Build Options HTML
@@ -323,9 +309,9 @@
             MathJax.typesetPromise();
         }
     });
-    
-    
 </script>
 
 </body>
 </html>
+
+Whenever you're ready, we can start populating `questionData` for **ESE 2026** section by section!
