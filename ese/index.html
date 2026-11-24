@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESE Mechanical Engineering PYQ | D. Kiran Prasad</title>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #eef3f8; color: #333; line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    
+    /* Header & Navigation (from contact.html) */
+    header { background: linear-gradient(135deg, #0b3d91, #0f6ab4); color: #fff; padding: 18px 8%; }
+    .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+    .brand h1 { font-size: 38px; margin-bottom: 6px; }
+    .brand p { font-size: 18px; margin: 0; }
+    nav { margin-top: 18px; }
+    nav a { color: #fff; text-decoration: none; margin-right: 22px; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
+    
+    .main-content { flex: 1; padding: 40px 8%; max-width: 1200px; margin: 0 auto; width: 100%; }
+    
+    /* Hostinger-friendly Filter Section */
+    .filter-container { background: #ffffff; padding: 20px; border-radius: 12px; margin-bottom: 25px; display: flex; gap: 15px; align-items: center; flex-wrap: wrap; box-shadow: 0 8px 25px rgba(0, 70, 140, 0.1); border-top: 5px solid #0b3d91; }
+    
+    .filter-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 200px; }
+    .filter-group label { font-size: 13px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: 0.5px; }
+    
+    select { padding: 10px 15px; border: 2px solid #e1e8ed; border-radius: 6px; font-size: 15px; background-color: #f8fbff; color: #333; font-weight: 500; outline: none; transition: border-color 0.3s; }
+    select:focus { border-color: #0b3d91; }
+    
+    #show-btn { padding: 12px 30px; background: #0b3d91; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; transition: background 0.3s, transform 0.1s; margin-top: 22px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    #show-btn:hover { background: #0f6ab4; }
+    #show-btn:active { transform: scale(0.98); }
+    
+    /* Dynamic Question Box */
+    #questions-container { display: flex; flex-direction: column; gap: 20px; }
+    .q-box { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 70, 140, 0.08); border-left: 6px solid #0f6ab4; position: relative; }
+    
+    .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    .badge { display: inline-block; background: #e3f2fd; padding: 5px 12px; border-radius: 15px; font-size: 12px; font-weight: 600; color: #0b3d91; }
+    .ese-year { font-weight: bold; color: #e67e22; font-size: 14px; background: #fff3e0; padding: 4px 10px; border-radius: 4px; border: 1px solid #ffe0b2; }
+    
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; }
+    .q-text { font-weight: bold; font-size: 17px; flex: 1; padding-right: 15px; color: #1f618d; line-height: 1.5; }
+    
+    .opts { list-style-type: lower-alpha; margin-left: 20px; margin-top: 15px; padding-left: 10px; }
+    .opts li { margin-bottom: 10px; font-size: 15px; color: #444; }
+    .fig { margin: 20px 0; text-align: left; }
+    img { max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 6px; }
+    
+    /* Show Solution Button styling */
+    .show-sol-btn { background: #28a745; color: white; border: none; border-radius: 6px; padding: 10px 18px; font-size: 14px; cursor: pointer; margin-top: 15px; transition: background 0.3s; font-weight: 600; box-shadow: 0 4px 6px rgba(40, 167, 69, 0.2); }
+    .show-sol-btn:hover { background: #218838; }
+    .show-sol-btn.active { background: #dc3545; box-shadow: 0 4px 6px rgba(220, 53, 69, 0.2); }
+    
+    .solution-wrapper { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed #bdc3c7; }
+    .ans { color: #28a745; font-weight: 700; margin-bottom: 12px; font-size: 16px; background: #e8f5e9; padding: 8px 12px; border-radius: 4px; display: inline-block; border: 1px solid #c8e6c9; }
+    .sol { background: #f8fbff; padding: 18px; border-radius: 8px; border-left: 4px solid #0f6ab4; font-size: 15px; color: #333; box-shadow: inset 0 0 10px rgba(0,0,0,0.02); }
+    
+    .no-data { text-align: center; color: #7f8c8d; font-style: italic; padding: 40px; background: #fff; border-radius: 12px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
+
+    footer { background: #0b3d91; color: #fff; text-align: center; padding: 20px; margin-top: auto; }
+
+    @media (max-width: 900px) {
+        .brand h1 { font-size: 30px; }
+    }
+    @media (max-width: 600px) {
+        .filter-container { flex-direction: column; align-items: stretch; }
+        .filter-group { min-width: 100%; }
+        #show-btn { margin-top: 5px; }
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <div class="top">
+            <div class="brand">
+                <h1>D. KIRAN PRASAD</h1>
+                <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+            </div>
+        </div>
+        <!-- Dynamic Navigation Bar Placeholder -->
+        <div id="nav-placeholder"></div>
+    </header>
+
+    <div class="main-content">
+        <div class="filter-container">
+            <div class="filter-group">
+                <label for="ese-year">Exam Year</label>
+                <select id="ese-year">
+                    <option value="all" selected>All Years</option>
+                    <option value="2026">ESE 2026</option>
+					<option value="2025">ESE 2025</option>
+					<option value="2024">ESE 2024</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="main-section">Main Section</label>
+                <select id="main-section">
+                    <!-- Populated dynamically -->
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="sub-section">Sub Section</label>
+                <select id="sub-section">
+                    <option value="all">All Sub Sections</option>
+                </select>
+            </div>
+            
+            <button id="show-btn">Apply Filters</button>
+        </div>
+
+        <div id="questions-container">
+            <div class="no-data">Please select your desired filters and click "Apply Filters" to view questions.</div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 D. Kiran Prasad | Academic Resource Portal
+    </footer>
+
+<script>
+    // Load dynamic navbar from root folder
+    fetch('/navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('nav-placeholder').innerHTML = data;
+        })
+        .catch(err => console.log('Navbar load skipped (running locally or no file)'));
+
+    // ==========================================
+    // 1. DEFINITIONS & DATA
+    // ==========================================
+    
+    // Explicitly define all sections and subsections
+    const sectionMap = {
+        "General Aptitude": [
+            "Verbal Ability", 
+            "Numerical Ability", 
+            "Logical Reasoning"
+        ],
+        "Section 1: Engineering Mathematics": [
+            "Linear Algebra", 
+            "Calculus", 
+            "Differential Equations", 
+            "Complex Variables", 
+            "Probability and Statistics", 
+            "Numerical Methods"
+        ],
+        "Section 2: Applied Mechanics and Design": [
+            "Engineering Mechanics", 
+            "Mechanics of Materials", 
+            "Theory of Machines", 
+            "Vibrations", 
+            "Machine Design"
+        ],
+        "Section 3: Fluid Mechanics and Thermal Sciences": [
+            "Fluid Mechanics", 
+            "Heat Transfer", 
+            "Thermodynamics", 
+            "Applications"
+        ],
+        "Section 4: Materials, Manufacturing and Industrial Engineering": [
+            "Engineering Materials", 
+            "Casting, Forming and Joining Processes", 
+            "Machining and Machine Tool Operations", 
+            "Additive Manufacturing", 
+            "Metrology and Inspection", 
+            "Computer Aided Manufacturing and Automation", 
+            "Production Planning and Control", 
+            "Operations Research"
+        ]
+    };
+
+    // Sample Data covering General Aptitude (will be replaced by full script later)
+    const questionData = [
+        {
+            year: "2026",
+            qno: 1,
+            main: "General Aptitude",
+            sub: "Verbal Ability",
+            text: "'The team _______ more than 300 runs in 20 overs _______ rains. However, some players needed to improve their batting skills.' Choose the option with the correct sequence of words to fill the blanks.",
+            options: ["score; despite", "scoring; instead of", "scored; despite", "scoring; in spite of"],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>The sentence describes a completed past action by the team, requiring the past tense verb <b>'scored'</b>. The second blank requires a preposition that introduces a contrasting condition (playing well even though it rained), making <b>'despite'</b> the correct fit.<br><br>The completed sentence is: 'The team <b>scored</b> more than 300 runs in 20 overs <b>despite</b> rains.'",
+            image: null
+        },
+
+
+    ];
+
+    // ==========================================
+    // 2. LOGIC: POPULATE DROPDOWNS & RENDER
+    // ==========================================
+    
+    const yearSelect = document.getElementById('ese-year');
+    const mainSelect = document.getElementById('main-section');
+    const subSelect = document.getElementById('sub-section');
+    const showBtn = document.getElementById('show-btn');
+    const container = document.getElementById('questions-container');
+
+    // Populate Main Dropdown (No 'All' option as requested)
+    let firstMainSet = false;
+    Object.keys(sectionMap).forEach(main => {
+        const opt = document.createElement('option');
+        opt.value = main;
+        opt.textContent = main;
+        mainSelect.appendChild(opt);
+        
+        // Trigger population of sub-sections for the first item
+        if(!firstMainSet) {
+            populateSubSections(main);
+            firstMainSet = true;
+        }
+    });
+
+    function populateSubSections(mainValue) {
+        subSelect.innerHTML = '<option value="all">All Sub Sections</option>';
+        if (sectionMap[mainValue]) {
+            sectionMap[mainValue].forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                subSelect.appendChild(opt);
+            });
+        }
+    }
+
+    // Handle Main Dropdown Change
+    mainSelect.addEventListener('change', function() {
+        populateSubSections(this.value);
+    });
+
+    // Render Questions on Click
+    showBtn.addEventListener('click', function() {
+        const selectedYear = yearSelect.value;
+        const selectedMain = mainSelect.value;
+        const selectedSub = subSelect.value;
+        
+        container.innerHTML = ''; // Clear container
+        
+        const filteredQs = questionData.filter(q => {
+            const matchYear = (selectedYear === 'all' || q.year === selectedYear);
+            const matchMain = (q.main === selectedMain);
+            const matchSub = (selectedSub === 'all' || q.sub === selectedSub);
+            return matchYear && matchMain && matchSub;
+        });
+
+        if (filteredQs.length === 0) {
+            container.innerHTML = '<div class="no-data">No questions found for this selection. Try adjusting your filters.</div>';
+            return;
+        }
+
+        // Sort by Q.No to ensure they appear in order
+        filteredQs.sort((a, b) => a.qno - b.qno);
+
+
+        filteredQs.forEach((q, index) => {
+            // Build Options HTML
+            let optionsHTML = '';
+            if (q.options && q.options.length > 0) {
+                optionsHTML = '<ol class="opts">';
+                q.options.forEach(opt => {
+                    optionsHTML += `<li>${opt}</li>`;
+                });
+                optionsHTML += '</ol>';
+            }
+
+            // Build Image HTML
+            let imageHTML = '';
+            if (q.image) {
+                imageHTML = `<div class="fig"><img src="images/${q.image}" alt="Reference Figure for Q${index + 1}"></div>`;
+            }
+
+            // Replace Q.X prefix from text if it exists so we can standardize it
+            let cleanText = q.text.replace(/^Q\.\d+\s*/, '');
+
+            // Build Question Card
+            const qBox = document.createElement('div');
+            qBox.className = 'q-box';
+            qBox.innerHTML = `
+                <div class="q-meta">
+                    <span class="badge">${q.main} &gt; ${q.sub}</span>
+                    <span class="ese-year">ESE ${q.year}</span>
+                </div>
+                <div class="q-header">
+                    <div class="q-text">Q. ${index + 1} &nbsp;&nbsp;&nbsp; ${cleanText}</div>
+                </div>
+                ${imageHTML}
+                ${optionsHTML}
+                <button class="show-sol-btn">Show Solution</button>
+                <div class="solution-wrapper">
+                    <div class="ans">${q.ans}</div>
+                    <div class="sol">${q.sol}</div>
+                </div>
+            `;
+            container.appendChild(qBox);
+        });
+
+        // Add Toggle Event Listeners to new buttons
+        document.querySelectorAll('.show-sol-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const wrapper = this.closest('.q-box').querySelector('.solution-wrapper');
+                if (wrapper.style.display === 'block') {
+                    wrapper.style.display = 'none';
+                    this.textContent = 'Show Solution';
+                    this.classList.remove('active');
+                } else {
+                    wrapper.style.display = 'block';
+                    this.textContent = 'Hide Solution';
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Trigger MathJax to re-render equations in the dynamically added HTML
+        if (window.MathJax) {
+            MathJax.typesetPromise();
+        }
+    });
+    
+    
+</script>
+
+</body>
+</html>
