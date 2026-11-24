@@ -170,15 +170,600 @@
     const questionData = [
         {
             year: "2026",
-            qno: 1,
-            main: "Thermal and Fluid Engineering",
-            sub: "Power Plant Engineering",
-            text: "Consider the following statements regarding location of cooling tower: 1. The tower site should be such that it allows unrestricted air flow to the tower. 2. Open space, as far as possible, should be allowed between the cooling tower louvers and nearby structures. 3. The tower should be located in such a way that the piping running to and from it is minimum. Which of the above statements are correct?",
-            options: ["1 and 2 only", "1 and 3 only", "2 and 3 only", "1, 2 and 3"],
+            qno: 91,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "A line shaft rotating at 200 r.p.m. is to transmit 20 kW. The shaft may be made of mild steel with allowable shear stress of 42 MPa. What is the torque transmitted by the shaft?",
+            options: [
+                "\\(\\frac{\\pi}{4}\\) kN·m",
+                "\\(\\frac{4}{\\pi}\\) kN·m",
+                "\\(\\frac{2}{\\pi}\\) kN·m",
+                "\\(\\frac{3}{\\pi}\\) kN·m"
+            ],
             ans: "Ans. (d)",
-            sol: "<b>Solution:</b><br>All three site selection guidelines help ensure adequate airflow, prevent recirculation, and minimize piping losses.",
+            sol: "<b>Solution:</b><br>Given: \\(N = 200\\text{ rpm}\\), \\(P = 20\\text{ kW}\\).<br>\\[T = \\frac{P \\times 60}{2\\pi N} = \\frac{20 \\times 60}{2\\pi \\times 200} = \\frac{3}{\\pi}\\text{ kN}\\cdot\\text{m}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 92,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Consider the following statements regarding gear teeth:<br>1. The beam strength of gear teeth is determined from a Lewis equation.<br>2. The load carrying ability of the toothed gears as determined by Lewis equation gives satisfactory results.<br>3. Lewis assumed that as the load is being transmitted from one gear to another, it is all given and taken by several teeth.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>The beam strength of gear teeth is determined from the Lewis equation, which gives satisfactory load-carrying estimates. In his derivation, Lewis assumed that the entire load is carried by a single tooth rather than distributed across several teeth.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 93,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Consider the following statements regarding heat generated in a journal bearing:<br>1. For a well-designed bearing, the temperature of the oil film should be more than \\(100^{\\circ}\\text{C}\\) otherwise the viscosity of the oil decreases rapidly and the operation of the bearing is found to suffer.<br>2. The temperature of the oil film is often called the operating temperature of the bearing.<br>3. In case the temperature of oil film is higher, then the bearing is cooled by circulating water through coils built in the bearing.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>For a well-designed bearing, the oil film (operating) temperature should not exceed about \\(60^{\\circ}\\text{C}\\), above which viscosity drops rapidly and harms lubrication. Higher oil film temperatures can be controlled by circulating cooling water through built-in coils.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 94,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "For a single row deep groove ball bearing with a radial load of 4000 N axial load of 5000 N, operating at a speed of 1600 r.p.m. for an average life of 5 years and 10 hours per day assuming uniform and steady load and 300 working days per year, what is the life of the bearing in hours?",
+            options: [
+                "10000 hours",
+                "25000 hours",
+                "15000 hours",
+                "20000 hours"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>Operating hours per year = \\(10 \\times 300 = 3000\\text{ hours/year}\\).<br>For 5 years:<br>\\[L = 5 \\times 3000 = 15000\\text{ hours}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 95,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Which type of clutches are frequently applied to sprocket wheels, gears and pulleys?",
+            options: [
+                "Jaw clutches",
+                "Cone clutches",
+                "Plate clutches",
+                "Centrifugal clutches"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Gears, sprockets, and pulleys transmit positive drive without slip, so a positive clutch such as a <b>jaw clutch</b> is used.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 105,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding forced vibration:<br>1. Forced vibration is generally caused by some periodic applied force present in the machine tool, such as that from gear drives.<br>2. The amplitude of vibration can be increased by increasing the stiffness or by damping the system.<br>3. The basic solution to forced vibration is to isolate or remove the forcing element.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>Periodic excitation from gear drives, unbalance, or misalignment causes forced vibration, which is best addressed by isolating or removing the forcing source. Increasing stiffness or damping <b>reduces</b> (rather than increases) vibration amplitude.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 106,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding forces acting on the mass attached to a helical spring, suspended from a fixed support with no damping subjected to an oscillating force:<br>1. The mass experiences impressed oscillating force.<br>2. The mass experiences inertia force.<br>3. The mass experiences restoring force.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>The mass experiences the external impressed oscillating force and the spring restoring force. Inertia force is a fictitious (pseudo) force introduced in D'Alembert's formulation, not a physical force acting on the mass.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 107,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "A refrigerator unit of mass 35 kg is to be supported on three springs, each having the same spring stiffness. The natural circular frequency of vibration is \\(15.15\\text{ rad/s}\\). The stiffness of each spring is:",
+            options: [
+                "\\(1.2\\text{ N/mm}\\)",
+                "\\(1.9\\text{ N/mm}\\)",
+                "\\(2.1\\text{ N/mm}\\)",
+                "\\(2.7\\text{ N/mm}\\)"
+            ],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>For three identical springs in parallel, equivalent stiffness \\(k_{\\text{eq}} = 3s\\).<br>\\[\\omega_n = \\sqrt{\\frac{3s}{m}} \\implies 15.15 = \\sqrt{\\frac{3s}{35}}\\]<br>\\[s = \\frac{35 \\times 15.15^{2}}{3} \\approx 2678\\text{ N/m} \\approx 2.67\\text{ N/mm} \\approx 2.7\\text{ N/mm}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 108,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding whirling of a shaft:<br>1. The bending of the shaft depends upon the eccentricity of the centre of mass of the rotor, as also upon the speed at which the shaft rotates.<br>2. Whirling speed is the speed at which the shaft does not vibrate at all.<br>3. When rotor is mounted on a shaft, its centre of mass does not usually coincide with centre line of the shaft.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Rotor mass eccentricity generally differs from the shaft centerline, and deflection depends on both eccentricity and rotational speed. Whirling (critical) speed is the speed at which transverse vibrations become severe/resonant, not zero.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 109,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding gear terminology:<br>1. Rack is a part of gear wheel of infinite diameter.<br>2. Module is the ratio of the number of teeth to pitch diameter in mm.<br>3. The point of contact of two pitch circles is known as pitch point.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>A rack corresponds to a gear of infinite pitch diameter, and the tangent contact point of two mating pitch circles is the pitch point. Module is defined as pitch diameter (in mm) divided by the number of teeth (\\(m = d/T\\)), which is the reciprocal of statement 2.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 110,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding interference in involute gears:<br>1. Mating of two non-conjugate teeth is known as interference.<br>2. If any of the two surfaces is not an involute, the two surfaces would not touch each other tangentially and the transmission of power would not be proper.<br>3. The common normal is also a common tangent to the two base circles and does not pass through the pitch point.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>In involute gearing, the common normal at the contact point is tangent to both base circles and <b>does</b> pass through the pitch point (making statement 3 incorrect).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 111,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding terminology of worm gears:<br>1. In single helix, the axial pitch is equal to lead.<br>2. Lead angle is an angle at which the teeth are inclined to the normal to the axis of rotation.<br>3. In case of worms, the lead angle is very small and the helix angle approaches to zero.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>For a single-start thread/helix, lead equals axial pitch. For worms with a small lead angle \\(\\lambda\\), the helix angle \\(\\alpha = 90^{\\circ} - \\lambda\\) approaches \\(90^{\\circ}\\), not zero.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 112,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "What happens to the motion of the piston in a slider-crank mechanism when the length of the connecting rod is large?",
+            options: [
+                "The piston's motion becomes more irregular.",
+                "The piston executes a simple harmonic motion.",
+                "The piston's motion becomes curvilinear motion.",
+                "The piston's motion becomes circular."
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>As obliquity ratio \\(n = l/r\\) becomes very large, the higher-order terms in the piston displacement expression become negligible, approximating simple harmonic motion (\\(x \\approx r(1 - \\cos\\theta)\\)).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 113,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Match the following lists for the relation between endurance limit (\\(\\sigma_e\\)) and ultimate tensile strength (\\(\\sigma_u\\)):<br>List-I (Material): P. Steel, Q. Cast steel, R. Cast iron<br>List-II (Relation): 1. \\(\\sigma_e = 0.5\\sigma_u\\), 2. \\(\\sigma_e = 0.4\\sigma_u\\), 3. \\(\\sigma_e = 0.35\\sigma_u\\)",
+            options: [
+                "P-2, Q-1, R-3",
+                "P-1, Q-2, R-3",
+                "P-2, Q-3, R-1",
+                "P-3, Q-1, R-2"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Approximate endurance limit ratios relative to ultimate tensile strength in the solution are \\(\\sigma_e = 0.5\\sigma_u\\) for steel (P-1), \\(\\sigma_e = 0.4\\sigma_u\\) for cast steel (Q-2), and \\(\\sigma_e = 0.35\\sigma_u\\) for cast iron (R-3).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 114,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "When designing machine parts, it is desirable to keep the stress lower than the maximum stress at which failure of the material takes place. This stress is known as:",
+            options: [
+                "Ultimate stress",
+                "Working stress",
+                "Yield stress",
+                "Shear stress"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>The permissible stress level kept below failure stress in design is called <b>working stress</b> (or allowable/design stress).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 115,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "The maximum principal or normal stress (\\(\\sigma_{t1}\\)) in a bi-axial stress system for Ductile materials is (where \\(\\sigma_{yt}\\) = yield point stress in tension, \\(\\sigma_u\\) = ultimate stress, F.S. = factor of safety):",
+            options: [
+                "\\(\\frac{\\sigma_{yt}}{\\text{F.S.}}\\)",
+                "\\(\\frac{\\sigma_u}{\\text{F.S.}}\\)",
+                "\\(\\frac{\\text{F.S.}}{\\sigma_u}\\)",
+                "\\(\\frac{\\text{F.S.}}{\\sigma_{yt}}\\)"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>By the maximum principal stress limit for ductile materials using yield strength and factor of safety, the allowable limit is \\(\\frac{\\sigma_{yt}}{\\text{F.S.}}\\).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 116,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "What is the type of theory in which, the failure or yielding occurs at a point in a member when the strain energy per unit volume in a bi-axial stress system reaches the limiting strain energy (i.e. strain energy at the yield point) per unit volume as determined from simple tension test?",
+            options: [
+                "Haigh's Theory",
+                "Hencky and Von-Mises Theory",
+                "Saint Venant's Theory",
+                "Tresca Theory"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Comparing total strain energy per unit volume against the strain energy per unit volume at yield in simple tension defines <b>Haigh's Theory</b> (Total Strain Energy Theory).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 117,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Consider the following statements regarding stress concentration:<br>1. The maximum stress occurs at some point on the fillet and is directed parallel to the boundary at that point.<br>2. Stress concentration occurs for all kinds of stresses in the presence of fillets, notches, holes, keyways, splines, surface roughness or scratches, etc.<br>3. In a member with different cross-section under a tensile load, the material near the edges is stressed considerably higher than the average value.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Peak stress at a discontinuity boundary acts parallel to the boundary and arises across stress types near fillets, notches, holes, and surface irregularities.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 118,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Consider the following statements regarding factors to be considered while designing machine parts to avoid fatigue failure:<br>1. The variation in the size of the component should be as gradual as possible.<br>2. The holes, notches and other stress raisers should be avoided.<br>3. The residual tensile stresses over the part's surface increases its fatigue strength.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Gradual section transitions and avoiding sharp stress raisers help prevent fatigue failure, whereas <b>compressive</b> (not tensile) surface residual stresses improve fatigue strength.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 119,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "A double riveted double cover butt joint of diameter 20 mm thick is made with 25 mm diameter rivets at 100 mm pitch. The permissible stresses are \\(\\sigma_t = 120\\text{ MPa}\\). What is the tearing resistance of the plate?",
+            options: [
+                "180 kN",
+                "175 kN",
+                "185 kN",
+                "170 kN"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Tearing resistance per pitch:<br>\\[P_t = (p - d_h) t \\sigma_{t,\\text{per}} = (100 - 25)(20)(120) = 180000\\text{ N} = 180\\text{ kN}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 120,
+            main: "Applied Mechanics and Design",
+            sub: "Machine Design",
+            text: "Consider the following statements regarding design of a nut:<br>1. When a bolt and a nut is made of mild steel, then the effective height of the nut is made equal to the nominal diameter of the bolt.<br>2. If the nut is made of weaker material than the bolt, then the height of the nut should be smaller.<br>3. In case a cast iron or aluminium nut is used, then V-threads are permissible only for permanent fastenings, because threads in these materials are damaged due to repeated screwing and unscrewing.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>For mild steel bolt and nut, nut height is typically taken equal to nominal bolt diameter \\(d\\), and soft/weaker nut materials require a <b>larger</b> height (not smaller) to avoid thread stripping. Cast iron or aluminum nuts with V-threads are suited for permanent or infrequent fastening unless inserts/bushings are used.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 131,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding kinematic pairs according to nature of contact:<br>1. Shaft rotating in a bearing is an example of lower pair.<br>2. Universal joint is an example of higher pair.<br>3. Wheel rolling on surface is an example of higher pair.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>A journal/shaft in a bearing has surface contact (lower pair) and a wheel rolling on a surface has line/point contact (higher pair). A universal joint is a lower pair.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 132,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "The degree of freedom of a linkage having 11 links and 4 loops is:",
+            options: ["3", "2", "1", "4"],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Given \\(n = 11\\) and independent loops \\(L = 4\\):<br>\\[F = n - (2L + 1) = 11 - (2 \\times 4 + 1) = 11 - 9 = 2\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 133,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "When one of the turning pairs of a four-bar chain is replaced by a sliding pair, then it is known as:",
+            options: [
+                "Rotary engine",
+                "Slider-crank chain",
+                "Oscillating cylinder engine",
+                "Quick-return mechanism"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Replacing a revolute (turning) pair in a four-bar kinematic chain with a prismatic (sliding) pair forms a <b>slider-crank chain</b>.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 134,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "Consider the following statements regarding Coriolis acceleration component:<br>1. The Coriolis acceleration component is positive, if the link rotates clockwise and the slider moves radially outwards.<br>2. It is positive if both angular velocity and linear velocity are either positive or negative.<br>3. The Coriolis acceleration component is not dependent on the angular velocity.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "1 and 3 only",
+                "2 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Coriolis acceleration magnitude is \\(2v\\omega\\), which depends on both sliding velocity \\(v\\) and link angular velocity \\(\\omega\\), and is positive when both have the same sign convention (e.g., clockwise rotation and outward radial sliding).",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 135,
+            main: "Applied Mechanics and Design",
+            sub: "Theory of Machines",
+            text: "The gun is designed such that on firing, the barrel recoils against the spring. A dashpot at the end of recoil, allows the barrel to come back to its initial position within the minimum time without any oscillation. The gun barrel has mass of 500 kg and recoil spring of 300 N/mm. The barrel recoils in 1 m on firing. What is the initial recoil velocity of the gun barrel?",
+            options: [
+                "29.4 m/s",
+                "24.5 m/s",
+                "26.8 m/s",
+                "28.1 m/s"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Equating initial kinetic energy of the barrel to strain energy stored in the spring (\\(s = 300\\text{ N/mm} = 300 \\times 10^{3}\\text{ N/m}\\), \\(x = 1\\text{ m}\\)):<br>\\[\\frac{1}{2} m v^{2} = \\frac{1}{2} s x^{2} \\implies 500 v^{2} = 300000(1)^{2} \\implies v = \\sqrt{600} \\approx 24.5\\text{ m/s}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 136,
+            main: "Applied Mechanics and Design",
+            sub: "Engineering Mechanics",
+            text: "What is the centroid on the line of symmetry from the centre distance of a quarter circle, if the radius is R?",
+            options: [
+                "\\(\\frac{2R}{3\\pi}\\)",
+                "\\(\\frac{3R}{2\\pi}\\)",
+                "\\(\\frac{3R}{4\\pi}\\)",
+                "\\(\\frac{4R}{3\\pi}\\)"
+            ],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>The centroid of a quarter-circular area of radius \\(R\\) lies at a distance of \\(\\frac{4R}{3\\pi}\\) from each straight bounding radius.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 137,
+            main: "Applied Mechanics and Design",
+            sub: "Engineering Mechanics",
+            text: "If a particle has an initial velocity of \\(V_0 = 12\\text{ m/s}\\) to the right, at \\(S_0 = 0\\), what is the position when \\(t = 10\\text{ s}\\), if \\(a = 2\\text{ m/s}^{2}\\) to the left?",
+            options: ["20 m", "15 m", "25 m", "30 m"],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Taking right as positive (\\(v_0 = 12\\text{ m/s}\\), \\(a = -2\\text{ m/s}^{2}\\), \\(t = 10\\text{ s}\\)):<br>\\[s = v_0 t + \\frac{1}{2}at^{2} = 12(10) + \\frac{1}{2}(-2)(10)^{2} = 120 - 100 = 20\\text{ m}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 138,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "What is the extension '\\(\\Delta\\)' for a uniformly tapering rod of length L with diameter 'd1' at one end and 'd2' at the other end when the member is subjected to an axial tensile load P and the modulus of elasticity is E?",
+            options: [
+                "\\(\\frac{4PL}{\\pi E d_1 d_2}\\)",
+                "\\(\\frac{4EL}{\\pi P d_1 d_2}\\)",
+                "\\(\\frac{4P d_1 d_2}{\\pi E L}\\)",
+                "\\(\\frac{4PE}{\\pi L d_1 d_2}\\)"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Axial elongation of a circular bar tapering uniformly from diameter \\(d_1\\) to \\(d_2\\) over length \\(L\\) under axial load \\(P\\) is:<br>\\[\\Delta = \\frac{4PL}{\\pi E d_1 d_2}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 139,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "Consider the following statements regarding thermal stresses:<br>1. If the temperature change is uniform throughout the body, the thermal strain is also uniform.<br>2. If thermal deformation is permitted to occur freely, no internal forces will be induced in the body and there will be no strain and no stress.<br>3. If the deformation of a body is restricted, either totally or partially, internal forces will develop that oppose the thermal expansion or contraction. The stresses caused by these internal forces are known as thermal stresses.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>Uniform temperature change produces uniform thermal strain, and restraining thermal expansion/contraction induces thermal stress. However, when free expansion is allowed, thermal strain occurs without stress.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 140,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "The bending moment that tends to bend the beam to produce convexity above the centre line is known as:",
+            options: [
+                "Sagging bending moment",
+                "Hogging bending moment",
+                "Twisting bending moment",
+                "Pure bending moment"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>A <b>hogging</b> bending moment curves the beam so that its top surface becomes convex (bulges upward) and the bottom becomes concave.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 141,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "The type of bending that occurs between the two supports of an overhanging beam with constant bending moment and no shear stress between the supports and carries equal amount of point load at its each end is:",
+            options: [
+                "Pure bending",
+                "Pure torsion",
+                "Twisting moment",
+                "Sagging bending moment"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>When a region of a beam carries a constant bending moment with zero shear force, it undergoes <b>pure bending</b>.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 142,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "A seamless pipe of 80 cm diameter contains a fluid under a pressure of \\(20\\text{ kg/cm}^{2}\\). If the permissible tensile stress is \\(1000\\text{ kg/cm}^{2}\\), what is the minimum thickness of the pipe?",
+            options: ["0.8 cm", "0.6 cm", "0.7 cm", "0.5 cm"],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Using hoop stress relation \\(\\sigma_h = \\frac{Pd}{2t}\\):<br>\\[\\frac{20 \\times 80}{2t} \\le 1000 \\implies t \\ge \\frac{1600}{2000} = 0.8\\text{ cm}\\]",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 143,
+            main: "Applied Mechanics and Design",
+            sub: "Engineering Mechanics",
+            text: "Consider the following statements regarding the centre of gravity and centroid:<br>1. Centroid of an area does not lie on the axis of symmetry if it exists.<br>2. Centre of gravity of a body is a point through which the resultant gravitational force acts for any orientation of the body.<br>3. Centroid is a point in a line plane area volume such that the moment of area about any axis through that point is zero.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (b)",
+            sol: "<b>Solution:</b><br>Centre of gravity is the point of application of resultant gravity force (weight) regardless of orientation, and the centroid has zero first moment about axes passing through it. A centroid <b>does</b> lie on an axis of symmetry if one exists.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 144,
+            main: "Applied Mechanics and Design",
+            sub: "Engineering Mechanics",
+            text: "Consider the following statements regarding laws of friction:<br>1. The magnitude of the limiting friction bears a constant ratio to the normal reaction between the two contacting surfaces.<br>2. The force of friction is independent of the area of contact between the two surfaces.<br>3. The force of friction does not depend upon the smoothness/roughness of the surfaces.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Limiting friction is proportional to normal reaction (\\(f_s = \\mu_s N\\)) and independent of apparent contact area, while depending on surface condition/roughness.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 145,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "Consider the following statements regarding simple stresses and strains:<br>1. Limit of proportionality is the limiting value of the stress up to which stress is proportional to strain.<br>2. Upper yield point is the stage at which the stress remains same but strain increases for some time.<br>3. The stress at which the specimen finally fails is called breaking point.<br>Which of the above statements are correct?",
+            options: [
+                "1 and 2 only",
+                "2 and 3 only",
+                "1 and 3 only",
+                "1, 2 and 3"
+            ],
+            ans: "Ans. (c)",
+            sol: "<b>Solution:</b><br>Stress is proportional to strain up to the limit of proportionality, and final fracture occurs at the breaking point. Constant stress with increasing strain occurs at the <b>lower</b> yield point.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 146,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "Consider the following statements regarding beams:<br>1. Propped cantilever is a beam with one end fixed and the other end simply supported.<br>2. Over-hanging beam is the beam with projections beyond the support.<br>Which of the above statements is/are correct?",
+            options: [
+                "Both 1 and 2",
+                "1 only",
+                "2 only",
+                "Neither 1 nor 2"
+            ],
+            ans: "Ans. (a)",
+            sol: "<b>Solution:</b><br>Both definitions are standard beam classifications: a propped cantilever has a fixed support and a simple support, and an overhanging beam extends beyond one or both supports.",
+            image: null
+        },
+        {
+            year: "2026",
+            qno: 147,
+            main: "Applied Mechanics and Design",
+            sub: "Strength of Materials",
+            text: "A circular steel pipe is used as a simply supported beam over an effective span of 2 m. If its maximum moment carrying capacity is 2261 Nm, what is the maximum concentrated load that can be carried by it at mid span?",
+            options: [
+                "9.86 kN",
+                "7.16 kN",
+                "2.84 kN",
+                "4.52 kN"
+            ],
+            ans: "Ans. (d)",
+            sol: "<b>Solution:</b><br>For a simply supported beam of span \\(L = 2\\text{ m}\\) with central point load \\(W\\):<br>\\[M_{\\max} = \\frac{WL}{4} \\implies 2261 = \\frac{W(2)}{4} \\implies W = 4522\\text{ N} = 4.522\\text{ kN} \\approx 4.52\\text{ kN}\\]",
             image: null
         }
+
+
+*(Note: This snippet includes the 33 Applied Mechanics and Design questions present in the extracted PDF pages; the remaining 7 questions in that 40-question total sit on pages not included in the current excerpt.)*[cite: 55, 123]
     ];
 
     // ==========================================
