@@ -103,7 +103,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <nav class="unit-nav" aria-label="Unit III sections"><b>Deep Learning · Unit III</b><a href="#s1">1 Introduction to CNNs</a><a href="#s2">2 Convolution</a><a href="#s3">3 Kernels (filters)</a><a href="#s4">4 Stride, padding, size</a><a href="#s5">5 Pooling &amp; flattening</a><a href="#s6">6 Receptive field, 1×1 conv</a><a href="#s7">7 Classic architectures</a><a href="#s8">8 Training CNNs</a><a href="#s9">9 Object detection</a><a href="#s10">10 Advanced topics</a><a href="#s11">11 Application problems</a><a href="#s12">12 Quick revision</a></nav>
 <main>
 <h2 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit III</h2>
-<ul><li>Covers convolutional neural networks: convolution, kernels, stride, padding, pooling, classic architectures (AlexNet, VGG16, GoogLeNet, ResNet, U-Net), and object detection (YOLO, sliding window).</li><li>Sections tagged <span class="x">added</span> expand on motivation, parameter counts, receptive fields, training links, detection metrics, and modern architectural building blocks. Open any <b>Solution</b> block to inspect the complete step-by-step arithmetic and physical interpretation.</li><li>Includes all standard numerical exercises in their respective sections plus Section 11 application problems and interactive simulators (convolution step-through, pooling, filter lab, ResNet gradient flow, and YOLO grid with NMS).</li></ul>
+<ul><li>Covers convolutional neural networks: convolution, kernels, stride, padding, pooling, classic architectures (AlexNet, VGG16, GoogLeNet, ResNet, U-Net), and object detection (YOLO, sliding window).</li><li>Sections tagged  expand on motivation, parameter counts, receptive fields, training links, detection metrics, and modern architectural building blocks. Open any <b>Solution</b> block to inspect the complete step-by-step arithmetic and physical interpretation.</li><li>Includes all standard numerical exercises in their respective sections plus Section 11 application problems and interactive simulators (convolution step-through, pooling, filter lab, ResNet gradient flow, and YOLO grid with NMS).</li></ul>
 
 <!-- ============ 1 ============ -->
 <h2 id="s1">1. Introduction to CNNs</h2>
@@ -127,7 +127,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <h3>Feature extraction</h3>
 <ul><li>Feature extraction automatically learns edge detectors, texture filters, and shape templates directly from training images instead of relying on hand-crafted descriptors.</li><li>Each feature-extraction stage combines <b>convolution</b> (local pattern matching), <b>ReLU</b> (non-linear thresholding that suppresses negative responses), and <b>pooling</b> (spatial downsampling that summarises local regions).</li><li>Stacking these stages builds a <b>feature hierarchy</b>: early layers respond to oriented edges; middle layers combine edges into textures and parts; deep layers recognise whole objects.</li></ul>
 
-<h3>Why a CNN instead of an MLP? <span class="x">added</span></h3>
+<h3>Why a CNN instead of an MLP? </h3>
 <ul><li>A Multi-Layer Perceptron (MLP) requires flattening an image into a single 1D vector, connecting every pixel to every hidden neuron. For realistic resolutions, this creates an unmanageable number of weights and destroys 2D spatial neighbourhood structure.</li><li>A convolutional layer slides the <b>same small kernel</b> across every spatial location, leveraging three key inductive biases: <b>parameter sharing</b> (one filter reused everywhere), <b>sparse local connectivity</b> (each output depends only on a small $F\times F$ patch), and <b>translation equivariance</b> (shifting an object in the input shifts its activation pattern in the feature map).</li></ul>
 <div id="n1"></div>
 <div class="box eq"><p><b>Physical take-away:</b> For a $224\times224\times3$ image, a single dense layer to $1{,}000$ units requires $150{,}528{,}000$ weights, whereas $64$ convolutional filters of size $3\times3\times3$ need only $1{,}728$ weights ($+ 64$ biases $= 1{,}792$ parameters)—an $\approx 87{,}111\times$ reduction while preserving 2D geometry.</p></div>
@@ -151,14 +151,14 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <div class="mxs" id="cwm"></div><div class="eqs" id="cwe"></div><p class="note" id="cwi"></p></div>
 <ul><li>The amber window is multiplied element-wise with the kernel and summed; the result fills the active cell of the feature map. Try padding $P=1$ to preserve the $4\times4$ output size, or stride $S=2$ to downsample.</li></ul>
 
-<h3>Convolution → ReLU → pooling on the same image <span class="x">added</span></h3>
+<h3>Convolution → ReLU → pooling on the same image </h3>
 <div id="n2b"></div>
 
-<h3>Filters across multi-channel inputs <span class="x">added</span></h3>
+<h3>Filters across multi-channel inputs </h3>
 <ul><li>For a multi-channel input (such as RGB with $C=3$ channels, or a deep hidden layer with $C=64$ channels), a single filter is a 3D volume of shape $F\times F\times C$: one $F\times F$ slice per input channel. Element-wise products across <b>all $C$ channels are summed together</b> into a single scalar, so one 3D filter produces <b>one</b> 2D feature map.</li><li>Applying $K$ independent filters produces $K$ stacked feature maps, meaning the <b>number of filters $K$ sets the output channel depth</b>.</li></ul>
 <div class="box eq"><p>Trainable parameters in one convolution layer $=(F\cdot F\cdot C+1)\,K$ (where $+1$ accounts for one scalar bias per filter). Parameter count is completely <b>independent of input height $H$ and width $W$</b>.</p></div>
 <div id="n2c"></div>
-<details><summary>Advanced note: “convolution” in deep-learning libraries is cross-correlation <span class="x">added</span></summary><p>Strict mathematical convolution flips the kernel both horizontally and vertically ($180^\circ$ rotation) before sliding it. Deep-learning frameworks (PyTorch, TensorFlow/Keras) do <b>not</b> flip the kernel; they slide it as stored, which is technically <b>cross-correlation</b>. Because kernel weights are <i>learned</i> via gradient descent, the network simply learns the unflipped filter directly, producing identical representational power.</p></details>
+<details><summary>Advanced note: “convolution” in deep-learning libraries is cross-correlation </summary><p>Strict mathematical convolution flips the kernel both horizontally and vertically ($180^\circ$ rotation) before sliding it. Deep-learning frameworks (PyTorch, TensorFlow/Keras) do <b>not</b> flip the kernel; they slide it as stored, which is technically <b>cross-correlation</b>. Because kernel weights are <i>learned</i> via gradient descent, the network simply learns the unflipped filter directly, producing identical representational power.</p></details>
 
 <!-- ============ 3 ============ -->
 <h2 id="s3">3. Kernels (filters)</h2>
@@ -177,7 +177,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <ul><li>Boosts high-frequency detail by adding the negative Laplacian back to the centre pixel: $5\cdot\text{centre}-(\text{up}+\text{down}+\text{left}+\text{right})$. Because the entries sum to $1$, uniform flat areas retain their exact original brightness while edges become crisper.</li></ul>
 <h3>3. Smoothing (blurring) kernels</h3>
 <ul><li>Suppresses high-frequency sensor noise prior to edge detection or downsampling. <b>Box blur</b> weights all neighbours equally, whereas <b>Gaussian blur</b> gives highest weight to the centre pixel and decays smoothly outward.</li></ul>
-<h3>Numerical: Sobel on a step edge <span class="x">added</span></h3>
+<h3>Numerical: Sobel on a step edge </h3>
 <div id="n3"></div>
 <div class="wid" id="fl"><h4>Interactive filter lab</h4>
 <div class="ctl"><label>Kernel <select id="flk"></select></label><span id="flcus" style="display:none"></span><span class="note" id="flinfo"></span></div>
@@ -194,7 +194,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <figure><img src="images/unit3_7.webp" alt="Zero padding of 1 on a 3 by 3 input" loading="lazy"><figcaption>Fig 6 – Zero padding $P=1$ around a $3\times3$ input produces a $5\times5$ padded matrix.</figcaption></figure>
 <h3>Output-size formula</h3>
 <div class="box eq"><p>$$\text{Output size } O=\left\lfloor\frac{N+2P-F}{S}\right\rfloor+1$$ where $N$ = input size, $F$ = filter size, $P$ = padding per side, and $S$ = stride. For non-square inputs ($H \times W$), apply the formula separately along height and width: $H_{\text{out}}=\lfloor(H+2P_h-F_h)/S_h\rfloor+1$ and $W_{\text{out}}=\lfloor(W+2P_w-F_w)/S_w\rfloor+1$. The floor $\lfloor\cdot\rfloor$ drops any trailing partial window that extends past the padded border.</p></div>
-<div class="box eq"><p><b>Same-padding rule <span class="x">added</span>:</b> For stride $S=1$ and odd kernel size $F$, output size equals input size ($O=N$) when $P=\dfrac{F-1}{2}$ (so $F=3\Rightarrow P=1$, $F=5\Rightarrow P=2$, $F=7\Rightarrow P=3$).</p></div>
+<div class="box eq"><p><b>Same-padding rule :</b> For stride $S=1$ and odd kernel size $F$, output size equals input size ($O=N$) when $P=\dfrac{F-1}{2}$ (so $F=3\Rightarrow P=1$, $F=5\Rightarrow P=2$, $F=7\Rightarrow P=3$).</p></div>
 
 <h3>Worked Example 3: Output size with stride $2$ ($64\times64$ input, $3\times3$ kernel)</h3>
 <p>For a $64\times64$ input image and a $3\times3$ kernel, determine the output feature map size with stride $S=2$ for <b>(i)</b> no padding ($P=0$) and <b>(ii)</b> padding $P=1$:</p>
@@ -225,7 +225,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <div class="wid" id="pw"><h4>Interactive: max vs average pooling ($2\times2$, stride 2)</h4>
 <div class="ctl"><button id="pwn">Next window ▶</button><button id="pwr" class="sec">Reset</button></div>
 <div class="mxs" id="pwm"></div><p class="note" id="pwi"></p></div>
-<h3>Why max pooling gives small shift invariance <span class="x">added</span></h3>
+<h3>Why max pooling gives small shift invariance </h3>
 <div id="n5"></div>
 <ul><li><b>Output size:</b> Follows the exact same formula $\lfloor(N-F)/S\rfloor+1$ (with $P=0$). A $2\times2$ pool with stride $2$ halves both height and width, reducing activation count by $4\times$.</li><li><b>Global Average Pooling (GAP):</b> Averages each entire $H\times W$ feature map into a single scalar, collapsing an $H\times W\times C$ tensor into a $1\times1\times C$ vector with <b>zero learnable parameters</b>. Replacing flatten + dense layers with GAP dramatically cuts overfitting (used in GoogLeNet and ResNet).</li></ul>
 <h3>Flattening</h3>
@@ -235,7 +235,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <ol><li><b>Input layer:</b> Accepts raw pixel tensor of shape $H \times W \times C$.</li><li><b>Convolution layer:</b> Slides $K$ learnable filters across the input to produce $K$ feature maps.</li><li><b>ReLU activation:</b> Applies $\max(0, z)$ element-wise, introducing non-linearity and sparsity.</li><li><b>Pooling layer:</b> Downsamples spatial dimensions ($H, W$) while keeping channel count $K$ fixed.</li><li><b>Repeated Conv + ReLU + Pool blocks:</b> Progressively reduces spatial resolution while increasing channel depth and semantic abstraction.</li><li><b>Flatten (or GAP):</b> Converts the final 3D activation tensor into a 1D feature vector.</li><li><b>Fully connected (dense) layer:</b> Combines global features to compute raw class logits.</li><li><b>Softmax output:</b> Normalises logits into a probability distribution summing to $1$ across classes.</li></ol>
 
 <!-- ============ 6 ============ -->
-<h2 id="s6">6. Receptive field and 1×1 convolution <span class="x">added</span></h2>
+<h2 id="s6">6. Receptive field and 1×1 convolution </h2>
 <ul><li>The <b>receptive field</b> ($r_l$) of a neuron at layer $l$ is the spatial patch size ($r_l \times r_l$ pixels) in the original input image that can affect its activation. Tracking receptive fields ensures deeper neurons see enough surrounding context to recognise whole objects.</li></ul>
 <div class="box eq"><p>$$r_l=r_{l-1}+(F_l-1)\,j_{l-1},\qquad j_l=j_{l-1}S_l$$ starting from $r_0=1$ and $j_0=1$, where $j_l$ is the cumulative stride (“jump”) between adjacent output units measured in input pixels.</p></div>
 <h3>Why VGG stacks $3\times3$ filters</h3>
@@ -265,7 +265,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <div class="flow" id="stemfig"></div><p class="note">Fig 11 – GoogLeNet stem: $7\times7$ conv ($S=2, P=3$), $3\times3$ max pool, $1\times1$ conv, $3\times3$ conv ($P=1$), and $3\times3$ max pool.</p>
 <div class="grid"><figure><img src="images/unit3_13.webp" alt="GoogLeNet overview" loading="lazy"><figcaption>Fig 12 – GoogLeNet overall architecture (stem, stacked Inception modules, and auxiliary training heads).</figcaption></figure><figure><img src="images/unit3_14.webp" alt="Inception module" loading="lazy"><figcaption>Fig 13 – Inception module with $1\times1$ channel reductions: $64+128+32+32=256$ output channels.</figcaption></figure></div>
 <figure><img src="images/unit3_16.webp" alt="Auxiliary classifier" loading="lazy"><figcaption>Fig 14 – Auxiliary classifier: $5\times5$ average pool ($S=3$), $1\times1$ conv ($128$ filters), FC $1024$, and FC $1000$.</figcaption></figure>
-<h3>Numerical: why the $1\times1$ bottleneck pays off <span class="x">added</span></h3>
+<h3>Numerical: why the $1\times1$ bottleneck pays off </h3>
 <div id="n7b"></div>
 
 <h3>ResNet (Residual Network, 2015)</h3>
@@ -277,7 +277,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <div class="wid" id="rw"><h4>Interactive: gradient reaching early layers, plain vs residual</h4>
 <div class="ctl"><label>Layers L <input type="range" id="rwl" min="5" max="50" value="30"> <b id="rwlv">30</b></label><label>Plain gain g <input type="range" id="rwg" min="0.5" max="1" step="0.01" value="0.8"> <b id="rwgv">0.80</b></label><label>Residual-branch gain δ <input type="range" id="rwd" min="-0.2" max="0.2" step="0.01" value="0.05"> <b id="rwdv">0.05</b></label><label><input type="checkbox" id="rwc" checked> show residual curve</label></div>
 <svg class="plt" id="rwp" viewBox="0 0 520 260"></svg><div id="rwt"></div></div>
-<h3>Block types and full ResNet pipeline <span class="x">added</span></h3>
+<h3>Block types and full ResNet pipeline </h3>
 <ul><li><b>Identity shortcut:</b> Direct parameter-free addition $x + F(x)$ when input and output tensor dimensions match. <b>Projection shortcut ($W_s x + F(x)$):</b> Uses a $1\times1$ convolution with stride $2$ on the skip branch when spatial size halves and channel depth doubles.</li><li><b>Bottleneck block (ResNet-50/101/152):</b> Stacks $1\times1$ (reduce channels, e.g. $256\to64$) $\to 3\times3$ ($64\to64$) $\to 1\times1$ (restore $64\to256$), enabling $50\text{–}152+$ layer networks efficiently.</li></ul>
 <div class="flow" id="resfig"></div><p class="note">Fig 19 – ResNet-18/34 architecture: $7\times7$ conv, $3\times3$ max pool ($S=2$), four residual stages $R_1\text{–}R_4$, Global Average Pooling, and FC softmax classifier.</p>
 <div class="flow" id="blkfig"></div><p class="note">Fig 20 – Basic residual block: two $3\times3$ Conv+BN layers with identity shortcut added before the final ReLU.</p>
@@ -294,7 +294,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <ul><li><b>Transposed convolution vs. standard convolution:</b> A transposed convolution learns spatial upsampling by broadcasting each input pixel across a weighted $F\times F$ output patch (stepped by stride $S$). Unlike standard downsampling convolution, it is the matrix transpose of convolution—not its mathematical inverse—and requires choosing kernel size divisible by stride (e.g., $2\times2, S=2$) to avoid checkerboard overlap artifacts.</li><li><b>Segmentation metrics:</b> $\text{IoU (Jaccard)}=\dfrac{|A\cap B|}{|A\cup B|}$ and $\text{Dice (F1)}=\dfrac{2|A\cap B|}{|A|+|B|}$, where $A$ is the predicted mask and $B$ is ground truth.</li></ul>
 
 <!-- ============ 8 ============ -->
-<h2 id="s8">8. Training CNNs: links to Units I–II <span class="x">added</span></h2>
+<h2 id="s8">8. Training CNNs: links to Units I–II </h2>
 <ul><li>CNNs train via the exact same forward-pass, loss computation, chain-rule backpropagation, and gradient-based optimiser pipeline from Units I–II—only the local Jacobian rules reflect weight sharing and pooling.</li><li><b>Backpropagation through convolution:</b> Because filter weight $k_{m,n}$ is shared across every spatial location $(i,j)$, its total gradient sums contributions from all windows: $\dfrac{\partial L}{\partial k_{m,n}}=\sum_{i,j}\dfrac{\partial L}{\partial y_{i,j}}\,x_{i+m,\,j+n}$.</li><li><b>Backpropagation through pooling:</b> Max pooling routes $100\%$ of the upstream gradient solely to the winning maximum element in each window (and $0$ to non-maximum positions), whereas average pooling distributes $\frac{1}{F^2}$ equally to every cell in the window.</li></ul>
 <div id="n8"></div>
 <ul><li><b>Regularisation in CNNs:</b> <b>Batch Normalisation</b> after convolutions accelerates convergence; <b>Dropout</b> ($p=0.5$) regularises large FC layers; <b>L2 weight decay</b> constrains filter norms; and <b>Data Augmentation</b> (random crops, horizontal flips, rotations, colour jitter) expands effective dataset diversity without extra labelling cost.</li><li><b>Transfer learning rule of thumb:</b> Early CNN layers learn universal Gabor-like edges and textures. For a small target dataset similar to ImageNet, freeze the convolutional backbone and train only the new classifier head; for larger or domain-shifted datasets (such as medical X-rays), unfreeze upper convolutional blocks and fine-tune end-to-end with a small learning rate ($10^{-4}\text{–}10^{-5}$).</li></ul>
@@ -302,7 +302,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <!-- ============ 9 ============ -->
 <h2 id="s9">9. Object detection</h2>
 <ul><li>Object detection simultaneously answers <b>what</b> objects are present (classification) and <b>where</b> they are located (localisation via axis-aligned bounding boxes $[x_1,y_1,x_2,y_2]$ or $[b_x,b_y,b_w,b_h]$).</li></ul>
-<h3>Intersection over Union (IoU) <span class="x">added</span></h3>
+<h3>Intersection over Union (IoU) </h3>
 <div class="box eq"><p>$$\text{IoU}=\frac{\text{Area of Overlap }(A \cap B)}{\text{Area of Union }(A \cup B)}$$ IoU ranges from $0$ (no overlap) to $1$ (exact match). Standard benchmarks treat a predicted box as a True Positive when $\text{IoU} \ge 0.50$ (or averaged across $0.50\text{–}0.95$ in COCO), and NMS uses IoU to suppress duplicate detections.</p></div>
 <div id="n9a"></div>
 
@@ -313,7 +313,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <ol><li>Select a fixed window size (e.g., $64\times64$) and input image.</li><li>Slide the window across all spatial positions with stride $S$.</li><li>Pass each cropped patch through a classifier (CNN or HOG + SVM) to predict object presence and class.</li><li>Repeat across resized image pyramid levels (multi-scale search) to catch small and large objects.</li><li>Collect all positive windows and apply NMS to eliminate duplicate boxes.</li></ol>
 <div class="sc"><table class="cmp"><tr><th>Advantages</th><th>Disadvantages</th></tr>
 <tr><td>Conceptually simple; exhaustive spatial coverage; detects objects across positions and scales; compatible with any patch classifier.</td><td>Computationally prohibitive: thousands of redundant forward passes per image; unsuited for real-time video.</td></tr></table></div>
-<h3>How many windows? <span class="x">added</span></h3>
+<h3>How many windows? </h3>
 <div id="n9b"></div>
 <div class="wid"><h4>Interactive sliding-window counter</h4>
 <div class="ctl"><label>Image <input type="number" id="swn" value="224" min="1"></label><label>Window <input type="number" id="swf" value="64" min="1"></label><label>Stride <input type="number" id="sws" value="16" min="1"></label></div><p id="swo"></p></div>
@@ -326,20 +326,20 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <p>$$\text{person: }\begin{bmatrix}1\\50\\70\\60\\70\\1\\0\end{bmatrix}\qquad\text{bird: }\begin{bmatrix}1\\150\\170\\60\\70\\0\\1\end{bmatrix}$$</p>
 <h4 style="margin:.8em 0 .2em;font:600 14px system-ui">Working of the YOLO algorithm</h4>
 <ol><li><b>Full-image CNN pass:</b> Feeds the entire resized image through a single backbone network.</li><li><b>Grid assignment:</b> Divides the image into an $S\times S$ grid; whichever cell contains an object’s ground-truth <b>centre</b> is responsible for predicting that object.</li><li><b>Bounding-box &amp; confidence prediction:</b> Each cell predicts $B$ boxes $(b_x,b_y,b_w,b_h)$ (in standard YOLO, $(b_x,b_y)$ are offsets within the cell and $(b_w,b_h)$ are normalised to image/anchor dimensions) plus confidence $p_c = P(\text{Object})\times\text{IoU}_{\text{pred}}^{\text{truth}}$.</li><li><b>Class probabilities:</b> Predicts conditional class probabilities $P(\text{Class}_i \mid \text{Object})$ for $C$ classes.</li><li><b>Class-specific confidence score:</b> Multiplies $p_c \times P(\text{Class}_i \mid \text{Object})$ to rank detections.</li><li><b>Non-Maximum Suppression (NMS):</b> Runs per class to remove overlapping duplicate boxes.</li></ol>
-<h3>Output tensor size and decoding <span class="x">added</span></h3>
+<h3>Output tensor size and decoding </h3>
 <div class="box eq"><p>Output tensor shape $=S\times S\times(B\cdot5+C)$ for $B$ boxes per cell ($5$ numbers each: $p_c,b_x,b_y,b_w,b_h$) and $C$ classes. Original YOLOv1 used $S=7$, $B=2$, $C=20$ (PASCAL VOC), yielding $7\times7\times30 = 1{,}470$ outputs per image.</p></div>
 <div id="n9c"></div>
 <ul><li><b>Anchor boxes:</b> Modern YOLO variants (YOLOv2–v8+) assign multiple predefined aspect-ratio priors (anchors) per cell so multiple objects whose centres fall inside the same grid cell (such as a person standing in front of a car) can be detected simultaneously.</li></ul>
 <div class="sc"><table class="cmp"><tr><th>Advantages of YOLO</th><th>Disadvantages of YOLO</th></tr>
 <tr><td>1. Real-time inference speed ($\ge 45\text{ FPS}$)<br>2. Global image context reduces false background positives<br>3. End-to-end single-network training<br>4. Strong cross-domain generalisation</td><td>1. Struggles with clusters of very small objects<br>2. Slightly coarser localisation than two-stage detectors<br>3. Fixed per-cell capacity without dense anchors</td></tr></table></div>
-<h3>Non-Maximum Suppression (NMS) <span class="x">added</span></h3>
+<h3>Non-Maximum Suppression (NMS) </h3>
 <ol><li>Discard all predicted boxes whose confidence score falls below a minimum score threshold (e.g., $0.25$).</li><li>Select the box with the <b>highest remaining score</b> and add it to the final detections.</li><li>Compute IoU between this winning box and all other boxes of the <b>same class</b>; suppress any box with $\text{IoU} > \tau_{\text{NMS}}$ (typically $0.5$).</li><li>Repeat steps 2–3 until no candidate boxes remain.</li></ol>
 <div id="n9d"></div>
 <div class="wid" id="yw"><h4>Interactive: YOLO grid and NMS</h4>
 <div class="ctl"><label>Grid S <input type="range" id="ywS" min="3" max="13" value="7"> <b id="ywSv">7</b></label><label>IoU threshold <input type="range" id="ywT" min="0.1" max="0.9" step="0.05" value="0.5"> <b id="ywTv">0.50</b></label></div>
 <svg class="plt" id="ywp" viewBox="0 0 300 300" style="max-width:360px"></svg><div id="ywl"></div></div>
 <ul><li>Solid outlines indicate kept boxes; dashed outlines indicate suppressed duplicates. Shaded grid cells mark the cell containing each kept box’s centre.</li></ul>
-<h3>Metrics and detector families <span class="x">added</span></h3>
+<h3>Metrics and detector families </h3>
 <ul><li>$\text{Precision}=\dfrac{TP}{TP+FP}$ and $\text{Recall}=\dfrac{TP}{TP+FN}$. <b>Average Precision (AP)</b> integrates the Precision–Recall curve for a single class at a chosen IoU threshold, and <b>mean Average Precision (mAP)</b> averages AP across all $C$ classes.</li></ul>
 <div class="sc"><table class="cmp"><tr><th>Detector Family</th><th>Architecture &amp; Speed/Accuracy Trade-off</th></tr>
 <tr><td>R-CNN</td><td>Extracts $\approx 2{,}000$ external region proposals (Selective Search) and runs a full CNN on each crop; accurate but very slow ($\sim 40\text{ s/image}$).</td></tr>
@@ -348,7 +348,7 @@ svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
 <tr><td>YOLO family</td><td>Single-pass grid/anchor-free regression with real-time throughput and strong accuracy.</td></tr></table></div>
 
 <!-- ============ 10 ============ -->
-<h2 id="s10">10. Advanced topics <span class="x">added</span></h2>
+<h2 id="s10">10. Advanced topics </h2>
 <details open><summary>1. Depthwise separable convolution (MobileNet &amp; edge deployment)</summary>
 <ul><li><b>Why it was invented:</b> Standard 3D convolutions simultaneously filter spatial structure and mix all $C$ channels in one coupled operation, requiring $F^2 \cdot C \cdot K$ multiplications per spatial pixel—too heavy for smartphones, drones, and embedded microcontrollers.</li>
 <li><b>How it factorises convolution into two lightweight steps:</b>
