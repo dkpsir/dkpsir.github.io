@@ -1,5 +1,5 @@
 <style>
-.common-nav {
+#nav-placeholder .common-nav {
   margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
@@ -9,10 +9,10 @@
   z-index: 200;
 }
 
-.common-nav > a,
-.nav-dd-btn {
-  color: #fff;
-  background: transparent;
+#nav-placeholder .common-nav > a,
+#nav-placeholder .nav-dd-btn {
+  color: #ffffff !important;
+  background: transparent !important;
   border: none;
   text-decoration: none;
   font-weight: 600;
@@ -27,28 +27,28 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.common-nav > a:hover,
-.common-nav > a:focus-visible,
-.nav-dd:hover > .nav-dd-btn,
-.nav-dd:focus-within > .nav-dd-btn,
-.nav-dd.open > .nav-dd-btn {
-  background: #ffd166;
-  color: #062a63;
+#nav-placeholder .common-nav > a:hover,
+#nav-placeholder .common-nav > a:focus-visible,
+#nav-placeholder .nav-dd:hover > .nav-dd-btn,
+#nav-placeholder .nav-dd:focus-within > .nav-dd-btn,
+#nav-placeholder .nav-dd.open > .nav-dd-btn {
+  background: #ffd166 !important;
+  color: #062a63 !important;
   text-decoration: none;
 }
 
-.nav-dd {
+#nav-placeholder .nav-dd {
   position: relative;
   display: inline-block;
 }
 
-.nav-dd-menu {
+#nav-placeholder .nav-dd-menu {
   display: none;
   position: absolute;
   top: calc(100% + 4px);
   left: 0;
   min-width: 230px;
-  background: #ffffff;
+  background: #ffffff !important;
   border-radius: 8px;
   box-shadow: 0 8px 22px rgba(6, 42, 99, 0.22);
   border: 1px solid #d5e0ea;
@@ -56,18 +56,18 @@
   z-index: 300;
 }
 
-.nav-dd:hover .nav-dd-menu,
-.nav-dd:focus-within .nav-dd-menu,
-.nav-dd.open .nav-dd-menu {
+#nav-placeholder .nav-dd:hover .nav-dd-menu,
+#nav-placeholder .nav-dd:focus-within .nav-dd-menu,
+#nav-placeholder .nav-dd.open .nav-dd-menu {
   display: block;
 }
 
-.nav-dd-menu a,
-.nav-dd-menu a:link,
-.nav-dd-menu a:visited {
+#nav-placeholder .nav-dd-menu a,
+#nav-placeholder .nav-dd-menu a:link,
+#nav-placeholder .nav-dd-menu a:visited {
   display: block;
-  color: #0b3d91;
-  background: transparent;
+  color: #0b3d91 !important;
+  background: transparent !important;
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
@@ -76,13 +76,13 @@
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-.nav-dd-menu a:hover,
-.nav-dd-menu a:focus-visible {
-  background: #0f6ab4;
-  color: #ffffff;
+#nav-placeholder .nav-dd-menu a:hover,
+#nav-placeholder .nav-dd-menu a:focus-visible {
+  background: #0f6ab4 !important;
+  color: #ffffff !important;
 }
 
-.nav-caret {
+#nav-placeholder .nav-caret {
   font-size: 11px;
   line-height: 1;
 }
