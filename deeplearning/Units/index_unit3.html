@@ -1,482 +1,689 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Unit 3 - Deep Learning</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Learning – Unit III | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
 <style>
-
-body{
-    margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#f4f7fc;
-    color:#333;
-}
-
-header{
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
-header h1{
-    margin:0;
-    font-size:38px;
-}
-
-header p{
-    margin-top:8px;
-    font-size:20px;
-}
-
-.container{
-    width:92%;
-    max-width:1200px;
-    margin:30px auto;
-}
-
-.card{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.12);
-}
-
-/* ---------- Topic Heading ---------- */
-
-.topic-heading{
-
-    color:#cc0000;
-    font-size:34px;
-    font-weight:bold;
-    text-align:left;
-    margin-top:40px;
-    margin-bottom:20px;
-    border-left:8px solid #cc0000;
-    padding-left:15px;
-
-}
-
-
-
-/* ================= Fixed Navigation Bar ================= */
-
-.top-navbar{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100px;
-
-    background:#003366;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:0 25px;
-
-    box-sizing:border-box;
-
-    z-index:9999;
-
-    box-shadow:0 3px 10px rgba(0,0,0,0.25);
-
-}
-
-.nav-left{
-
-    flex:1;
-
-}
-
-.nav-center{
-
-    flex:2;
-
-    text-align:center;
-
-    font-size:28px;
-
-    font-weight:bold;
-
-}
-
-.nav-right{
-
-    flex:1;
-
-    text-align:right;
-
-}
-
-.top-navbar a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-}
-
-.top-navbar a:hover{
-
-    color:#ffcc00;
-
-}
-
-/* Leave space for the fixed bar */
-
-body{
-
-    padding-top:104px;
-
-}
-/* ---------- Image ---------- */
-
-.image{
-
-    text-align:center;
-    margin-bottom:50px;
-
-}
-
-.image img{
-
-    width:100%;
-    max-width:1100px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-.two-column{
-
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-    margin-bottom:30px;
-
-}
-
-.left-column{
-
-    flex:2;
-
-}
-
-.right-column{
-
-    flex:1;
-    text-align:center;
-
-}
-
-.right-column img{
-
-    width:100%;
-    max-width:380px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-h3{
-
-    color:#003366;
-    font-size:26px;
-    margin-top:25px;
-
-}
-
-p,li{
-
-    font-size:20px;
-    line-height:1.8;
-
-}
-
-.formula-box{
-
-    background:#f8f9fa;
-    border-left:6px solid #0066cc;
-    padding:15px 20px;
-    margin:20px 0;
-    font-size:24px;
-    font-family:"Cambria Math","Times New Roman",serif;
-
-}
-
-hr{
-
-    margin:35px 0;
-
-}
-
-/* ---------- Buttons ---------- */
-
-.buttons{
-
-    text-align:center;
-    margin-top:30px;
-
-}
-
-.btn{
-
-    display:inline-block;
-    text-decoration:none;
-    background:#0066cc;
-    color:white;
-    padding:12px 22px;
-    margin:8px;
-    border-radius:6px;
-    font-weight:bold;
-
-}
-
-.btn:hover{
-
-    background:#004c99;
-
-}
-
-footer{
-
-    margin-top:40px;
-    background:#003366;
-    color:white;
-    text-align:center;
-    padding:18px;
-
-}
-/* ================= Reading Progress Bar ================= */
-
-#progress-container{
-
-    position:fixed;
-
-    top:100px;          /* Same as navbar height */
-
-    left:0;
-
-    width:100%;
-
-    height:6px;
-
-    background:#d0d0d0;
-
-    z-index:9999;
-
-}
-
-#progress-bar{
-
-    width:0%;
-
-    height:100%;
-
-    background:#d32f2f;;     /* Bright Red */
-
-    transition:width 0.15s linear;
-
-}
-</style>
-
-</head>
-
-<body>
-<div id="progress-container">
-
-    <div id="progress-bar"></div>
-
-</div>
-<div class="top-navbar">
-
-    <div class="nav-left">
-        <a href="../index.html">Deep Learning Home</a>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+/* Unit III additions */
+.x{display:inline-block;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;margin-left:8px;border-radius:10px;vertical-align:middle;color:var(--card);background:var(--wa)}
+.mx{display:inline-table;width:auto;margin:4px 6px;vertical-align:top}.mx td{min-width:34px;height:30px;padding:2px 7px;font:14px ui-monospace,Menlo,Consolas,monospace;text-align:center}
+.mx td.hl{background:color-mix(in srgb,var(--wa) 38%,var(--card))!important;font-weight:700}.mx td.pad{color:var(--mut)}.mx td.done{background:color-mix(in srgb,var(--ac2) 26%,var(--card))!important}.mx td.cur{background:var(--ac)!important;color:var(--card);font-weight:700}
+.mx caption{caption-side:top;font:600 12px system-ui,sans-serif;color:var(--mut);padding:2px}
+.mxs{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;justify-content:center}
+.eqs{font:14px/1.6 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}
+.wid{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--ac2);border-radius:6px;padding:10px 14px;margin:1em 0}
+.wid>h4{margin:0 0 6px;font:700 14px system-ui,sans-serif;color:var(--ac2)}
+.ctl label{font:13px system-ui,sans-serif;color:var(--mut)}.ctl input[type=number]{width:68px}
+.ctl button.sec{background:var(--card);color:var(--ink)}
+.flow svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.flow rect{stroke-width:1.4}
+.flow .t1{font:600 12px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.flow .t2{font:11px system-ui,sans-serif;fill:var(--mut);text-anchor:middle}.flow .t3{font:600 11px system-ui,sans-serif;fill:var(--ac);text-anchor:middle}
+.flow .arr{stroke:var(--mut);stroke-width:1.6;fill:none}.flow .skip{stroke:var(--wa);stroke-width:2;fill:none}
+.k-in{fill:color-mix(in srgb,var(--mut) 14%,var(--card));stroke:var(--mut)}.k-conv{fill:color-mix(in srgb,var(--wa) 18%,var(--card));stroke:var(--wa)}.k-pool{fill:color-mix(in srgb,var(--ac) 16%,var(--card));stroke:var(--ac)}.k-fc{fill:color-mix(in srgb,var(--ac2) 16%,var(--card));stroke:var(--ac2)}.k-add{fill:color-mix(in srgb,#be123c 14%,var(--card));stroke:#be123c}
+canvas.px{image-rendering:pixelated;width:240px;max-width:100%;height:auto;border:1px solid var(--bd);border-radius:4px;background:#000}
+.kg{display:inline-grid;grid-template-columns:repeat(3,54px);gap:3px}.kg input{width:54px;padding:4px;text-align:center}
+.cmp td:first-child{text-align:left;font-weight:600}
+.rm{color:var(--mut);font:13px system-ui,sans-serif}
+svg.plt{width:100%;max-width:560px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+svg.plt text{font:11px system-ui,sans-serif;fill:var(--ink)}
+.sup{opacity:.45}
+.win-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}
+.win-card{background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;font:13px/1.5 system-ui,sans-serif}
+.win-card b{color:var(--ac)}
+</style></head><body>
+
+<header class="site-header">
+
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
     </div>
 
-    <div class="nav-center">
-        UNIT 3 : Convolutional Neural Networks
-    </div>
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
 
-    <div class="nav-right">
-        <a href="index_learning_material.html">Learning Material Home ➜</a>
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit III sections"><b>Deep Learning · Unit III</b><a href="#s1">1 Introduction to CNNs</a><a href="#s2">2 Convolution</a><a href="#s3">3 Kernels (filters)</a><a href="#s4">4 Stride, padding, size</a><a href="#s5">5 Pooling &amp; flattening</a><a href="#s6">6 Receptive field, 1×1 conv</a><a href="#s7">7 Classic architectures</a><a href="#s8">8 Training CNNs</a><a href="#s9">9 Object detection</a><a href="#s10">10 Advanced topics</a><a href="#s11">11 Application problems</a><a href="#s12">12 Quick revision</a></nav>
+<main>
+<h2 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit III</h2>
+<ul><li>Covers convolutional neural networks: convolution, kernels, stride, padding, pooling, classic architectures (AlexNet, VGG16, GoogLeNet, ResNet, U-Net), and object detection (YOLO, sliding window).</li><li>Sections tagged <span class="x">added</span> expand on motivation, parameter counts, receptive fields, training links, detection metrics, and modern architectural building blocks. Open any <b>Solution</b> block to inspect the complete step-by-step arithmetic and physical interpretation.</li><li>Includes all standard numerical exercises in their respective sections plus Section 11 application problems and interactive simulators (convolution step-through, pooling, filter lab, ResNet gradient flow, and YOLO grid with NMS).</li></ul>
+
+<!-- ============ 1 ============ -->
+<h2 id="s1">1. Introduction to CNNs</h2>
+<ul><li>A <b>Convolutional Neural Network (CNN)</b> is a deep learning model designed primarily for grid-structured data such as images and video.</li><li>It uses <b>convolution</b> and <b>pooling</b> operations to automatically extract spatial hierarchies of features—from low-level edges and corners to mid-level textures and high-level object parts.</li><li>The extracted feature maps are then <b>flattened</b> (or globally pooled) and passed to fully connected layers, which compute class scores or regression outputs.</li></ul>
+<div class="box eq"><p><b>Pipeline:</b> Input image → Convolution → ReLU → Pooling → Flatten → Fully connected → Output</p></div>
+<figure><img src="images/unit3_1.webp" alt="CNN pipeline" loading="lazy"><figcaption>Fig 1 – CNN pipeline: feature extraction (convolution + ReLU + pooling, repeated) followed by classification (flatten, fully connected, softmax).</figcaption></figure>
+<h3>Applications</h3>
+<div class="sc"><table class="ap"><tr><th>Application</th><th>What the CNN does</th></tr>
+<tr><td>Face recognition</td><td>Identifies and verifies individuals from images or video (phones, security systems).</td></tr>
+<tr><td>Medical image analysis</td><td>Detects diseases such as tumours or pneumonia from X-ray, MRI, and CT images.</td></tr>
+<tr><td>Autonomous vehicles</td><td>Recognises traffic signs, pedestrians, and road lanes in real time.</td></tr>
+<tr><td>Object detection</td><td>Detects and tracks multiple objects in video streams (surveillance, robotics).</td></tr>
+<tr><td>Image classification</td><td>Assigns whole images to categories such as animals, vehicles, or everyday objects.</td></tr>
+<tr><td>Handwriting recognition</td><td>Reads digits and characters for postal routing and cheque processing.</td></tr></table></div>
+
+<h3>How images are stored</h3>
+<ul><li><b>Grayscale image:</b> One intensity channel; each pixel is an integer in $0\text{–}255$ (black to white). Stored as a 2D matrix of size $\text{Height} \times \text{Width}$, requiring one-third the memory and input weights of RGB.</li><li><b>Colour (RGB) image:</b> Three channels (Red, Green, Blue); each pixel has three intensities in $0\text{–}255$. Stored as a 3D tensor $\text{Height} \times \text{Width} \times 3$, essential when colour cues separate classes (e.g., traffic lights or skin lesions).</li></ul>
+<div class="grid"><figure><img src="images/unit3_2.webp" alt="Pixel matrix and grayscale picture" loading="lazy"><figcaption>Fig 2 – (a) Pixel intensities of a small image; (b) the same grid rendered as shades from black (0) to white (255).</figcaption></figure><figure><img src="images/unit3_3.webp" alt="RGB channels of a cat image" loading="lazy"><figcaption>Fig 3 – A colour image consists of three stacked 2D matrices (R, G, B).</figcaption></figure></div>
+<figure><img src="images/unit3_4.webp" alt="Colour image beside its grayscale version" loading="lazy"><figcaption>Fig 4 – Colour image and its grayscale representation.</figcaption></figure>
+
+<h3>Feature extraction</h3>
+<ul><li>Feature extraction automatically learns edge detectors, texture filters, and shape templates directly from training images instead of relying on hand-crafted descriptors.</li><li>Each feature-extraction stage combines <b>convolution</b> (local pattern matching), <b>ReLU</b> (non-linear thresholding that suppresses negative responses), and <b>pooling</b> (spatial downsampling that summarises local regions).</li><li>Stacking these stages builds a <b>feature hierarchy</b>: early layers respond to oriented edges; middle layers combine edges into textures and parts; deep layers recognise whole objects.</li></ul>
+
+<h3>Why a CNN instead of an MLP? <span class="x">added</span></h3>
+<ul><li>A Multi-Layer Perceptron (MLP) requires flattening an image into a single 1D vector, connecting every pixel to every hidden neuron. For realistic resolutions, this creates an unmanageable number of weights and destroys 2D spatial neighbourhood structure.</li><li>A convolutional layer slides the <b>same small kernel</b> across every spatial location, leveraging three key inductive biases: <b>parameter sharing</b> (one filter reused everywhere), <b>sparse local connectivity</b> (each output depends only on a small $F\times F$ patch), and <b>translation equivariance</b> (shifting an object in the input shifts its activation pattern in the feature map).</li></ul>
+<div id="n1"></div>
+<div class="box eq"><p><b>Physical take-away:</b> For a $224\times224\times3$ image, a single dense layer to $1{,}000$ units requires $150{,}528{,}000$ weights, whereas $64$ convolutional filters of size $3\times3\times3$ need only $1{,}728$ weights ($+ 64$ biases $= 1{,}792$ parameters)—an $\approx 87{,}111\times$ reduction while preserving 2D geometry.</p></div>
+
+<!-- ============ 2 ============ -->
+<h2 id="s2">2. Convolution</h2>
+<ul><li>Convolution is the core spatial filtering operation that produces a <b>feature map</b> highlighting where a specific visual pattern occurs in the input image.</li><li>Applying $K$ distinct filters to the same input yields $K$ stacked feature maps, each capturing a different visual cue (e.g., horizontal edges, vertical edges, corners).</li></ul>
+<h3>Convolution steps</h3>
+<ol><li><b>Select a filter (kernel):</b> Choose a small weight matrix (such as $3\times3$ or $2\times2$) with fixed or learnable entries.</li><li><b>Place the filter</b> at the top-left corner of the input (after adding zero padding around the border if $P > 0$).</li><li><b>Multiply element-wise and sum</b> all overlapping products (plus bias $b$, if used) to compute one scalar output entry.</li><li><b>Store</b> this scalar at the corresponding $(i, j)$ cell of the output feature map.</li><li><b>Slide</b> the filter horizontally by stride $S$ (and vertically by $S$ at the end of each row) until the entire valid region is covered.</li></ol>
+<div class="box eq"><p>For input $x$ and an $F\times F$ kernel $k$: $\;y_{i,j}=\displaystyle\sum_{m=0}^{F-1}\sum_{n=0}^{F-1}x_{i\cdot S+m,\,j\cdot S+n}\;k_{m,n}\;(+\,b)$</p></div>
+
+<h3>Worked Example 1: $4\times4$ input, $3\times3$ sharpening kernel</h3>
+<div id="n2"></div>
+
+<h3>Worked Example 2: Convolution with vertical-edge kernel ($4\times4$ input, $3\times3$ kernel)</h3>
+<p>Determine the output feature map by performing convolution with stride $S=1$ and padding $P=0$ on the given $4\times4$ source image and $3\times3$ kernel:</p>
+<div id="ex_conv2"></div>
+
+<div class="wid" id="cw"><h4>Interactive: step the kernel across the image</h4>
+<div class="ctl"><label>Kernel <select id="cwk"></select></label><label>Padding <select id="cwp"><option>0</option><option>1</option></select></label><label>Stride <select id="cws"><option>1</option><option>2</option></select></label><button id="cwprev" class="sec">◀ Prev</button><button id="cwnext">Next ▶</button><button id="cwplay" class="sec">Play</button><button id="cwreset" class="sec">Reset</button></div>
+<div class="mxs" id="cwm"></div><div class="eqs" id="cwe"></div><p class="note" id="cwi"></p></div>
+<ul><li>The amber window is multiplied element-wise with the kernel and summed; the result fills the active cell of the feature map. Try padding $P=1$ to preserve the $4\times4$ output size, or stride $S=2$ to downsample.</li></ul>
+
+<h3>Convolution → ReLU → pooling on the same image <span class="x">added</span></h3>
+<div id="n2b"></div>
+
+<h3>Filters across multi-channel inputs <span class="x">added</span></h3>
+<ul><li>For a multi-channel input (such as RGB with $C=3$ channels, or a deep hidden layer with $C=64$ channels), a single filter is a 3D volume of shape $F\times F\times C$: one $F\times F$ slice per input channel. Element-wise products across <b>all $C$ channels are summed together</b> into a single scalar, so one 3D filter produces <b>one</b> 2D feature map.</li><li>Applying $K$ independent filters produces $K$ stacked feature maps, meaning the <b>number of filters $K$ sets the output channel depth</b>.</li></ul>
+<div class="box eq"><p>Trainable parameters in one convolution layer $=(F\cdot F\cdot C+1)\,K$ (where $+1$ accounts for one scalar bias per filter). Parameter count is completely <b>independent of input height $H$ and width $W$</b>.</p></div>
+<div id="n2c"></div>
+<details><summary>Advanced note: “convolution” in deep-learning libraries is cross-correlation <span class="x">added</span></summary><p>Strict mathematical convolution flips the kernel both horizontally and vertically ($180^\circ$ rotation) before sliding it. Deep-learning frameworks (PyTorch, TensorFlow/Keras) do <b>not</b> flip the kernel; they slide it as stored, which is technically <b>cross-correlation</b>. Because kernel weights are <i>learned</i> via gradient descent, the network simply learns the unflipped filter directly, producing identical representational power.</p></details>
+
+<!-- ============ 3 ============ -->
+<h2 id="s3">3. Kernels (filters)</h2>
+<ul><li>Kernels (filters) are small weight matrices—commonly $3\times3$, $5\times5$, or $7\times7$—that act as local pattern detectors across the spatial grid.</li><li>Using multiple kernels in parallel enables a single layer to detect edges at several orientations, colour contrasts, and textures simultaneously.</li></ul>
+<h3>1. Edge-detection kernels</h3>
+<ul><li>Highlight sudden intensity transitions along horizontal, vertical, or diagonal directions—the foundational cues for shape recognition.</li><li><b>Sobel:</b> Computes a smoothed first derivative ($[1,2,1]$ weighting perpendicular to the edge) to detect horizontal or vertical edges robustly against noise. <b>Prewitt:</b> Similar to Sobel but uses uniform $[1,1,1]$ weights. <b>Laplacian:</b> Approximates the 2D second derivative ($\nabla^2 I$), responding isotropically to edges and corners in all directions.</li></ul>
+<div class="sc"><table class="cmp"><tr><th>Kernel</th><th>Matrix</th><th>What It Detects &amp; Mathematical Property</th></tr>
+<tr><td>Sobel $G_x$</td><td>$\begin{bmatrix}-1&0&1\\-2&0&2\\-1&0&1\end{bmatrix}$</td><td>Vertical edges (horizontal gradient $\partial I/\partial x$); weights sum to $0$.</td></tr>
+<tr><td>Sobel $G_y$</td><td>$\begin{bmatrix}-1&-2&-1\\0&0&0\\1&2&1\end{bmatrix}$</td><td>Horizontal edges (vertical gradient $\partial I/\partial y$); weights sum to $0$.</td></tr>
+<tr><td>Prewitt $G_x$</td><td>$\begin{bmatrix}-1&0&1\\-1&0&1\\-1&0&1\end{bmatrix}$</td><td>Vertical edges with equal row weights; weights sum to $0$.</td></tr>
+<tr><td>Laplacian</td><td>$\begin{bmatrix}0&1&0\\1&-4&1\\0&1&0\end{bmatrix}$</td><td>Omnidirectional edges and fine blobs (second derivative); weights sum to $0$.</td></tr>
+<tr><td>Sharpening</td><td>$\begin{bmatrix}0&-1&0\\-1&5&-1\\0&-1&0\end{bmatrix}$</td><td>Enhances local contrast ($I - \nabla^2 I$); weights sum to $1$.</td></tr>
+<tr><td>Box blur</td><td>$\tfrac19\begin{bmatrix}1&1&1\\1&1&1\\1&1&1\end{bmatrix}$</td><td>Uniform neighbourhood average; weights sum to $1$ (preserves mean brightness).</td></tr>
+<tr><td>Gaussian blur</td><td>$\tfrac1{16}\begin{bmatrix}1&2&1\\2&4&2\\1&2&1\end{bmatrix}$</td><td>Distance-weighted smooth average; weights sum to $1$ without ringing artifacts.</td></tr></table></div>
+<h3>2. Sharpening kernels</h3>
+<ul><li>Boosts high-frequency detail by adding the negative Laplacian back to the centre pixel: $5\cdot\text{centre}-(\text{up}+\text{down}+\text{left}+\text{right})$. Because the entries sum to $1$, uniform flat areas retain their exact original brightness while edges become crisper.</li></ul>
+<h3>3. Smoothing (blurring) kernels</h3>
+<ul><li>Suppresses high-frequency sensor noise prior to edge detection or downsampling. <b>Box blur</b> weights all neighbours equally, whereas <b>Gaussian blur</b> gives highest weight to the centre pixel and decays smoothly outward.</li></ul>
+<h3>Numerical: Sobel on a step edge <span class="x">added</span></h3>
+<div id="n3"></div>
+<div class="wid" id="fl"><h4>Interactive filter lab</h4>
+<div class="ctl"><label>Kernel <select id="flk"></select></label><span id="flcus" style="display:none"></span><span class="note" id="flinfo"></span></div>
+<div class="mxs" style="gap:18px;margin-top:8px"><figure style="margin:0"><canvas id="flin" class="px" width="24" height="24"></canvas><figcaption>Input ($24\times24$)</figcaption></figure><figure style="margin:0"><canvas id="flout" class="px" width="24" height="24"></canvas><figcaption>Output</figcaption></figure></div></div>
+<ul><li>Edge and Laplacian kernels have weights summing to $0$, so constant regions output $0$ (black) and only intensity transitions light up; the display scales $|\text{response}|$ to the maximum value. Blur and sharpen kernels sum to $1$ and are shown directly (clamped to $0\text{–}255$).</li></ul>
+
+<!-- ============ 4 ============ -->
+<h2 id="s4">4. Stride, padding, and output size</h2>
+<h3>Stride</h3>
+<ul><li><b>Stride ($S$):</b> The step size (in pixels) by which the kernel slides across the input. <b>Stride $1$</b> extracts dense, fine-grained spatial features; <b>stride $2$ or $3$</b> skips intermediate positions, downsampling the feature map, cutting computation by $S^2$, and expanding the effective receptive field of deeper layers.</li></ul>
+<figure><img src="images/unit3_6.webp" alt="Stride 1 and stride 2" loading="lazy"><figcaption>Fig 5 – With stride $1$ the filter advances one pixel per step; with stride $2$ it jumps two pixels, halving output dimensions.</figcaption></figure>
+<h3>Padding</h3>
+<ul><li><b>Padding ($P$):</b> Adding a border of dummy pixels (typically zeros) around the input prior to convolution.</li><li><b>Why padding is essential:</b> Without padding, every convolution shrinks the spatial map by $F-1$ pixels (collapsing deep networks rapidly), and border/corner pixels participate in far fewer filter windows than interior pixels—causing edge information loss.</li><li><b>Valid padding ($P=0$):</b> No border added; only windows fitting completely inside the original image are evaluated, so output shrinks.</li><li><b>Same padding:</b> Pads evenly so the output height and width match the input when $S=1$.</li><li><b>Zero padding:</b> Fills the added border with $0$s—standard in CNNs because $0\times w = 0$ adds zero bias or computation.</li></ul>
+<figure><img src="images/unit3_7.webp" alt="Zero padding of 1 on a 3 by 3 input" loading="lazy"><figcaption>Fig 6 – Zero padding $P=1$ around a $3\times3$ input produces a $5\times5$ padded matrix.</figcaption></figure>
+<h3>Output-size formula</h3>
+<div class="box eq"><p>$$\text{Output size } O=\left\lfloor\frac{N+2P-F}{S}\right\rfloor+1$$ where $N$ = input size, $F$ = filter size, $P$ = padding per side, and $S$ = stride. For non-square inputs ($H \times W$), apply the formula separately along height and width: $H_{\text{out}}=\lfloor(H+2P_h-F_h)/S_h\rfloor+1$ and $W_{\text{out}}=\lfloor(W+2P_w-F_w)/S_w\rfloor+1$. The floor $\lfloor\cdot\rfloor$ drops any trailing partial window that extends past the padded border.</p></div>
+<div class="box eq"><p><b>Same-padding rule <span class="x">added</span>:</b> For stride $S=1$ and odd kernel size $F$, output size equals input size ($O=N$) when $P=\dfrac{F-1}{2}$ (so $F=3\Rightarrow P=1$, $F=5\Rightarrow P=2$, $F=7\Rightarrow P=3$).</p></div>
+
+<h3>Worked Example 3: Output size with stride $2$ ($64\times64$ input, $3\times3$ kernel)</h3>
+<p>For a $64\times64$ input image and a $3\times3$ kernel, determine the output feature map size with stride $S=2$ for <b>(i)</b> no padding ($P=0$) and <b>(ii)</b> padding $P=1$:</p>
+<div id="ex_size64"></div>
+
+<div id="n4"></div>
+<div class="wid"><h4>Interactive size calculator</h4>
+<div class="ctl"><label>N <input type="number" id="szn" value="64" min="1"></label><label>F <input type="number" id="szf" value="3" min="1"></label><label>P <input type="number" id="szp" value="1" min="0"></label><label>S <input type="number" id="szs" value="2" min="1"></label></div>
+<p id="szo"></p></div>
+
+<!-- ============ 5 ============ -->
+<h2 id="s5">5. Pooling and flattening</h2>
+<ul><li><b>Pooling</b> is a parameter-free spatial downsampling operation that summarises each local window (typically $2\times2$ with stride $2$) into a single representative number, reducing spatial dimensions while keeping channel depth unchanged.</li><li><b>Why pooling helps:</b> It cuts memory and computation for subsequent layers, widens the receptive field, and provides <b>local translation invariance</b>—small pixel shifts within a pooling window yield the exact same pooled value.</li></ul>
+<div class="sc"><table class="ap"><tr><th>Type</th><th>Operation</th><th>Physical Behaviour &amp; Use Case</th></tr>
+<tr><td>Max pooling</td><td>Outputs the maximum activation in each window.</td><td>Preserves the strongest feature response (e.g., sharpest edge or corner); standard in classification backbones.</td></tr>
+<tr><td>Average pooling</td><td>Outputs the arithmetic mean of each window.</td><td>Smoothly aggregates background and foreground intensity; used in early LeNet and final Global Average Pooling.</td></tr>
+<tr><td>Sum pooling</td><td>Outputs the sum of all entries in each window.</td><td>Equivalent to average pooling scaled by window area $F^2$.</td></tr></table></div>
+<figure><img src="images/unit3_9.webp" alt="Average and max pooling" loading="lazy"><figcaption>Fig 7 – $2\times2$ pooling with stride $2$ on a $4\times4$ map: average pooling (left) and max pooling (right).</figcaption></figure>
+
+<h3>Worked Example 4: Maximum pooling ($4\times4$ input with negative values, $2\times2$ window, stride $2$)</h3>
+<p>Determine the output feature map by performing maximum pooling with pool size $2\times2$ and stride $S=2$ on the given $4\times4$ source image:</p>
+<div id="ex_pool4"></div>
+
+<h3>Worked Example 5: Combined Convolution + Max Pooling ($4\times4$ input, $2\times2$ kernel)</h3>
+<p>Determine the final output feature map by performing one convolution operation (kernel $2\times2$ of all $1$s, stride $S=1$, padding $P=0$) followed by maximum pooling (pool size $2\times2$, stride $S=2$) on the given $4\times4$ source image:</p>
+<div id="ex_convpool"></div>
+
+<div class="wid" id="pw"><h4>Interactive: max vs average pooling ($2\times2$, stride 2)</h4>
+<div class="ctl"><button id="pwn">Next window ▶</button><button id="pwr" class="sec">Reset</button></div>
+<div class="mxs" id="pwm"></div><p class="note" id="pwi"></p></div>
+<h3>Why max pooling gives small shift invariance <span class="x">added</span></h3>
+<div id="n5"></div>
+<ul><li><b>Output size:</b> Follows the exact same formula $\lfloor(N-F)/S\rfloor+1$ (with $P=0$). A $2\times2$ pool with stride $2$ halves both height and width, reducing activation count by $4\times$.</li><li><b>Global Average Pooling (GAP):</b> Averages each entire $H\times W$ feature map into a single scalar, collapsing an $H\times W\times C$ tensor into a $1\times1\times C$ vector with <b>zero learnable parameters</b>. Replacing flatten + dense layers with GAP dramatically cuts overfitting (used in GoogLeNet and ResNet).</li></ul>
+<h3>Flattening</h3>
+<ul><li>Flattening reshapes the final 3D feature volume ($H \times W \times C$) into a 1D vector of length $H\cdot W\cdot C$, serving as the interface between spatial convolutional layers and fully connected classification layers.</li></ul>
+<figure><img src="images/unit3_10.webp" alt="Flattening a 3 by 3 map" loading="lazy"><figcaption>Fig 8 – Flattening a pooled $3\times3$ feature map into a 1D vector of $9$ elements.</figcaption></figure>
+<h3>CNN architecture, layer by layer</h3>
+<ol><li><b>Input layer:</b> Accepts raw pixel tensor of shape $H \times W \times C$.</li><li><b>Convolution layer:</b> Slides $K$ learnable filters across the input to produce $K$ feature maps.</li><li><b>ReLU activation:</b> Applies $\max(0, z)$ element-wise, introducing non-linearity and sparsity.</li><li><b>Pooling layer:</b> Downsamples spatial dimensions ($H, W$) while keeping channel count $K$ fixed.</li><li><b>Repeated Conv + ReLU + Pool blocks:</b> Progressively reduces spatial resolution while increasing channel depth and semantic abstraction.</li><li><b>Flatten (or GAP):</b> Converts the final 3D activation tensor into a 1D feature vector.</li><li><b>Fully connected (dense) layer:</b> Combines global features to compute raw class logits.</li><li><b>Softmax output:</b> Normalises logits into a probability distribution summing to $1$ across classes.</li></ol>
+
+<!-- ============ 6 ============ -->
+<h2 id="s6">6. Receptive field and 1×1 convolution <span class="x">added</span></h2>
+<ul><li>The <b>receptive field</b> ($r_l$) of a neuron at layer $l$ is the spatial patch size ($r_l \times r_l$ pixels) in the original input image that can affect its activation. Tracking receptive fields ensures deeper neurons see enough surrounding context to recognise whole objects.</li></ul>
+<div class="box eq"><p>$$r_l=r_{l-1}+(F_l-1)\,j_{l-1},\qquad j_l=j_{l-1}S_l$$ starting from $r_0=1$ and $j_0=1$, where $j_l$ is the cumulative stride (“jump”) between adjacent output units measured in input pixels.</p></div>
+<h3>Why VGG stacks $3\times3$ filters</h3>
+<ul><li>Two consecutive $3\times3$ layers (stride $1$) achieve a $5\times5$ receptive field, and three consecutive $3\times3$ layers achieve a $7\times7$ receptive field—while using $45\%$ fewer weights than a single $7\times7$ filter and inserting three ReLU non-linearities instead of one.</li></ul>
+<div id="n6"></div>
+<h3>1×1 convolution (Network-in-Network / bottleneck layer)</h3>
+<ul><li>A $1\times1$ convolution operates across a single spatial pixel $(i, j)$ but spans all $C$ input channels—acting identically to a shared fully connected layer applied independently at every pixel location.</li><li><b>Primary uses:</b> (1) <b>Channel dimensionality reduction/expansion</b> ($C \to K$ filters) without altering $H \times W$; (2) <b>Cross-channel feature mixing</b> with an extra ReLU non-linearity; and (3) <b>Bottleneck compression</b> before expensive $3\times3$ or $5\times5$ convolutions (e.g., ResNet-50 compresses $256 \to 64$ channels via $1\times1$, applies $3\times3$ on $64$ channels, and expands $64 \to 256$ via $1\times1$). Parameters: $(C+1)K$.</li></ul>
+
+<!-- ============ 7 ============ -->
+<h2 id="s7">7. Classic CNN architectures</h2>
+<div id="n7"></div>
+
+<h3>AlexNet (2012)</h3>
+<ul><li>Designed by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton; <b>won ILSVRC 2012</b> by slashing top-5 error from $\approx 26\%$ to $15.3\%$ and launching the modern deep-learning era in vision.</li><li><b>Key innovations:</b> $5$ convolutional layers + $3$ FC layers; <b>ReLU</b> activations (training several times faster than $\tanh$); <b>overlapping max pooling</b> ($3\times3$, stride $2$); <b>Local Response Normalisation (LRN)</b> (later superseded by BatchNorm); <b>dropout</b> ($p=0.5$) in FC1/FC2; aggressive data augmentation; and dual-GPU training split.</li><li>Although often cited as $224\times224$, the input is $227\times227\times3$ so the first layer $(227-11)/4+1=55$ produces an exact integer grid.</li></ul>
+<div class="flow" id="alexfig"></div><p class="note">Fig 9 – AlexNet architecture pipeline with layer dimensions.</p>
+<div id="alex"></div>
+<ul><li><b>Physical insight:</b> Roughly $94\%$ of AlexNet’s $\approx 62.4\text{ M}$ parameters reside in the three fully connected layers, whereas the convolutional layers perform the vast majority of floating-point operations (FLOPs).</li></ul>
+
+<h3>VGG16 (2014)</h3>
+<ul><li>Developed by Karen Simonyan and Andrew Zisserman (Oxford); <b>ILSVRC 2014 runner-up in classification</b> and <b>winner in object localisation</b>.</li><li><b>Uniform design philosophy:</b> $16$ weight layers ($13$ conv + $3$ FC) where <b>every</b> convolution is $3\times3$ ($S=1, P=1$) and <b>every</b> pooling layer is $2\times2$ ($S=2$), doubling channel count ($64 \to 128 \to 256 \to 512$) after each spatial halving.</li></ul>
+<figure><img src="images/unit3_12.webp" alt="VGG16 architecture" loading="lazy"><figcaption>Fig 10 – VGG16: five convolutional blocks (64, 128, 256, 512, 512 filters) separated by $2\times2$ max pooling, followed by three FC layers.</figcaption></figure>
+<div id="vgg"></div>
+<ul><li><b>Physical insight:</b> VGG16 contains $\approx 138.4\text{ M}$ parameters—and the first dense layer ($25{,}088 \to 4{,}096$) alone accounts for $102.76\text{ M}$ weights ($\approx 74\%$ of the entire model), motivating the shift to Global Average Pooling in later architectures.</li></ul>
+
+<h3>GoogLeNet / Inception-v1 (2014)</h3>
+<ul><li><b>Won ILSVRC 2014 classification</b> ($6.67\%$ top-5 error) using only $\approx 7\text{ M}$ parameters ($20\times$ fewer than VGG16) by replacing uniform blocks with multi-scale <b>Inception modules</b>.</li><li><b>Stem:</b> Initial $7\times7$ ($S=2$), max-pool, and $3\times3$ layers rapidly reduce $224\times224\times3$ down to $28\times28\times192$ before branching.</li><li><b>Inception module:</b> Runs parallel $1\times1$, $3\times3$, $5\times5$ convolutions and a $3\times3$ max-pool branch on the same input, concatenating outputs along the channel axis to capture both fine local details and broader context simultaneously.</li><li><b>$1\times1$ bottlenecks:</b> Placed immediately before the $3\times3$ and $5\times5$ branches to shrink channel depth first, cutting multiply-accumulate operations by nearly $10\times$.</li><li><b>Auxiliary classifiers:</b> Two side classification heads attached at intermediate depths inject extra gradients during training to combat vanishing gradients; both are removed at test time.</li><li><b>Global Average Pooling:</b> Replaces massive FC layers at the top with a single $7\times7$ average pool followed by one $1024 \to 1000$ linear classifier.</li></ul>
+<div class="flow" id="stemfig"></div><p class="note">Fig 11 – GoogLeNet stem: $7\times7$ conv ($S=2, P=3$), $3\times3$ max pool, $1\times1$ conv, $3\times3$ conv ($P=1$), and $3\times3$ max pool.</p>
+<div class="grid"><figure><img src="images/unit3_13.webp" alt="GoogLeNet overview" loading="lazy"><figcaption>Fig 12 – GoogLeNet overall architecture (stem, stacked Inception modules, and auxiliary training heads).</figcaption></figure><figure><img src="images/unit3_14.webp" alt="Inception module" loading="lazy"><figcaption>Fig 13 – Inception module with $1\times1$ channel reductions: $64+128+32+32=256$ output channels.</figcaption></figure></div>
+<figure><img src="images/unit3_16.webp" alt="Auxiliary classifier" loading="lazy"><figcaption>Fig 14 – Auxiliary classifier: $5\times5$ average pool ($S=3$), $1\times1$ conv ($128$ filters), FC $1024$, and FC $1000$.</figcaption></figure>
+<h3>Numerical: why the $1\times1$ bottleneck pays off <span class="x">added</span></h3>
+<div id="n7b"></div>
+
+<h3>ResNet (Residual Network, 2015)</h3>
+<ul><li><b>The degradation problem:</b> Adding more layers to plain CNNs eventually causes <i>both</i> training and test accuracy to degrade (a 56-layer plain network performs worse on training data than a 20-layer one), even with BatchNorm preventing vanishing gradients—showing that deep plain stacks struggle to approximate simple identity mappings.</li></ul>
+<div class="grid"><figure><img src="images/unit3_17.webp" alt="Plain 20 vs 56 layer errors" loading="lazy"><figcaption>Fig 15 – CIFAR-10 degradation: the 56-layer plain network exhibits higher training <i>and</i> test error than the 20-layer network.</figcaption></figure><figure><img src="images/unit3_18.webp" alt="Gradient decreasing toward early layers" loading="lazy"><figcaption>Fig 16 – In a plain deep stack, backward gradients attenuate exponentially toward early layers.</figcaption></figure></div>
+<ul><li><b>Residual learning ($y = x + F(x)$):</b> Instead of forcing stacked layers to learn the full mapping $H(x)$ from scratch, a shortcut (skip) connection passes input $x$ directly to the output while the weight layers learn only the residual correction $F(x) = H(x) - x$. If identity is optimal, the solver simply drives weights toward zero ($F(x) \to 0$).</li></ul>
+<div class="grid"><figure><img src="images/unit3_19.webp" alt="Skip connection" loading="lazy"><figcaption>Fig 17 – Residual block: input $x$ bypasses two weight layers and adds to $F(x)$.</figcaption></figure><figure><img src="images/unit3_20.webp" alt="Two consecutive residual blocks" loading="lazy"><figcaption>Fig 18 – Two consecutive residual blocks.</figcaption></figure></div>
+<div class="box eq"><p><b>Uninterrupted gradient highway:</b> Differentiating $y=x+F(x)$ yields $\dfrac{\partial y}{\partial x}=1+\dfrac{\partial F}{\partial x}$. The additive identity term $1$ guarantees that upstream gradients flow directly to early layers without vanishing.</p></div>
+<div class="wid" id="rw"><h4>Interactive: gradient reaching early layers, plain vs residual</h4>
+<div class="ctl"><label>Layers L <input type="range" id="rwl" min="5" max="50" value="30"> <b id="rwlv">30</b></label><label>Plain gain g <input type="range" id="rwg" min="0.5" max="1" step="0.01" value="0.8"> <b id="rwgv">0.80</b></label><label>Residual-branch gain δ <input type="range" id="rwd" min="-0.2" max="0.2" step="0.01" value="0.05"> <b id="rwdv">0.05</b></label><label><input type="checkbox" id="rwc" checked> show residual curve</label></div>
+<svg class="plt" id="rwp" viewBox="0 0 520 260"></svg><div id="rwt"></div></div>
+<h3>Block types and full ResNet pipeline <span class="x">added</span></h3>
+<ul><li><b>Identity shortcut:</b> Direct parameter-free addition $x + F(x)$ when input and output tensor dimensions match. <b>Projection shortcut ($W_s x + F(x)$):</b> Uses a $1\times1$ convolution with stride $2$ on the skip branch when spatial size halves and channel depth doubles.</li><li><b>Bottleneck block (ResNet-50/101/152):</b> Stacks $1\times1$ (reduce channels, e.g. $256\to64$) $\to 3\times3$ ($64\to64$) $\to 1\times1$ (restore $64\to256$), enabling $50\text{–}152+$ layer networks efficiently.</li></ul>
+<div class="flow" id="resfig"></div><p class="note">Fig 19 – ResNet-18/34 architecture: $7\times7$ conv, $3\times3$ max pool ($S=2$), four residual stages $R_1\text{–}R_4$, Global Average Pooling, and FC softmax classifier.</p>
+<div class="flow" id="blkfig"></div><p class="note">Fig 20 – Basic residual block: two $3\times3$ Conv+BN layers with identity shortcut added before the final ReLU.</p>
+
+<h3>U-Net (2015) and semantic image segmentation</h3>
+<ul><li>U-Net is a symmetric encoder–decoder network built for <b>dense pixel-wise segmentation</b> (initially biomedical microscopy), combining coarse semantic context with fine spatial localisation via long skip connections.</li></ul>
+<div class="sc"><table class="cmp"><tr><th>Vision Task</th><th>Network Output</th><th>Example</th></tr>
+<tr><td>Image classification</td><td>Single class label for the entire image</td><td>“Brain MRI contains tumour”</td></tr>
+<tr><td>Object detection</td><td>Bounding boxes + class labels</td><td>Box around each tumour region</td></tr>
+<tr><td>Semantic segmentation</td><td>Dense per-pixel class mask ($H \times W$)</td><td>Exact pixel boundary of tumour vs. healthy tissue</td></tr></table></div>
+<ul><li><b>Contracting path (Encoder):</b> Repeated pairs of unpadded $3\times3$ convolutions + ReLU followed by $2\times2$ max pooling ($S=2$), halving spatial size while doubling channels ($64 \to 128 \to 256 \to 512 \to 1024$).</li><li><b>Bottleneck:</b> Lowest spatial resolution ($32\times32 \to 28\times28\times1024$), encoding global semantic context.</li><li><b>Expanding path (Decoder):</b> $2\times2$ <b>transposed convolutions</b> (up-convolutions) double spatial resolution at each stage. Because unpadded convolutions shrink the decoder feature maps relative to the encoder maps at the same level, the corresponding encoder map is <b>centre-cropped and concatenated</b> along the channel axis to restore crisp boundary detail, followed by two $3\times3$ convolutions and a final $1\times1$ class-projection convolution ($388\times388$ output).</li></ul>
+<figure><img src="images/unit3_22.webp" alt="U-Net architecture" loading="lazy"><figcaption>Fig 21 – U-Net: encoder (left), bottleneck (bottom), decoder (right), and grey copy-and-crop skip arrows.</figcaption></figure>
+<div id="unet"></div>
+<ul><li><b>Transposed convolution vs. standard convolution:</b> A transposed convolution learns spatial upsampling by broadcasting each input pixel across a weighted $F\times F$ output patch (stepped by stride $S$). Unlike standard downsampling convolution, it is the matrix transpose of convolution—not its mathematical inverse—and requires choosing kernel size divisible by stride (e.g., $2\times2, S=2$) to avoid checkerboard overlap artifacts.</li><li><b>Segmentation metrics:</b> $\text{IoU (Jaccard)}=\dfrac{|A\cap B|}{|A\cup B|}$ and $\text{Dice (F1)}=\dfrac{2|A\cap B|}{|A|+|B|}$, where $A$ is the predicted mask and $B$ is ground truth.</li></ul>
+
+<!-- ============ 8 ============ -->
+<h2 id="s8">8. Training CNNs: links to Units I–II <span class="x">added</span></h2>
+<ul><li>CNNs train via the exact same forward-pass, loss computation, chain-rule backpropagation, and gradient-based optimiser pipeline from Units I–II—only the local Jacobian rules reflect weight sharing and pooling.</li><li><b>Backpropagation through convolution:</b> Because filter weight $k_{m,n}$ is shared across every spatial location $(i,j)$, its total gradient sums contributions from all windows: $\dfrac{\partial L}{\partial k_{m,n}}=\sum_{i,j}\dfrac{\partial L}{\partial y_{i,j}}\,x_{i+m,\,j+n}$.</li><li><b>Backpropagation through pooling:</b> Max pooling routes $100\%$ of the upstream gradient solely to the winning maximum element in each window (and $0$ to non-maximum positions), whereas average pooling distributes $\frac{1}{F^2}$ equally to every cell in the window.</li></ul>
+<div id="n8"></div>
+<ul><li><b>Regularisation in CNNs:</b> <b>Batch Normalisation</b> after convolutions accelerates convergence; <b>Dropout</b> ($p=0.5$) regularises large FC layers; <b>L2 weight decay</b> constrains filter norms; and <b>Data Augmentation</b> (random crops, horizontal flips, rotations, colour jitter) expands effective dataset diversity without extra labelling cost.</li><li><b>Transfer learning rule of thumb:</b> Early CNN layers learn universal Gabor-like edges and textures. For a small target dataset similar to ImageNet, freeze the convolutional backbone and train only the new classifier head; for larger or domain-shifted datasets (such as medical X-rays), unfreeze upper convolutional blocks and fine-tune end-to-end with a small learning rate ($10^{-4}\text{–}10^{-5}$).</li></ul>
+
+<!-- ============ 9 ============ -->
+<h2 id="s9">9. Object detection</h2>
+<ul><li>Object detection simultaneously answers <b>what</b> objects are present (classification) and <b>where</b> they are located (localisation via axis-aligned bounding boxes $[x_1,y_1,x_2,y_2]$ or $[b_x,b_y,b_w,b_h]$).</li></ul>
+<h3>Intersection over Union (IoU) <span class="x">added</span></h3>
+<div class="box eq"><p>$$\text{IoU}=\frac{\text{Area of Overlap }(A \cap B)}{\text{Area of Union }(A \cup B)}$$ IoU ranges from $0$ (no overlap) to $1$ (exact match). Standard benchmarks treat a predicted box as a True Positive when $\text{IoU} \ge 0.50$ (or averaged across $0.50\text{–}0.95$ in COCO), and NMS uses IoU to suppress duplicate detections.</p></div>
+<div id="n9a"></div>
+
+<h3>Sliding-window detection</h3>
+<ul><li>Slides a fixed-size detection window (e.g., $64\times64$) across the image at stride $S$, running an image classifier on every cropped patch across an image pyramid (multiple scales) and merging overlapping hits with Non-Maximum Suppression (NMS).</li></ul>
+<figure><img src="images/unit3_25.webp" alt="Sliding window" loading="lazy"><figcaption>Fig 22 – Overlapping $3\times3$ sliding window scanning left-to-right and top-to-bottom.</figcaption></figure>
+<h4 style="margin:.8em 0 .2em;font:600 14px system-ui">Working steps</h4>
+<ol><li>Select a fixed window size (e.g., $64\times64$) and input image.</li><li>Slide the window across all spatial positions with stride $S$.</li><li>Pass each cropped patch through a classifier (CNN or HOG + SVM) to predict object presence and class.</li><li>Repeat across resized image pyramid levels (multi-scale search) to catch small and large objects.</li><li>Collect all positive windows and apply NMS to eliminate duplicate boxes.</li></ol>
+<div class="sc"><table class="cmp"><tr><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Conceptually simple; exhaustive spatial coverage; detects objects across positions and scales; compatible with any patch classifier.</td><td>Computationally prohibitive: thousands of redundant forward passes per image; unsuited for real-time video.</td></tr></table></div>
+<h3>How many windows? <span class="x">added</span></h3>
+<div id="n9b"></div>
+<div class="wid"><h4>Interactive sliding-window counter</h4>
+<div class="ctl"><label>Image <input type="number" id="swn" value="224" min="1"></label><label>Window <input type="number" id="swf" value="64" min="1"></label><label>Stride <input type="number" id="sws" value="16" min="1"></label></div><p id="swo"></p></div>
+<div class="box eq"><p><b>Why single-shot detectors beat sliding windows:</b> Adjacent sliding windows overlap heavily and recompute identical convolutions. Replacing dense layers with convolutions allows a CNN to evaluate the <b>entire image in one shared forward pass</b>, outputting a spatial prediction grid directly—the core principle behind YOLO and SSD.</p></div>
+
+<h3>YOLO: You Only Look Once</h3>
+<ul><li>YOLO frames object detection as a <b>single unified regression problem</b>: one convolutional network processes the full image in a single pass ($\ge 45\text{ FPS}$), dividing it into an $S\times S$ grid where each cell predicts bounding boxes, objectness confidence, and class probabilities.</li></ul>
+<div class="grid"><figure><img src="images/unit3_23.webp" alt="YOLO grid cell and output vector" loading="lazy"><figcaption>Fig 23 – YOLO grid cell output vector: objectness confidence $p_c$, box coordinates $(b_x,b_y,b_w,b_h)$, and class probabilities.</figcaption></figure><figure><img src="images/unit3_24.webp" alt="Person and bird" loading="lazy"><figcaption>Fig 24 – Scene containing two target objects (person and bird).</figcaption></figure></div>
+<p>Per-cell output vector $[p_c,\,b_x,\,b_y,\,b_w,\,b_h,\,c_1,\,c_2]^T$ for the two example detections ($c_1=\text{person}$, $c_2=\text{bird}$):</p>
+<p>$$\text{person: }\begin{bmatrix}1\\50\\70\\60\\70\\1\\0\end{bmatrix}\qquad\text{bird: }\begin{bmatrix}1\\150\\170\\60\\70\\0\\1\end{bmatrix}$$</p>
+<h4 style="margin:.8em 0 .2em;font:600 14px system-ui">Working of the YOLO algorithm</h4>
+<ol><li><b>Full-image CNN pass:</b> Feeds the entire resized image through a single backbone network.</li><li><b>Grid assignment:</b> Divides the image into an $S\times S$ grid; whichever cell contains an object’s ground-truth <b>centre</b> is responsible for predicting that object.</li><li><b>Bounding-box &amp; confidence prediction:</b> Each cell predicts $B$ boxes $(b_x,b_y,b_w,b_h)$ (in standard YOLO, $(b_x,b_y)$ are offsets within the cell and $(b_w,b_h)$ are normalised to image/anchor dimensions) plus confidence $p_c = P(\text{Object})\times\text{IoU}_{\text{pred}}^{\text{truth}}$.</li><li><b>Class probabilities:</b> Predicts conditional class probabilities $P(\text{Class}_i \mid \text{Object})$ for $C$ classes.</li><li><b>Class-specific confidence score:</b> Multiplies $p_c \times P(\text{Class}_i \mid \text{Object})$ to rank detections.</li><li><b>Non-Maximum Suppression (NMS):</b> Runs per class to remove overlapping duplicate boxes.</li></ol>
+<h3>Output tensor size and decoding <span class="x">added</span></h3>
+<div class="box eq"><p>Output tensor shape $=S\times S\times(B\cdot5+C)$ for $B$ boxes per cell ($5$ numbers each: $p_c,b_x,b_y,b_w,b_h$) and $C$ classes. Original YOLOv1 used $S=7$, $B=2$, $C=20$ (PASCAL VOC), yielding $7\times7\times30 = 1{,}470$ outputs per image.</p></div>
+<div id="n9c"></div>
+<ul><li><b>Anchor boxes:</b> Modern YOLO variants (YOLOv2–v8+) assign multiple predefined aspect-ratio priors (anchors) per cell so multiple objects whose centres fall inside the same grid cell (such as a person standing in front of a car) can be detected simultaneously.</li></ul>
+<div class="sc"><table class="cmp"><tr><th>Advantages of YOLO</th><th>Disadvantages of YOLO</th></tr>
+<tr><td>1. Real-time inference speed ($\ge 45\text{ FPS}$)<br>2. Global image context reduces false background positives<br>3. End-to-end single-network training<br>4. Strong cross-domain generalisation</td><td>1. Struggles with clusters of very small objects<br>2. Slightly coarser localisation than two-stage detectors<br>3. Fixed per-cell capacity without dense anchors</td></tr></table></div>
+<h3>Non-Maximum Suppression (NMS) <span class="x">added</span></h3>
+<ol><li>Discard all predicted boxes whose confidence score falls below a minimum score threshold (e.g., $0.25$).</li><li>Select the box with the <b>highest remaining score</b> and add it to the final detections.</li><li>Compute IoU between this winning box and all other boxes of the <b>same class</b>; suppress any box with $\text{IoU} > \tau_{\text{NMS}}$ (typically $0.5$).</li><li>Repeat steps 2–3 until no candidate boxes remain.</li></ol>
+<div id="n9d"></div>
+<div class="wid" id="yw"><h4>Interactive: YOLO grid and NMS</h4>
+<div class="ctl"><label>Grid S <input type="range" id="ywS" min="3" max="13" value="7"> <b id="ywSv">7</b></label><label>IoU threshold <input type="range" id="ywT" min="0.1" max="0.9" step="0.05" value="0.5"> <b id="ywTv">0.50</b></label></div>
+<svg class="plt" id="ywp" viewBox="0 0 300 300" style="max-width:360px"></svg><div id="ywl"></div></div>
+<ul><li>Solid outlines indicate kept boxes; dashed outlines indicate suppressed duplicates. Shaded grid cells mark the cell containing each kept box’s centre.</li></ul>
+<h3>Metrics and detector families <span class="x">added</span></h3>
+<ul><li>$\text{Precision}=\dfrac{TP}{TP+FP}$ and $\text{Recall}=\dfrac{TP}{TP+FN}$. <b>Average Precision (AP)</b> integrates the Precision–Recall curve for a single class at a chosen IoU threshold, and <b>mean Average Precision (mAP)</b> averages AP across all $C$ classes.</li></ul>
+<div class="sc"><table class="cmp"><tr><th>Detector Family</th><th>Architecture &amp; Speed/Accuracy Trade-off</th></tr>
+<tr><td>R-CNN</td><td>Extracts $\approx 2{,}000$ external region proposals (Selective Search) and runs a full CNN on each crop; accurate but very slow ($\sim 40\text{ s/image}$).</td></tr>
+<tr><td>Fast / Faster R-CNN</td><td>Runs one shared CNN backbone over the whole image and pools RoI features; Faster R-CNN learns proposals via a Region Proposal Network (RPN) — high accuracy, two-stage.</td></tr>
+<tr><td>SSD (Single Shot Detector)</td><td>Single-pass multi-scale feature pyramid predicting boxes at multiple resolutions simultaneously.</td></tr>
+<tr><td>YOLO family</td><td>Single-pass grid/anchor-free regression with real-time throughput and strong accuracy.</td></tr></table></div>
+
+<!-- ============ 10 ============ -->
+<h2 id="s10">10. Advanced topics <span class="x">added</span></h2>
+<details open><summary>1. Depthwise separable convolution (MobileNet &amp; edge deployment)</summary>
+<ul><li><b>Why it was invented:</b> Standard 3D convolutions simultaneously filter spatial structure and mix all $C$ channels in one coupled operation, requiring $F^2 \cdot C \cdot K$ multiplications per spatial pixel—too heavy for smartphones, drones, and embedded microcontrollers.</li>
+<li><b>How it factorises convolution into two lightweight steps:</b>
+  <ol><li><b>Depthwise convolution (spatial filtering only):</b> Applies one dedicated $F\times F$ spatial filter per input channel independently (no cross-channel summation), outputting $C$ filtered maps using $F^2 \cdot C$ parameters.</li>
+  <li><b>Pointwise convolution (channel mixing only):</b> Applies $K$ filters of size $1\times1\times C$ to combine the $C$ depthwise maps into $K$ output channels using $C \cdot K$ parameters.</li></ol>
+</li>
+<li><b>Computational &amp; parameter savings:</b> The total operation ratio relative to standard convolution is $\dfrac{F^2 C + C K}{F^2 C K} = \dfrac{1}{K} + \dfrac{1}{F^2}$. For a standard $3\times3$ kernel ($F=3$) and $K=64$ output channels, depthwise separable convolution cuts compute and weights by roughly $8\times$ to $9\times$ with minimal accuracy loss.</li></ul>
+<div id="n10a"></div></details>
+
+<details open><summary>2. Dilated (atrous) convolution (multi-scale context without downsampling)</summary>
+<ul><li><b>The resolution vs. context dilemma:</b> In semantic segmentation, scene parsing, and audio synthesis (WaveNet), repeated pooling enlarges the receptive field but destroys fine pixel-level spatial resolution.</li>
+<li><b>How dilation works:</b> Inserts $d-1$ zero-spaced gaps between adjacent kernel elements (dilation rate $d \ge 1$). Standard convolution is $d=1$. With dilation rate $d$, an $F\times F$ kernel spans an effective receptive field of $F_{\text{eff}} = F + (F-1)(d-1)$ pixels per side while keeping <b>exactly $F^2$ learnable parameters</b> and zero extra FLOPs.</li>
+<li><b>Concrete progression:</b> A $3\times3$ kernel covers $3\times3$ at $d=1$, $5\times5$ at $d=2$, and $9\times9$ at $d=4$. Architectures like <b>DeepLab (ASPP — Atrous Spatial Pyramid Pooling)</b> run parallel dilated branches ($d=6, 12, 18$) to capture objects at multiple scales without shrinking the feature map.</li></ul></details>
+
+<details open><summary>3. DenseNet (Densely Connected Convolutional Networks)</summary>
+<ul><li><b>How DenseNet differs from ResNet:</b> ResNet combines shortcut features by <b>element-wise addition</b> ($x + F(x)$), which requires matching channel dimensions and blends features together. DenseNet connects every layer directly to <b>every subsequent layer</b> within a dense block via <b>channel concatenation</b> ($[x_0, x_1, \dots, x_{l-1}]$).</li>
+<li><b>Growth rate ($k$):</b> Because each layer receives all preceding feature maps as collective knowledge, each new layer only needs to produce a narrow set of $k$ new feature maps (e.g., $k=12$ or $32$, called the <i>growth rate</i>). If the block starts with $C_0$ channels, layer $l$ receives $C_0 + k(l-1)$ input channels.</li>
+<li><b>Key architectural advantages:</b> (1) Direct gradient supervision from the loss to every layer (deep implicit supervision); (2) maximal feature reuse across scales without relearning redundant filters; and (3) compact parameter footprint compared with wide residual blocks (separated by $1\times1$ conv + $2\times2$ average pool <i>transition layers</i> to control channel growth).</li></ul></details>
+
+<details open><summary>4. Transfer learning &amp; fine-tuning strategies</summary>
+<ul><li><b>Why transfer learning works:</b> Representations learned on large-scale datasets like ImageNet ($1.2\text{ M}$ images, $1{,}000$ classes) follow a hierarchy: layers $1\text{–}2$ extract domain-agnostic Gabor edges, colour blobs, and corners, whereas deeper blocks specialise in semantic object parts.</li>
+<li><b>Practical fine-tuning workflow:</b>
+  <ol><li><b>Load pre-trained backbone:</b> Initialise convolutional weights from a trained model (e.g., ResNet-50 or ConvNeXt) and replace the final classification head with a new randomly initialised head matching your $C_{\text{new}}$ target classes.</li>
+  <li><b>Regime A — Small dataset, similar domain (e.g., $500$ flower photos):</b> <b>Freeze</b> all convolutional layers (setting `requires_grad = False` and keeping BatchNorm in eval mode) and train only the new linear classifier head to prevent overfitting.</li>
+  <li><b>Regime B — Medium/large dataset or shifted domain (e.g., $20{,}000$ chest X-rays or satellite images):</b> Warm up the new head for a few epochs first (so large random head gradients do not corrupt pre-trained filters), then <b>unfreeze</b> the top convolutional stages and fine-tune end-to-end with a $10\times\text{–}100\times$ smaller learning rate ($\alpha \approx 10^{-4}$ to $10^{-5}$).</li></ol>
+</li></ul></details>
+
+<!-- ============ 11 ============ -->
+<h2 id="s11">11. Application problems</h2>
+<h3>Problem 1 – Design a layer stack within a parameter budget</h3>
+<p>A $32\times32\times3$ image must be classified into $10$ classes using at most $50{,}000$ parameters. Design a CNN of $3\times3$ same-padded convolutions with $2\times2$ max pooling and report each layer’s output size and parameters.</p>
+<details><summary>Solution</summary><div id="p1"></div></details>
+<h3>Problem 2 – Memory of a feature map</h3>
+<p>A convolution layer outputs $112\times112\times128$ in <code>float32</code>. How much memory does this one activation need for a batch of $32$ images, and why does training need to keep it?</p>
+<details><summary>Solution</summary><div id="p2"></div></details>
+<h3>Problem 3 – Stride or pooling?</h3>
+<p>A $56\times56\times64$ map must be reduced to $28\times28\times64$ with $64$ output channels. Compare (A) a $3\times3$ stride-$1$ same convolution followed by $2\times2$ max pooling with (B) one $3\times3$ convolution with stride $2$, padding $1$.</p>
+<details><summary>Solution</summary><div id="p3"></div></details>
+<h3>Problem 4 – Size an object-detection grid for a camera</h3>
+<p>A camera gives $640\times480$ frames. A YOLO-style network downsamples by $32$, predicts $B=3$ boxes per cell and has $C=5$ classes (person, car, bike, bus, truck). Find the grid, the output tensor, and a limitation.</p>
+<details><summary>Solution</summary><div id="p4"></div></details>
+<h3>Problem 5 – Diagnose a degradation plot</h3>
+<p>A $56$-layer plain network trains to about $6\%$ training error and $13\%$ test error; a $20$-layer one reaches about $1.5\%$ and $9.5\%$ (Fig 15). Is this overfitting? What would you change?</p>
+<details><summary>Solution</summary><div id="p5"></div></details>
+<h3>Problem 6 – Components for a medical segmentation task</h3>
+<p>Segment small tumours on $256\times256$ CT slices ($1\%$ of pixels are tumour, few training images). Choose the architecture, loss and augmentation; then compute Dice and IoU for a prediction of $1200$ pixels against a true mask of $1000$ pixels with $800$ pixels overlapping.</p>
+<details><summary>Solution</summary><div id="p6"></div></details>
+<h3>Problem 7 – NMS exercise</h3>
+<p>Detections (x1, y1, x2, y2; score): A (10,10,60,60; 0.9), B (15,12,65,62; 0.8), C (100,100,150,150; 0.7), D (105,98,155,148; 0.6), E (12,10,58,60; 0.3). Apply NMS with IoU threshold $0.5$.</p>
+<details><summary>Solution</summary><div id="p7"></div></details>
+
+<!-- ============ 12 ============ -->
+<h2 id="s12">12. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key Concepts, Formulas &amp; Physical Takeaway</th></tr>
+<tr><td>Why CNN</td><td>Parameter sharing, sparse local connectivity, translation equivariance; $224\times224\times3\to1000$ dense $=150.5$M weights vs $1{,}728$ weights for $64$ $3\times3\times3$ filters.</td></tr>
+<tr><td>Convolution</td><td>Element-wise multiply-and-sum over each window; filter volume $F\times F\times C$; params $=(F^2C+1)K$; library “convolution” is cross-correlation.</td></tr>
+<tr><td>Kernels</td><td>Sobel/Prewitt/Laplacian (sum $0$, detect intensity edges); sharpen, box, Gaussian (sum $1$, preserve mean brightness).</td></tr>
+<tr><td>Size &amp; padding</td><td>$O=\lfloor(N+2P-F)/S\rfloor+1$ (applied separately to $H$ and $W$ for rectangular inputs); same padding $P=(F-1)/2$ for $S=1$.</td></tr>
+<tr><td>Pooling</td><td>Max / average / sum; zero weights; local shift invariance; Global Average Pooling (GAP) reduces $H\times W\times C \to C$ without dense parameters.</td></tr>
+<tr><td>Receptive field</td><td>$r_l=r_{l-1}+(F_l-1)j_{l-1}$; two $3\times3$ $\to5\times5$ (18 vs 25 weights), three $\to7\times7$ (27 vs 49); $1\times1$ conv adjusts channel depth cheaply.</td></tr>
+<tr><td>AlexNet / VGG16</td><td>AlexNet 2012 ($\approx62.4$M params, ReLU, LRN, dropout); VGG16 ($\approx138.4$M params, $74\%$ in FC1, uniform $3\times3$ convs; ILSVRC 2014 runner-up &amp; localisation winner).</td></tr>
+<tr><td>GoogLeNet</td><td>Inception multi-scale modules, $1\times1$ bottlenecks ($\approx10\times$ fewer MACs), auxiliary training heads, GAP, $\approx7$M params; ILSVRC 2014 classification winner.</td></tr>
+<tr><td>ResNet</td><td>Solves degradation + vanishing gradients via $y=x+F(x)$, $\partial y/\partial x=1+\partial F/\partial x$; identity vs projection shortcuts; bottleneck blocks.</td></tr>
+<tr><td>U-Net</td><td>Encoder–bottleneck ($28\times28\times1024$)–decoder with copy-and-crop skips; $2\times2$ transposed conv upsampling; output $388\times388$; Dice &amp; IoU metrics.</td></tr>
+<tr><td>Detection</td><td>IoU, per-class NMS, sliding window (slow), YOLO single-pass grid output $S\times S\times(B\cdot5+C)$, Precision/Recall/mAP.</td></tr>
+<tr><td>Advanced CNNs</td><td>MobileNet depthwise separable conv ($1/K + 1/F^2$ cost); dilated conv ($F+(F-1)(d-1)$ field); DenseNet channel concatenation; progressive fine-tuning.</td></tr></table></div>
+</main>
 </div>
 
-</div>
-
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="topic-heading">3.1 Introduction - CNN and Applications</h2>
-
-<div class="image">
-<img src="images/unit3_image1.webp"
-     alt="Introduction - CNN and Applications">
-</div>
-
-
-<h2 class="topic-heading">3.2 Types of Images</h2>
-
-<div class="image">
-<img src="images/unit3_image2.webp"
-     alt="3.2 Types of Images">
-</div>
-
-<h2 class="topic-heading">3.3 Convolution</h2>
-
-<div class="image">
-<img src="images/unit3_image3.webp"
-     alt="3.3 Convolution">
-</div>
-<h2 class="topic-heading">3.4 Kernel or Filter</h2>
-
-<div class="image">
-<img src="images/unit3_image4.webp"
-     alt="3.4 Kernel or Filter">
-</div>
-<h2 class="topic-heading">3.5 Stride and Padding</h2>
-
-<div class="image">
-<img src="images/unit3_image5.webp"
-     alt="3.5 Stride and Padding">
-</div>
-<h2 class="topic-heading">3.6 Pooling</h2>
-
-<div class="image">
-<img src="images/unit3_image6.webp"
-     alt="3.6 Pooling">
-</div>
-
-<h2 class="topic-heading">3.7 Numerical Problems</h2>
-
-<div class="image">
-<img src="images/unit3_image7a.webp"
-     alt="3.7 Numerical Problems">
-<img src="images/unit3_image7b.webp"
-     alt="3.7 Numerical Problems">
-</div>
-<h2 class="topic-heading">CNN Architectures - Time Line</h2>
-
-<div class="image">
-<img src="images/unit3_image8b.webp"
-     alt="CNN Architectures - Time Line">
-
-</div>
-
-<h2 class="topic-heading">3.8 Alex Net</h2>
-
-<div class="image">
-<img src="images/unit3_image8.webp"
-     alt="3.8 Alex Net">
-
-</div>
-
-
-
-    
-<h2 class="topic-heading">3.9 VGG 16</h2>
-
-<div class="image">
-<img src="images/unit3_image9.webp"
-     alt="3.9 VGG 16">
-
-</div>
-<h2 class="topic-heading">3.10 Vanishing Gradient Issue</h2>
-
-<div class="image">
-<img src="images/unit3_image10.webp"
-     alt="3.10 Vanishing Gradient Issue">
-
-</div>
-
-<h2 class="topic-heading">3.11 Resnet</h2>
-
-<div class="image">
-<img src="images/unit3_image11.webp"
-     alt="3.11 Resnet">
-
-</div>
-
-<h2 class="topic-heading">3.12 Google Net or Inception Net</h2>
-
-<div class="image">
-<img src="images/unit3_image12.webp"
-     alt="3.12 Google Net or Inception Net">
-
-</div>
-
-<h2 class="topic-heading">3.13 U Net</h2>
-
-<div class="image">
-<img src="images/unit3_image13.webp"
-     alt="3.13 U Net">
-
-</div>
-
-<h2 class="topic-heading">3.14 Object Detection</h2>
-
-<div class="image">
-<img src="images/unit3_image14a.webp"
-     alt="3.14 Object Detection">
-<img src="images/unit3_image14b.webp"
-     alt="3.14 Object Detection">
-</div>
-</div>
-
-<div class="buttons">
-
-<a class="btn" href="index.html">⬅ Back to Deep Learning</a>
-
-<a class="btn" href="index_unit2.html">Next Unit ➜</a>
-
-<a class="btn" href="../index.html">🏠 Home</a>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 D. Kiran Prasad
-
-</footer>
 <script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav><a href="/index.html">Home</a></nav>';
+    });
 
-window.onscroll = function(){
 
-    let scrollTop = document.documentElement.scrollTop;
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),fl=Math.floor,fmt=n=>n.toLocaleString('en-US');
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+/* matrix as small table; cls(i,j) returns a class name */
+const M=(m,cap,cls,fm)=>'<table class="mx">'+(cap?'<caption>'+cap+'</caption>':'')+m.map((r,i)=>'<tr>'+r.map((v,j)=>'<td'+(cls&&cls(i,j)?' class="'+cls(i,j)+'"':'')+'>'+(fm?fm(v):v)+'</td>').join('')+'</tr>').join('')+'</table>';
+const outSz=(N,F,P,S)=>fl((N-F+2*P)/S)+1;
+const pad=(A,p)=>{const n=A.length+2*p,B=Array.from({length:n},()=>Array(n).fill(0));A.forEach((r,i)=>r.forEach((v,j)=>B[i+p][j+p]=v));return B};
+const conv=(A,K,p=0,s=1)=>{const B=pad(A,p),F=K.length,n=fl((B.length-F)/s)+1,o=[];for(let i=0;i<n;i++){o.push([]);for(let j=0;j<n;j++){let t=0;for(let a=0;a<F;a++)for(let b=0;b<F;b++)t+=B[i*s+a][j*s+b]*K[a][b];o[i].push(t)}}return o};
+const mpool=(A,k=2,s=2)=>{const n=fl((A.length-k)/s)+1,o=[];for(let i=0;i<n;i++){o.push([]);for(let j=0;j<n;j++){let m=-1e9;for(let a=0;a<k;a++)for(let b=0;b<k;b++)m=Math.max(m,A[i*s+a][j*s+b]);o[i].push(m)}}return o};
+const A4=[[45,12,5,17],[22,10,35,6],[88,26,51,19],[9,77,42,3]];
+const KS={'Sharpen':[[0,-1,0],[-1,5,-1],[0,-1,0]],'Sobel Gx':[[-1,0,1],[-2,0,2],[-1,0,1]],'Sobel Gy':[[-1,-2,-1],[0,0,0],[1,2,1]],'Prewitt Gx':[[-1,0,1],[-1,0,1],[-1,0,1]],'Laplacian':[[0,1,0],[1,-4,1],[0,1,0]],'Box blur (÷9)':[[1,1,1],[1,1,1],[1,1,1]].map(r=>r.map(v=>v/9)),'Gaussian (÷16)':[[1,2,1],[2,4,2],[1,2,1]].map(r=>r.map(v=>v/16)),'Identity':[[0,0,0],[0,1,0],[0,0,0]]};
 
-    let scrollHeight = document.documentElement.scrollHeight -
-                       document.documentElement.clientHeight;
+/* ---------- 1. why CNN ---------- */
+(()=>{const d=224*224*3*1000,c=3*3*3*64;
+$('n1').innerHTML=T(['Layer on a 224×224×3 image','Weights','Notes'],[{d:['Dense layer → 1000 units',fmt(d),'Every pixel connects to every unit: 224·224·3 = '+fmt(224*224*3)+' inputs × 1000']},{d:['Conv: 64 filters of 3×3×3',fmt(c)+' (+64 biases = '+fmt(c+64)+')','One small filter reused at every position']},{d:['Ratio',f(d/c,0)+' × fewer','Convolution needs far fewer parameters and keeps the 2D structure']}])})();
 
-    let progress = (scrollTop / scrollHeight) * 100;
+/* ---------- 2. worked convolution ---------- */
+(()=>{const K=KS['Sharpen'],O=conv(A4,K),w=[[0,0],[0,1],[1,0],[1,1]];let h='<div class="mxs">'+M(A4,'Input 4×4')+M(K,'Kernel (sharpen)')+M(O,'Feature map 2×2 (valid, stride 1)')+'</div>';
+w.forEach(([i,j],k)=>{const t=[];let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const x=A4[i+a][j+b],q=K[a][b];s+=x*q;if(q!==0)t.push(x+'×('+q+')')}h+='<div class="eqs">Window '+(k+1)+' (rows '+(i+1)+'–'+(i+3)+', cols '+(j+1)+'–'+(j+3)+'): '+t.join(' + ')+' = <b>'+s+'</b></div>'});
+$('n2').innerHTML=h+'<p class="note">Only the non-zero kernel weights are written out. With a $4\\times4$ input, $F=3$, $P=0$, $S=1$, the output size is $\\lfloor(4-3)/1\\rfloor+1=2$, giving $2\\times2=4$ window positions. The top-left output entry is $5(10)-12-22-35-26=-45$.</p>'})();
 
-    document.getElementById("progress-bar").style.width = progress + "%";
+/* ---------- Worked Example 2 (Image Problem 2: 4x4 input, 3x3 vertical edge kernel) ---------- */
+(()=>{
+  const I=[[1,2,0,1],[3,1,2,2],[0,1,3,1],[2,2,1,0]];
+  const K=[[1,0,-1],[1,0,-1],[1,0,-1]];
+  const O=conv(I,K,0,1);
+  let cards='<div class="win-grid">';
+  [[0,0,'Position (1, 1)'],[0,1,'Position (1, 2)'],[1,0,'Position (2, 1)'],[1,1,'Position (2, 2)']].forEach(([i,j,lbl])=>{
+    const patch=[0,1,2].map(a=>[0,1,2].map(b=>I[i+a][j+b]));
+    const terms=[];
+    for(let a=0;a<3;a++)for(let b=0;b<3;b++){
+      const prod=patch[a][b]*K[a][b];
+      terms.push((prod>=0&&terms.length?'+':'')+prod);
+    }
+    cards+=`<div class="win-card"><b>${lbl}</b> (rows ${i+1}–${i+3}, cols ${j+1}–${j+3})<br>${M(patch,'')}<div class="eqs" style="margin:4px 0 0">= ${terms.join(' ')} = <b>${O[i][j]}</b></div></div>`;
+  });
+  cards+='</div>';
+  $('ex_conv2').innerHTML=`<details open><summary>Solution (Step-by-Step Convolution)</summary>
+  <p><b>Step 1 – Output size:</b> $O = \\left\\lfloor\\dfrac{4 + 2(0) - 3}{1}\\right\\rfloor + 1 = 2 \\implies$ Output feature map is $2\\times2$.</p>
+  <div class="mxs">${M(I,'Source image (4×4)')}${M(K,'Kernel (3×3)')}${M(O,'Output feature map (2×2)',()=>'done')}</div>
+  <p><b>Step 2 – Element-wise multiplication and summation at all 4 positions:</b></p>${cards}
+  <p><b>Physical interpretation:</b> Notice that the kernel sums column $1$ ($+1$) and subtracts column $3$ ($-1$). At $(1,1)$ the left column total ($1+3+0=4$) is smaller than the right column total ($0+2+3=5$), yielding $-1$, whereas at $(2,2)$ the left column ($1+1+2=4$) exceeds the right ($2+1+0=3$), yielding $+1$.</p></details>`;
+})();
 
-};
+(()=>{const K=KS['Sharpen'],S=conv(A4,K,1),R=S.map(r=>r.map(v=>Math.max(0,v))),P=mpool(R);
+$('n2b').innerHTML='<p>Apply the sharpening kernel with <b>same padding</b> ($P=1$, output $4\\times4$), then ReLU (negatives → 0), then $2\\times2$ max pooling (stride $2$).</p><div class="mxs">'+M(pad(A4,1),'Input with zero padding (6×6)',(i,j)=>(i==0||j==0||i==5||j==5)?'pad':'')+M(S,'After convolution (4×4)',(i,j)=>S[i][j]<0?'pad':'')+M(R,'After ReLU')+M(P,'After 2×2 max pool (2×2)',()=>'done')+'</div><p class="note">Grey entries are negative before ReLU. Spatial dimensions evolve as $4\\times4 \\to 4\\times4 \\to 4\\times4 \\to 2\\times2$: convolution extracts local contrast, ReLU suppresses negative responses, and max pooling keeps the peak activation in each $2\\times2$ quadrant.</p>'})();
+(()=>{const L=[['AlexNet Conv1',11,3,96],['VGG conv1_1 (RGB input)',3,3,64],['VGG conv1_2',3,64,64],['VGG conv5_3',3,512,512]];
+$('n2c').innerHTML=T(['Layer','F','C (in)','K (filters)','Weights F·F·C·K','Biases','Parameters (F·F·C+1)K'],L.map(([n,F,C,K])=>({d:[n,F,C,K,fmt(F*F*C*K),K,fmt((F*F*C+1)*K)]})))})();
 
-</script>
-</body>
+/* ---------- convolution interactive ---------- */
+(()=>{const names=Object.keys(KS).filter(k=>k!='Identity');$('cwk').innerHTML=names.map(n=>'<option>'+n+'</option>').join('');let st=0,tm=null;
+const get=()=>({K:KS[$('cwk').value],p:+$('cwp').value,s:+$('cws').value});
+function render(){const {K,p,s}=get(),B=pad(A4,p),n=outSz(4,3,p,s),tot=n*n;if(st>tot)st=tot;const cur=st-1,ci=cur>=0?fl(cur/n):-1,cj=cur>=0?cur%n:-1;
+const O=conv(A4,K,p,s);
+const inH=M(B,'Input'+(p?' (padded '+B.length+'×'+B.length+')':' (4×4)'),(i,j)=>{let c=(p&&(i<p||j<p||i>=B.length-p||j>=B.length-p))?'pad':'';if(cur>=0&&i>=ci*s&&i<ci*s+3&&j>=cj*s&&j<cj*s+3)c+=' hl';return c});
+const kH=M(K,'Kernel',null,v=>f(v,2));
+const oH='<table class="mx"><caption>Feature map '+n+'×'+n+'</caption>'+O.map((r,i)=>'<tr>'+r.map((v,j)=>{const k=i*n+j,c=k==cur?'cur':(k<cur?'done':'');return '<td'+(c?' class="'+c+'"':'')+'>'+(k<st?f(v,2):'·')+'</td>'}).join('')+'</tr>').join('')+'</table>';
+$('cwm').innerHTML=inH+kH+oH;
+if(cur>=0){const t=[];let sum=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++){const x=B[ci*s+a][cj*s+b],q=K[a][b];sum+=x*q;t.push(x+'×'+f(q,2))}$('cwe').innerHTML='Window '+st+'/'+tot+' → ('+t.join(') + (')+') = <b>'+f(sum,2)+'</b>'}else $('cwe').textContent='Press Next to place the kernel at the top-left corner.';
+$('cwi').innerHTML='Output size = ⌊('+4+' − 3 + 2·'+p+')/'+s+'⌋ + 1 = <b>'+n+'</b>, so '+tot+' window position'+(tot>1?'s':'')+'.'}
+const stop=()=>{if(tm){clearInterval(tm);tm=null;$('cwplay').textContent='Play'}};
+['cwk','cwp','cws'].forEach(i=>$(i).onchange=()=>{stop();st=0;render()});
+$('cwnext').onclick=()=>{stop();st++;render()};$('cwprev').onclick=()=>{stop();st=Math.max(0,st-1);render()};$('cwreset').onclick=()=>{stop();st=0;render()};
+$('cwplay').onclick=()=>{if(tm){stop();return}const {p,s}=get(),tot=outSz(4,3,p,s)**2;if(st>=tot)st=0;$('cwplay').textContent='Pause';tm=setInterval(()=>{st++;render();if(st>=tot)stop()},900);render()};
+render()})();
 
-</html>
+/* ---------- 3. kernels ---------- */
+(()=>{const I=[];for(let i=0;i<6;i++)I.push([10,10,10,90,90,90]);const Gx=conv(I,KS['Sobel Gx']),Gy=conv(I,KS['Sobel Gy']);
+$('n3').innerHTML='<p>A $6\\times6$ image contains a vertical step edge: left half $= 10$, right half $= 90$. Apply Sobel $G_x$ and $G_y$ (valid, stride $1$, output $4\\times4$).</p><div class="mxs">'+M(I,'Input',(i,j)=>j>=3?'hl':'')+M(Gx,'Sobel Gx output',(i,j)=>Gx[i][j]?'hl':'')+M(Gy,'Sobel Gy output')+'</div><p><b>Physical interpretation:</b> Windows straddling the vertical boundary see columns $(10,10,90)$ or $(10,90,90)$, yielding $G_x=(90-10)(1+2+1)=320$. Windows inside uniform regions give $0$ because the kernel weights sum to $0$, and $G_y=0$ everywhere because intensity has zero vertical change. Gradient magnitude $\\sqrt{G_x^2+G_y^2}=320$ isolates the exact edge.</p>'})();
+/* ---------- filter lab ---------- */
+(()=>{const nm=Object.keys(KS).concat(['Custom']);$('flk').innerHTML=nm.map(n=>'<option>'+n+'</option>').join('');$('flk').value='Sobel Gx';
+$('flcus').innerHTML='<span class="kg">'+Array.from({length:9},(_,i)=>'<input type="number" step="any" value="'+[0,0,0,0,1,0,0,0,0][i]+'" data-i="'+i+'">').join('')+'</span>';
+const N=24,img=[];for(let i=0;i<N;i++){img.push([]);for(let j=0;j<N;j++){let v=30;if(i>=4&&i<=12&&j>=4&&j<=12)v=220;const d=Math.hypot(i-16,j-17);if(d<5.2)v=140;img[i].push(v)}}
+const draw=(id,m,sc)=>{const c=$(id),x=c.getContext('2d'),d=x.createImageData(N,N);for(let i=0;i<N;i++)for(let j=0;j<N;j++){const v=Math.max(0,Math.min(255,m[i][j])),k=(i*N+j)*4;d.data[k]=d.data[k+1]=d.data[k+2]=v;d.data[k+3]=255}x.putImageData(d,0,0)};
+function run(){const sel=$('flk').value;$('flcus').style.display=sel=='Custom'?'inline':'none';let K;if(sel=='Custom')K=[0,1,2].map(i=>[0,1,2].map(j=>+$('flcus').querySelector('[data-i="'+(i*3+j)+'"]').value||0));else K=KS[sel];
+const s=K.flat().reduce((a,b)=>a+b,0),O=conv(img,K,1),norm=Math.abs(s-1)>0.05;let m=O;if(norm){const mx=Math.max(1e-9,...O.flat().map(Math.abs));m=O.map(r=>r.map(v=>Math.abs(v)/mx*255))}
+draw('flin',img);draw('flout',m);$('flinfo').textContent='kernel sum = '+f(s,2)+(norm?' → shown as |response| scaled to the maximum':' → shown directly (clamped 0–255)')}
+$('flk').onchange=run;$('flcus').oninput=run;run()})();
+
+/* ---------- 4. size ---------- */
+(()=>{
+  $('ex_size64').innerHTML=`<details open><summary>Solution ($N = 64$, $F = 3$, $S = 2$)</summary>
+  <ul>
+    <li><b>Formula:</b> $O = \\left\\lfloor\\dfrac{N + 2P - F}{S}\\right\\rfloor + 1$</li>
+    <li><b>(i) No padding ($P = 0$):</b> $O = \\left\\lfloor\\dfrac{64 + 2(0) - 3}{2}\\right\\rfloor + 1 = \\left\\lfloor\\dfrac{61}{2}\\right\\rfloor + 1 = \\lfloor 30.5 \\rfloor + 1 = 30 + 1 = 31 \\implies$ <span class="res">Output size = 31 × 31</span></li>
+    <li><b>(ii) Padding $P = 1$:</b> $O = \\left\\lfloor\\dfrac{64 + 2(1) - 3}{2}\\right\\rfloor + 1 = \\left\\lfloor\\dfrac{63}{2}\\right\\rfloor + 1 = \\lfloor 31.5 \\rfloor + 1 = 31 + 1 = 32 \\implies$ <span class="res">Output size = 32 × 32</span></li>
+    <li><b>Physical significance:</b> With stride $S=2$ and an odd $3\\times3$ kernel on an even $64\\times64$ grid, adding $P=1$ padding produces an exact half-resolution $32\\times32$ map (matching ResNet/VGG downsampling blocks), whereas $P=0$ drops the trailing border column/row and leaves an odd $31\\times31$ grid.</li>
+  </ul></details>`;
+
+  const C=[[64,3,0,2,'Example 3(i): s=2, no pad'],[64,3,1,2,'Example 3(ii): s=2, pad=1'],[227,11,0,4,'AlexNet Conv1'],[32,5,0,1,'valid conv, 5×5'],[32,3,1,1,'same padding, 3×3'],[28,2,0,2,'2×2 pool, stride 2'],[13,3,0,2,'AlexNet pool, 3×3 stride 2'],[224,7,3,2,'ResNet conv1 (7×7, s2, p3)'],[10,4,0,3,'non-integer: floor applied']];
+  $('n4').innerHTML=T(['N','F','P','S','(N+2P−F)/S + 1','Output (floor)','Case'],C.map(([N,F,P,S,c])=>{const r=(N-F+2*P)/S+1;return {c:Number.isInteger(r)?'':'bad',d:[N,F,P,S,f(r,2),outSz(N,F,P,S),c]}}))+'<p class="note">Shaded rows have non-integer divisions: the final incomplete window extends past the edge and is dropped by the floor operator.</p>';
+  const up=()=>{const N=+$('szn').value,F=+$('szf').value,P=+$('szp').value,S=Math.max(1,+$('szs').value),t=N-F+2*P;$('szo').innerHTML=t<0?'<b>Invalid:</b> the filter is larger than the padded input.':'Output = ⌊('+N+' + 2·'+P+' − '+F+')/'+S+'⌋ + 1 = <span class="res">'+outSz(N,F,P,S)+' × '+outSz(N,F,P,S)+'</span> &nbsp; ('+fmt(outSz(N,F,P,S)**2)+' window positions)'+(S==1&&F%2==1?' &nbsp; <span class="note">same padding would need P = '+(F-1)/2+'</span>':'')};
+  ['szn','szf','szp','szs'].forEach(i=>$(i).oninput=up);up();
+})();
+
+/* ---------- 5. pooling ---------- */
+(()=>{
+  /* Worked Example 4 (Image Problem 3: 4x4 Max Pooling with negative numbers) */
+  const P4=[[-1,2,3,-2],[4,-3,1,0],[2,1,-4,3],[-2,3,2,-1]];
+  const O4=mpool(P4,2,2);
+  const regs=[
+    ['Region 1 (rows 1–2, cols 1–2)',[[-1,2],[4,-3]],4],
+    ['Region 2 (rows 1–2, cols 3–4)',[[3,-2],[1,0]],3],
+    ['Region 3 (rows 3–4, cols 1–2)',[[2,1],[-2,3]],3],
+    ['Region 4 (rows 3–4, cols 3–4)',[[-4,3],[2,-1]],3]
+  ];
+  let rcards='<div class="win-grid">';
+  regs.forEach(([lbl,sub,mx])=>{
+    rcards+=`<div class="win-card"><b>${lbl}</b><br>${M(sub,'',(i,j)=>sub[i][j]===mx?'hl':'')}<div><b>Max = ${mx}</b></div></div>`;
+  });
+  rcards+='</div>';
+  $('ex_pool4').innerHTML=`<details open><summary>Solution (2×2 Max Pooling, Stride 2)</summary>
+  <p>Output size: $O = \\left\\lfloor\\dfrac{4 - 2}{2}\\right\\rfloor + 1 = 2 \\implies 2\\times2$ output feature map, partitioning the $4\\times4$ input into four non-overlapping $2\\times2$ quadrants:</p>
+  <div class="mxs">${M(P4,'Source image (4×4)')}${M(O4,'Output feature map (2×2)',()=>'done')}</div>
+  ${rcards}
+  <p><b>Physical interpretation:</b> Negative activations (representing suppressed/anti-correlated features) are discarded whenever a positive feature response exists in the same $2\\times2$ neighbourhood, passing forward only the strongest positive evidence ($4, 3, 3, 3$).</p></details>`;
+
+  /* Worked Example 5 (Image Problem 4: 4x4 Conv 2x2 all-ones + 2x2 Max Pooling stride 2 -> 1x1) */
+  const C4=[[1,2,1,0],[0,1,2,1],[1,0,1,2],[2,1,0,1]];
+  const K2=[[1,1],[1,1]];
+  const C4_out=conv(C4,K2,0,1);
+  const P4_out=mpool(C4_out,2,2);
+  let ccards='<div class="win-grid">';
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){
+    const sub=[[C4[i][j],C4[i][j+1]],[C4[i+1][j],C4[i+1][j+1]]];
+    ccards+=`<div class="win-card"><b>Position (${i+1}, ${j+1})</b><br>${M(sub,'')}<div>$=${sub[0][0]}+${sub[0][1]}+${sub[1][0]}+${sub[1][1]} = \\mathbf{${C4_out[i][j]}}$</div></div>`;
+  }
+  ccards+='</div>';
+  $('ex_convpool').innerHTML=`<details open><summary>Solution (Step 1: 3×3 Convolution → Step 2: 1×1 Max Pooling)</summary>
+  <p><b>Step 1 – Convolution ($F=2, S=1, P=0$):</b> Output size $O = \\left\\lfloor\\dfrac{4 - 2}{1}\\right\\rfloor + 1 = 3 \\implies 3\\times3$ feature map (each entry sums a $2\\times2$ block of ones):</p>
+  <div class="mxs">${M(C4,'Source image (4×4)')}${M(K2,'Kernel (2×2)')}${M(C4_out,'Convolution output (3×3)',(i,j)=>i<2&&j<2?'hl':'')}</div>
+  ${ccards}
+  <p><b>Step 2 – Maximum pooling ($2\\times2$, stride $S=2$):</b> Output size $O = \\left\\lfloor\\dfrac{3 - 2}{2}\\right\\rfloor + 1 = \\lfloor 0.5 \\rfloor + 1 = 1 \\implies 1\\times1$ output map. Because stride $2$ on a $3\\times3$ map cannot fit a second full $2\\times2$ window on the right or bottom, only the top-left $2\\times2$ window $\\begin{bmatrix}4&6\\\\2&4\\end{bmatrix}$ is evaluated (highlighted above), dropping the trailing row and column:</p>
+  <div class="mxs">${M([[4,6],[2,4]],'Top-left 2×2 window',(i,j)=>i===0&&j===1?'hl':'')}${M(P4_out,'Final output (1×1)',()=>'done')}</div>
+  <p class="res">Final output feature map (1 × 1) = [ 6 ]</p></details>`;
+
+  const X=[[12,20,37,4],[8,12,25,12],[30,0,70,34],[0,6,112,100]];let k=0;const win=[[0,0],[0,2],[2,0],[2,2]];
+  const mx=[[0,0],[0,0]],av=[[0,0],[0,0]];win.forEach(([i,j],q)=>{const v=[X[i][j],X[i][j+1],X[i+1][j],X[i+1][j+1]];mx[q>>1][q&1]=Math.max(...v);av[q>>1][q&1]=v.reduce((a,b)=>a+b,0)/4});
+  function render(){const cur=k-1;const cell=(i,j)=>{if(cur<0)return '';const [a,b]=win[cur];return(i>=a&&i<a+2&&j>=b&&j<b+2)?'hl':''};
+  const o=(m,fm)=>'<table class="mx">'+m.map((r,i)=>'<tr>'+r.map((v,j)=>{const q=i*2+j;return '<td class="'+(q==cur?'cur':(q<cur?'done':''))+'">'+(q<k?fm(v):'·')+'</td>'}).join('')+'</tr>').join('')+'</table>';
+  $('pwm').innerHTML=M(X,'Input 4×4',cell)+'<div><div class="note">Max pooling</div>'+o(mx,v=>v)+'</div><div><div class="note">Average pooling</div>'+o(av,v=>f(v,2))+'</div>';
+  $('pwi').textContent=cur<0?'Press “Next window” to move the 2×2 window.':'Window '+k+'/4: max = '+mx[cur>>1][cur&1]+', average = '+f(av[cur>>1][cur&1],2)+'.'}
+  $('pwn').onclick=()=>{k=Math.min(4,k+1);render()};$('pwr').onclick=()=>{k=0;render()};render();
+  const R=[[9,0,0,0],[0,9,0,0],[0,0,9,0]];
+  $('n5').innerHTML=T(['Input row (strong feature = 9)','Max pool (window 2, stride 2)','What happened'],R.map((r,i)=>({d:['['+r.join(', ')+']','['+mpool([r.concat(0,0,0,0).slice(0,4),[0,0,0,0],[0,0,0,0],[0,0,0,0]],2,2)[0].join(', ')+']',['feature in window 1','shifted by 1 inside the same window → <b>same output</b>','shifted into window 2 → output moves by one cell'][i]]})))+'<p>A small shift that stays inside a pooling window leaves the output unchanged: this is the local shift invariance of max pooling. A larger shift moves the output by one cell at the reduced resolution.</p>';
+})();
+
+/* ---------- 6. receptive field ---------- */
+(()=>{const rf=L=>{let r=1,j=1;L.forEach(([F,S])=>{r+=(F-1)*j;j*=S});return r};
+$('n6').innerHTML=T(['Layers (stride 1 unless stated)','Receptive field','Weights per channel pair','Single filter with same field','Weights'],[{d:['one 3×3',rf([[3,1]]),9,'3×3',9]},{d:['two 3×3',rf([[3,1],[3,1]]),18,'5×5',25]},{d:['three 3×3',rf([[3,1],[3,1],[3,1]]),27,'7×7',49]},{d:['3×3 conv, 2×2 pool (s2), 3×3 conv',rf([[3,1],[2,2],[3,1]]),'—','—','—']}])+'<p>Three $3\\times3$ layers see the same $7\\times7$ region as one $7\\times7$ filter but use $27$ instead of $49$ weights per channel pair ($45\\%$ fewer) and apply ReLU three times, which is the design logic of VGG.</p>'})();
+
+/* ---------- generic architecture table ---------- */
+function arch(id,rows,opt){opt=opt||{};let N=0,C=0,tot=0;const out=[];
+rows.forEach(r=>{let h='',o='',p=0;
+if(r.t=='in'){N=r.N;C=r.C;h='Input = '+N+'×'+N+'×'+C;o=N+'×'+N+'×'+C}
+else if(r.t=='conv'){const n=outSz(N,r.F,r.P,r.S);h='N='+N+', F='+r.F+', S='+r.S+', P='+r.P+', Filters='+r.K;p=(r.F*r.F*C+1)*r.K;o='('+N+(r.P?'+'+2*r.P:'')+'−'+r.F+')/'+r.S+' + 1 = '+n+' → <b>'+n+'×'+n+'×'+r.K+'</b>';N=n;C=r.K}
+else if(r.t=='pool'){const n=outSz(N,r.F,0,r.S);h='N='+N+', F='+r.F+', S='+r.S+', P=0';o='('+N+'−'+r.F+')/'+r.S+' + 1 = '+n+' → <b>'+n+'×'+n+'×'+C+'</b>';N=n}
+else if(r.t=='flat'){const v=N*N*C;h='Input = '+N+'×'+N+'×'+C;o=N+'×'+N+'×'+C+' = <b>'+v+'</b>';N=v;C=0}
+else if(r.t=='fc'){h=N+' → '+r.o;p=(N+1)*r.o;o=r.o;N=r.o}
+tot+=p;out.push({d:['<b>'+r.n+'</b>'+(r.d?' – '+r.d:''),h,o,p?fmt(p):'0']})});
+out.push({c:'tot',d:['<b>Total parameters</b>','','','<b>'+fmt(tot)+'</b>']});
+$(id).innerHTML='<div class="sc"><table class="ap"><tr><th>Block'+(opt.d?' / description':'')+'</th><th>Hyperparameters</th><th>Output dimension calculation</th><th>Parameters (weights + biases)</th></tr>'+out.map(x=>'<tr'+(x.c?' style="font-weight:700"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';return tot}
+const ALEX=[{t:'in',n:'Input Image',d:'RGB image fed to the network',N:227,C:3},{t:'conv',n:'Conv1',d:'low-level features (edges) using large-receptive-field filters',F:11,S:4,P:0,K:96},{t:'pool',n:'Max Pool1',d:'reduces size, keeps strong activations',F:3,S:2},{t:'conv',n:'Conv2',d:'more detailed patterns; padding preserves size',F:5,S:1,P:2,K:256},{t:'pool',n:'Max Pool2',d:'further reduction',F:3,S:2},{t:'conv',n:'Conv3',d:'higher-level features with small filters',F:3,S:1,P:1,K:384},{t:'conv',n:'Conv4',d:'refines feature representations',F:3,S:1,P:1,K:384},{t:'conv',n:'Conv5',d:'abstract, object-level features',F:3,S:1,P:1,K:256},{t:'pool',n:'Max Pool3',d:'final spatial reduction',F:3,S:2},{t:'flat',n:'Flatten',d:'3D tensor → 1D vector'},{t:'fc',n:'FC1',d:'complex feature combinations',o:4096},{t:'fc',n:'FC2',d:'further abstraction',o:4096},{t:'fc',n:'Output (Softmax)',d:'class probabilities',o:1000}];
+const alexT=arch('alex',ALEX,{d:1});
+const VR=[{t:'in',n:'Input Image',d:'RGB image',N:224,C:3}];[[64,2],[128,2],[256,3],[512,3],[512,3]].forEach(([K,n],b)=>{for(let i=1;i<=n;i++)VR.push({t:'conv',n:'Conv'+(b+1)+'-'+i,F:3,S:1,P:1,K});VR.push({t:'pool',n:'MaxPool'+(b+1),F:2,S:2})});VR.push({t:'flat',n:'Flatten',d:'3D tensor → vector'},{t:'fc',n:'FC1',o:4096},{t:'fc',n:'FC2',o:4096},{t:'fc',n:'Output (Softmax)',o:1000});
+const vggT=arch('vgg',VR,{d:1});
+
+/* ---------- flow diagrams (SVG) ---------- */
+function flow(id,items,per){const bw=118,bh=66,gx=24,gy=42,rows=Math.ceil(items.length/per),W=per*bw+(per-1)*gx+20,H=rows*bh+(rows-1)*gy+20,P=i=>[10+(i%per)*(bw+gx),10+fl(i/per)*(bh+gy)];
+let s='<svg viewBox="0 0 '+W+' '+H+'" role="img"><defs><marker id="ah'+id+'" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker></defs>';
+items.forEach((it,i)=>{const [x,y]=P(i);s+='<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+bh+'" rx="7" class="k-'+it.k+'"/>';
+const L=[[it.a,'t1'],[it.b,'t2'],[it.c,'t3']].filter(l=>l[0]);const y0=y+bh/2-(L.length-1)*8+4;L.forEach((l,q)=>{s+='<text x="'+(x+bw/2)+'" y="'+(y0+q*16)+'" class="'+l[1]+'">'+l[0]+'</text>'});
+if(i<items.length-1){const [x2,y2]=P(i+1);if(y2==y)s+='<path class="arr" d="M'+(x+bw)+' '+(y+bh/2)+'H'+(x2-1)+'" marker-end="url(#ah'+id+')"/>';else s+='<path class="arr" d="M'+(x+bw/2)+' '+(y+bh)+'V'+(y+bh+gy/2)+'H'+(x2+bw/2)+'V'+(y2-1)+'" marker-end="url(#ah'+id+')"/>'}});
+$(id).innerHTML=s+'</svg>'}
+flow('alexfig',[{k:'in',a:'Input',b:'227×227×3'},{k:'conv',a:'Conv1',b:'11×11, s4, 96',c:'55×55×96'},{k:'pool',a:'Max pool',b:'3×3, s2',c:'27×27×96'},{k:'conv',a:'Conv2',b:'5×5, p2, 256',c:'27×27×256'},{k:'pool',a:'Max pool',b:'3×3, s2',c:'13×13×256'},{k:'conv',a:'Conv3',b:'3×3, p1, 384',c:'13×13×384'},{k:'conv',a:'Conv4',b:'3×3, p1, 384',c:'13×13×384'},{k:'conv',a:'Conv5',b:'3×3, p1, 256',c:'13×13×256'},{k:'pool',a:'Max pool',b:'3×3, s2',c:'6×6×256'},{k:'fc',a:'Flatten',c:'9216'},{k:'fc',a:'FC1 + dropout',c:'4096'},{k:'fc',a:'FC2 + dropout',c:'4096'},{k:'fc',a:'FC3 + softmax',c:'1000'}],7);
+flow('stemfig',[{k:'in',a:'Input',b:'224×224×3'},{k:'conv',a:'Conv 7×7',b:'s2, p3, 64',c:'112×112×64'},{k:'pool',a:'Max pool 3×3',b:'s2, p1',c:'56×56×64'},{k:'conv',a:'Conv 1×1',b:'s1, p0, 64',c:'56×56×64'},{k:'conv',a:'Conv 3×3',b:'s1, p1, 192',c:'56×56×192'},{k:'pool',a:'Max pool 3×3',b:'s2, p1',c:'28×28×192'}],6);
+flow('resfig',[{k:'in',a:'Input',b:'224×224×3'},{k:'conv',a:'Conv 7×7',b:'s2, p3, 64',c:'112×112×64'},{k:'pool',a:'Max pool 3×3',b:'s2',c:'56×56×64'},{k:'add',a:'R₁',b:'3×3 convs, 64',c:'56×56×64'},{k:'add',a:'R₂',b:'3×3 convs, 128',c:'28×28×128'},{k:'add',a:'R₃',b:'3×3 convs, 256',c:'14×14×256'},{k:'add',a:'R₄',b:'3×3 convs, 512',c:'7×7×512'},{k:'pool',a:'Global avg pool',c:'1×1×512'},{k:'fc',a:'FC (MLP)',b:'softmax',c:'1000'}],5);
+$('blkfig').innerHTML='<svg viewBox="0 0 760 150" role="img"><defs><marker id="ahb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker><marker id="ahs" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--wa)"/></marker></defs>'
++'<rect x="10" y="80" width="64" height="40" rx="7" class="k-in"/><text x="42" y="105" class="t1">x</text>'
++'<rect x="116" y="72" width="112" height="56" rx="7" class="k-conv"/><text x="172" y="97" class="t1">Conv 3×3</text><text x="172" y="113" class="t2">+ BN</text>'
++'<rect x="268" y="80" width="72" height="40" rx="7" class="k-pool"/><text x="304" y="105" class="t1">ReLU</text>'
++'<rect x="380" y="72" width="112" height="56" rx="7" class="k-conv"/><text x="436" y="97" class="t1">Conv 3×3</text><text x="436" y="113" class="t2">+ BN</text>'
++'<circle cx="556" cy="100" r="18" class="k-add"/><text x="556" y="106" class="t1" style="font-size:18px">+</text>'
++'<rect x="612" y="80" width="72" height="40" rx="7" class="k-pool"/><text x="648" y="105" class="t1">ReLU</text>'
++'<path class="arr" d="M74 100H115" marker-end="url(#ahb)"/><path class="arr" d="M228 100H267" marker-end="url(#ahb)"/><path class="arr" d="M340 100H379" marker-end="url(#ahb)"/><path class="arr" d="M492 100H537" marker-end="url(#ahb)"/><path class="arr" d="M574 100H611" marker-end="url(#ahb)"/><path class="arr" d="M684 100H750" marker-end="url(#ahb)"/>'
++'<path class="skip" d="M42 80V28H556V80" marker-end="url(#ahs)"/><text x="300" y="20" class="t3" style="fill:var(--wa)">skip connection (identity): x</text><text x="512" y="62" class="t2">F(x)</text><text x="650" y="64" class="t2">x + F(x)</text></svg>';
+
+/* ---------- 7. summary + bottleneck ---------- */
+$('n7').innerHTML=T(['Network','Year','Weight layers','Parameters','Key idea'],[{d:['AlexNet','2012','8','≈ '+f(alexT/1e6,1)+' M','Deep CNN, ReLU, LRN, dropout, GPU training']},{d:['VGG16','2014','16','≈ '+f(vggT/1e6,0)+' M','Uniform stacks of 3×3 convolutions']},{d:['GoogLeNet','2014','22','≈ 7 M','Inception modules, 1×1 bottlenecks, GAP']},{d:['ResNet-50','2015','50','≈ 25.6 M','Residual (skip) connections, bottleneck blocks']}])+'<p class="note">Parameters for AlexNet and VGG16 are the exact totals computed in the tables below.</p>';
+(()=>{const H=28,W=28,C=192,K=32,R=16,d=H*W*K*25*C,a=H*W*R*C,b=H*W*K*25*R;
+$('n7b').innerHTML='<p>Input to the module: $28\\times28\\times192$; we want $32$ output channels from a $5\\times5$ branch.</p>'+T(['Branch','Multiplications','Parameters'],[{d:['Direct: 5×5 conv, 32 filters on 192 channels','28·28·32·25·192 = '+fmt(d),fmt(25*C*K)]},{d:['1×1 reduce to 16 channels','28·28·16·192 = '+fmt(a),fmt(C*R)]},{d:['then 5×5 conv, 32 filters on 16 channels','28·28·32·25·16 = '+fmt(b),fmt(25*R*K)]},{c:'tot',d:['<b>With bottleneck (total)</b>','<b>'+fmt(a+b)+'</b>','<b>'+fmt(C*R+25*R*K)+'</b>']}])+'<p><b>Saving:</b> '+f(d/1e6,1)+' M → '+f((a+b)/1e6,1)+' M multiplications, about <span class="res">'+f(d/(a+b),1)+'× fewer</span> (and '+f(25*C*K/(C*R+25*R*K),1)+'× fewer parameters).</p><p><b>Global average pooling vs flatten + FC</b> on a $7\\times7\\times1024$ map with $1000$ classes: flatten + FC needs $'+fmt(7*7*1024*1000)+'$ weights; GAP + FC needs $'+fmt(1024*1000)+'$, about $49\\times$ fewer.</p>'})();
+
+/* ---------- ResNet gradient widget ---------- */
+(()=>{function run(){const L=+$('rwl').value,g=+$('rwg').value,dl=+$('rwd').value;$('rwlv').textContent=L;$('rwgv').textContent=g.toFixed(2);$('rwdv').textContent=dl.toFixed(2);
+const W=520,H=260,m=44,lo=-8,hi=3,X=n=>m+(n-1)/(L-1)*(W-m-14),Y=v=>{const e=Math.max(lo,Math.min(hi,Math.log10(Math.max(v,1e-30))));return H-34-(e-lo)/(hi-lo)*(H-34-16)};
+const pl=[],rs=[];for(let n=1;n<=L;n++){pl.push(Math.pow(g,n));rs.push(Math.pow(1+dl,n))}
+let s='<line class="ax" x1="'+m+'" x2="'+(W-10)+'" y1="'+(H-34)+'" y2="'+(H-34)+'"/><line class="ax" x1="'+m+'" x2="'+m+'" y1="12" y2="'+(H-34)+'"/>';
+for(let e=lo;e<=hi;e+=1){s+='<line x1="'+m+'" x2="'+(W-10)+'" y1="'+Y(Math.pow(10,e))+'" y2="'+Y(Math.pow(10,e))+'" stroke="var(--bd)" stroke-width=".6"/><text x="'+(m-4)+'" y="'+(Y(Math.pow(10,e))+3)+'" text-anchor="end">1e'+e+'</text>'}
+const path=a=>a.map((v,i)=>(i?'L':'M')+X(i+1).toFixed(1)+' '+Y(v).toFixed(1)).join('');
+s+='<path class="ln" fill="none" stroke="'+PAL[3]+'" stroke-width="2.4" d="'+path(pl)+'"/>';if($('rwc').checked)s+='<path fill="none" stroke="'+PAL[1]+'" stroke-width="2.4" d="'+path(rs)+'"/>';
+s+='<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle">number of layers the gradient travels back through (n)</text><text x="'+(m+6)+'" y="24" fill="'+PAL[3]+'" style="fill:'+PAL[3]+'">■ plain: g^n</text><text x="'+(m+110)+'" y="24" style="fill:'+PAL[1]+'">■ residual: (1+δ)^n</text>';
+$('rwp').innerHTML=s;
+const ns=[1,5,10,20,30,50].filter(n=>n<=L);$('rwt').innerHTML=T(['Layers n','Plain g^n','Residual (1+δ)^n'],ns.map(n=>({d:[n,Math.pow(g,n).toExponential(2),Math.pow(1+dl,n).toFixed(2)]})))}
+['rwl','rwg','rwd','rwc'].forEach(i=>$(i).oninput=run);run()})();
+
+/* ---------- U-Net sizes ---------- */
+(()=>{let s=572;const enc=[],rows=[];for(let l=1;l<=4;l++){const a=s,b=s-4;enc.push(b);rows.push({d:['Encoder level '+l,a+'×'+a,b+'×'+b+' (two valid 3×3 convs)',b/2+'×'+b/2+' (2×2 max pool)']});s=b/2}
+const bn=s-4;rows.push({c:'tot',d:['<b>Bottleneck</b>',s+'×'+s,'<b>'+bn+'×'+bn+'×1024</b> (two valid 3×3 convs)','—']});s=bn;
+for(let l=4;l>=1;l--){const u=s*2,sk=enc[l-1],o=u-4;rows.push({d:['Decoder level '+l,s+'×'+s+' → up-conv → '+u+'×'+u,'concat with encoder map cropped from '+sk+'×'+sk+' to '+u+'×'+u,o+'×'+o+' (two 3×3 convs)']});s=o}
+rows.push({d:['Output','1×1 conv → classes','','<b>'+s+'×'+s+'</b> segmentation map']});
+$('unet').innerHTML='<p>Size bookkeeping for the original U-Net (all $3\\times3$ convolutions unpadded, so each loses $2$ pixels):</p>'+T(['Stage','Input size','After…','Output'],rows)+'<p class="note">The output ($388\\times388$) is smaller than the input ($572\\times572$) because of the unpadded convolutions; with same padding the output would equal the input size.</p>'})();
+
+/* ---------- 8. gradients ---------- */
+(()=>{const X=[[3,9],[2,5]],g=4;const mxp=X.map(r=>r.map(v=>v==9?g:0)),av=X.map(r=>r.map(()=>g/4));
+$('n8').innerHTML='<p><b>Example:</b> a $2\\times2$ pooling window with values $\\begin{bmatrix}3&9\\\\2&5\\end{bmatrix}$ receives an upstream gradient of $4$ from the next layer.</p><div class="mxs">'+M(X,'Window values',(i,j)=>X[i][j]==9?'hl':'')+M(mxp,'Max-pool gradient',(i,j)=>mxp[i][j]?'cur':'')+M(av,'Average-pool gradient')+'</div><p class="note">Max pooling: all $4$ goes to the position of the maximum ($9$), $0$ elsewhere. Average pooling: $4/4=1$ to each position. In both cases total gradient energy is conserved.</p>'})();
+
+/* ---------- 9. detection numbers ---------- */
+const iou=(a,b)=>{const w=Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0])),h=Math.max(0,Math.min(a[3],b[3])-Math.max(a[1],b[1])),i=w*h,u=(a[2]-a[0])*(a[3]-a[1])+(b[2]-b[0])*(b[3]-b[1])-i;return {i,u,v:i/u,w,h}};
+function nms(B,t){const idx=B.map((b,i)=>i).sort((x,y)=>B[y].s-B[x].s),keep=[],sup={};idx.forEach(i=>{if(sup[i]!==undefined)return;keep.push(i);idx.forEach(j=>{if(j!==i&&sup[j]===undefined&&!keep.includes(j)&&iou(B[i].b,B[j].b).v>t)sup[j]=i})});return {keep,sup}}
+const NB=[{n:'A',b:[10,10,60,60],s:.9},{n:'B',b:[15,12,65,62],s:.8},{n:'C',b:[100,100,150,150],s:.7},{n:'D',b:[105,98,155,148],s:.6},{n:'E',b:[12,10,58,60],s:.3}];
+(()=>{const a=[50,50,150,150],b=[100,100,200,200],r=iou(a,b);
+$('n9a').innerHTML='<p>Box A $=(50,50,150,150)$, box B $=(100,100,200,200)$ as $(x_1,y_1,x_2,y_2)$.</p>'+T(['Quantity','Calculation','Value'],[{d:['Overlap width × height','(150−100) × (150−100)',r.w+' × '+r.h+' = '+r.i]},{d:['Area A, area B','100 × 100, 100 × 100','10,000 and 10,000']},{d:['Union','10,000 + 10,000 − '+r.i,fmt(r.u)]},{c:'tot',d:['<b>IoU</b>',r.i+' / '+fmt(r.u),'<b>'+f(r.v,3)+'</b>']}])+'<p>IoU $\\approx0.143<0.5$, so these boxes would <b>not</b> count as the same object.</p>'})();
+(()=>{const n=224,F=64,rows=[64,32,16,8,1].map(s=>{const k=fl((n-F)/s)+1;return {d:[s,k+' × '+k,fmt(k*k)]}});
+const sc=[64,96,128].map(F=>(fl((224-F)/16)+1)**2);
+$('n9b').innerHTML=T(['Stride (pixels)','Window positions per side ⌊(224−64)/s⌋+1','Windows (one scale, 64×64)'],rows)+'<p>For a $224\\times224$ image and a $64\\times64$ window, stride $16$ gives $11\\times11=121$ windows; stride $1$ gives $161^2=25{,}921$. With three window sizes ($64,96,128$) at stride $16$ the counts are $'+sc.join(' + ')+' = '+sc.reduce((a,b)=>a+b,0)+'$ classifier runs for one image.</p>';
+const up=()=>{const N=+$('swn').value,F=+$('swf').value,S=Math.max(1,+$('sws').value);$('swo').innerHTML=F>N?'<b>Window larger than the image.</b>':'Positions per side = ⌊('+N+' − '+F+')/'+S+'⌋ + 1 = '+(fl((N-F)/S)+1)+' → <span class="res">'+fmt((fl((N-F)/S)+1)**2)+' windows</span> (one scale)'};['swn','swf','sws'].forEach(i=>$(i).oninput=up);up()})();
+(()=>{const pv=[1,50,70,60,70,1,0],bv=[1,150,170,60,70,0,1],box=v=>[v[1]-v[3]/2,v[2]-v[4]/2,v[1]+v[3]/2,v[2]+v[4]/2];
+const dec=(n,v,cl)=>{const b=box(v),k=v[5]>v[6]?0:1;return {d:[n,'[ '+v.join(', ')+' ]',v[0],'('+v[1]+', '+v[2]+'), '+v[3]+'×'+v[4],'('+b.join(', ')+')',cl[k]+' ('+f(v[0]*v[5+k],2)+')']}};
+$('n9c').innerHTML='<p><b>Decoding the two vectors</b> (assuming pixel units, $(b_x,b_y)$ = box centre):</p>'+T(['Object','Vector','p_c','Centre, size','Box (x₁, y₁, x₂, y₂)','Class (score = p_c × class prob.)'],[dec('Person',pv,['person','bird']),dec('Bird',bv,['person','bird'])])+'<p><b>Output sizes</b> $S\\times S\\times(B\\cdot5+C)$:</p>'+T(['S','B','C','Tensor','Values'],[[7,2,20],[13,2,20],[7,1,2]].map(([S,B,C])=>({d:[S,B,C,S+'×'+S+'×'+(B*5+C),fmt(S*S*(B*5+C))]})))+'<p class="note">The last row matches the example above: one box and two classes (person, bird) give a vector of length $5+2=7$ per cell.</p>'})();
+(()=>{const B=NB,t=.5,r=nms(B,t),ord=B.map((b,i)=>i).sort((x,y)=>B[y].s-B[x].s);
+let rows=[];ord.forEach(i=>{const by=r.sup[i];rows.push({c:by!==undefined?'bad':'',d:[B[i].n,B[i].s,B[i].b.join(', '),by!==undefined?f(iou(B[by].b,B[i].b).v,3)+' (with '+B[by].n+')':'—',by!==undefined?'<b>suppressed</b> by '+B[by].n:'<b>kept</b>']})});
+$('n9d').innerHTML='<p>Five detections, IoU threshold $0.5$. Boxes in descending score order:</p>'+T(['Box','Score','(x₁, y₁, x₂, y₂)','IoU with the box that removed it','Result'],rows)+'<p>Walk-through: keep A ($0.9$); B overlaps A with IoU $'+f(iou(B[0].b,B[1].b).v,2)+'>0.5$ and E overlaps A with $'+f(iou(B[0].b,B[4].b).v,2)+'>0.5$, so both are suppressed. The highest remaining box is C ($0.7$), kept; D overlaps C with $'+f(iou(B[2].b,B[3].b).v,2)+'>0.5$, so D is suppressed. <b>Final detections: A and C</b>.</p>'})();
+/* YOLO grid + NMS widget */
+(()=>{const sc=1.8;function run(){const S=+$('ywS').value,t=+$('ywT').value;$('ywSv').textContent=S;$('ywTv').textContent=t.toFixed(2);const r=nms(NB,t),cs=300/S;let s='<rect x="0" y="0" width="300" height="300" fill="none" stroke="var(--bd)"/>';
+r.keep.forEach(i=>{const b=NB[i].b,cx=(b[0]+b[2])/2*sc,cy=(b[1]+b[3])/2*sc;s+='<rect x="'+fl(cx/cs)*cs+'" y="'+fl(cy/cs)*cs+'" width="'+cs+'" height="'+cs+'" fill="'+PAL[2]+'" opacity=".28"/>'});
+for(let i=1;i<S;i++)s+='<line x1="'+i*cs+'" x2="'+i*cs+'" y1="0" y2="300" stroke="var(--bd)" stroke-width=".8"/><line y1="'+i*cs+'" y2="'+i*cs+'" x1="0" x2="300" stroke="var(--bd)" stroke-width=".8"/>';
+NB.forEach((o,i)=>{const b=o.b.map(v=>v*sc),ks=r.keep.includes(i);s+='<rect x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'" fill="none" stroke="'+PAL[i]+'" stroke-width="'+(ks?2.6:1.6)+'" '+(ks?'':'stroke-dasharray="5 4" opacity=".7"')+'/><text x="'+(b[0]+3)+'" y="'+(b[1]+12+[0,13,0,13,26][i])+'" style="fill:'+PAL[i]+';font-weight:700">'+o.n+' '+o.s+'</text>'});
+$('ywp').innerHTML=s;$('ywl').innerHTML='<p class="note">Kept: <b>'+r.keep.map(i=>NB[i].n).join(', ')+'</b>. Suppressed: '+(Object.keys(r.sup).length?Object.keys(r.sup).map(j=>NB[j].n+' (by '+NB[r.sup[j]].n+', IoU '+f(iou(NB[r.sup[j]].b,NB[j].b).v,2)+')').join(', '):'none')+'. Grid cell size: '+f(cs,1)+' px on this canvas.</p>'}
+['ywS','ywT'].forEach(i=>$(i).oninput=run);run()})();
+
+/* ---------- 10 advanced ---------- */
+(()=>{const F=3,C=32,K=64,std=F*F*C*K,dw=F*F*C,pw=C*K;$('n10a').innerHTML=T(['Operation ($3\\times3$, $32\\to64$ channels)','Weights'],[{d:['Standard convolution: 3·3·32·64',fmt(std)]},{d:['Depthwise 3·3·32 + pointwise 32·64',fmt(dw)+' + '+fmt(pw)+' = '+fmt(dw+pw)]},{c:'tot',d:['<b>Saving</b>','<b>'+f(std/(dw+pw),1)+'× fewer</b> (ratio 1/64 + 1/9 = '+f(1/K+1/9,3)+')']}])})();
+
+/* ---------- 11 problems ---------- */
+(()=>{const R=[{t:'in',n:'Input',N:32,C:3},{t:'conv',n:'Conv1',F:3,S:1,P:1,K:16},{t:'pool',n:'Pool1',F:2,S:2},{t:'conv',n:'Conv2',F:3,S:1,P:1,K:32},{t:'pool',n:'Pool2',F:2,S:2},{t:'conv',n:'Conv3',F:3,S:1,P:1,K:64},{t:'pool',n:'Pool3',F:2,S:2},{t:'flat',n:'Flatten'},{t:'fc',n:'FC (softmax)',o:10}];
+const t=arch('p1',R);$('p1').insertAdjacentHTML('beforeend','<p>The design doubles channels each time spatial size halves (the VGG pattern). Total <b>'+fmt(t)+'</b> parameters $\\le50{,}000$ ✓. Almost a third of the budget is in the final FC layer ($1024\\times10+10=10{,}250$); replacing flatten by Global Average Pooling ($64\\to10$) would cut that to $650$.</p>');
+const v=112*112*128,B=v*4,B32=B*32;$('p2').innerHTML='<ul><li>Values per image: $112\\cdot112\\cdot128='+fmt(v)+'$; bytes $=4\\times$ that $='+fmt(B)+'\\approx'+f(B/1048576,2)+'$ MB.</li><li>Batch of $32$: $'+fmt(B32)+'$ bytes $\\approx\\mathbf{'+f(B32/1048576,0)+'}$ MB for this single activation.</li><li>For contrast, a $3\\times3$ convolution $128\\to128$ has only $'+fmt((9*128+1)*128)+'$ parameters ($\\approx0.56$ MB).</li><li><b>Why it must be kept:</b> Backpropagation needs the layer inputs (e.g. $\\partial L/\\partial k=\\sum \\partial L/\\partial y\\cdot x$) and the pooling/ReLU positions. In CNNs, activations—not weights—dominate training memory, which is why batch size is bounded by GPU VRAM.</li></ul>';
+const a=56*56*64*9*64,b=28*28*64*9*64;$('p3').innerHTML=T(['Option','Output','Multiplications','Parameters'],[{d:['A: conv 3×3 s1 p1, then 2×2 max pool','56×56 → 28×28×64','56·56·64·9·64 = '+fmt(a),fmt((9*64+1)*64)]},{d:['B: conv 3×3 s2 p1','⌊(56−3+2)/2⌋+1 = 28 → 28×28×64','28·28·64·9·64 = '+fmt(b),fmt((9*64+1)*64)]}])+'<p><b>Result:</b> B needs $'+f(a/b,0)+'\\times$ fewer multiplications for the exact same parameters. A computes every position and discards $75\\%$ of them. Trade-off: pooling adds fixed local shift invariance; strided convolution is cheaper and learns how to downsample.</p>';
+const gx=640/32,gy=480/32;$('p4').innerHTML='<ul><li>Grid: $640/32\\times480/32=\\mathbf{'+gx+'\\times'+gy+'}$ cells, each covering $32\\times32$ pixels ($'+gx*gy+'$ cells).</li><li>Output tensor $S_x\\times S_y\\times(B\\cdot5+C)$ with $B=3$, $C=5$: $'+gx+'\\times'+gy+'\\times(15+5)='+gx+'\\times'+gy+'\\times20=\\mathbf{'+fmt(gx*gy*20)+'}$ values.</li><li><b>Limitations:</b> At most $'+gx*gy*3+'$ candidate boxes; in the original scheme a cell predicts one class, so two nearby objects whose centres fall in the same $32\\times32$ cell collide; objects smaller than $\\approx 32$ px are easily missed.</li><li><b>Fix:</b> A finer grid, anchor boxes, or multi-scale feature pyramids.</li></ul>';
+$('p5').innerHTML='<ul><li><b>Not overfitting:</b> Overfitting means low <i>training</i> error but high test error. Here the deeper network has higher training error ($\\approx6\\%$ vs $1.5\\%$), so it fails to fit the training set itself.</li><li><b>Diagnosis:</b> The <b>degradation problem</b>: deep plain stacks struggle to approximate identity mappings during optimisation.</li><li><b>Fix:</b> Add <b>residual (skip) connections</b> ($y=x+F(x)$) so identity is trivial ($F\\to0$) and $\\partial y/\\partial x=1+\\partial F/\\partial x$ maintains clean gradient flow.</li></ul>';
+const A=1200,Bm=1000,I=800;$('p6').innerHTML='<ul><li><b>Architecture:</b> U-Net: encoder captures global context, decoder restores resolution, and copy-and-crop skips recover crisp tumour boundaries. Use same padding to preserve $256\\times256$ output.</li><li><b>Loss:</b> Only $1\\%$ of pixels are tumour, so pixel-wise cross-entropy is dominated by background. Use <b>Dice loss</b> (or Dice + BCE) to optimise region overlap directly.</li><li><b>Augmentation:</b> Flips, small rotations/scalings, intensity shifts, and elastic deformations.</li><li><b>Dice</b> $=2\\cdot'+I+'/('+A+'+'+Bm+')=\\mathbf{'+f(2*I/(A+Bm),3)+'}$; <b>IoU</b> $='+I+'/('+A+'+'+Bm+'-'+I+')='+I+'/'+(A+Bm-I)+'=\\mathbf{'+f(I/(A+Bm-I),3)+'}$.</li></ul>';
+const r=nms(NB,.5),ord=NB.map((b,i)=>i).sort((x,y)=>NB[y].s-NB[x].s);$('p7').innerHTML='<ol>'+ord.map(i=>{const by=r.sup[i];return '<li>'+NB[i].n+' ($'+NB[i].s+'$): '+(by!==undefined?'IoU with '+NB[by].n+' = $'+f(iou(NB[by].b,NB[i].b).v,3)+'>0.5$ → suppressed.':'not suppressed by any kept box → <b>kept</b>.')+'</li>'}).join('')+'</ol><p><b>Result:</b> Final detections <b>'+r.keep.map(i=>NB[i].n).join(' and ')+'</b>.</p>'})();
+</script></body></html>
