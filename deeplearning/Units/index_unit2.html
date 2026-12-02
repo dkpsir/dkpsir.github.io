@@ -346,7 +346,12 @@ const SF={bowl:(a,b)=>a*a+b*b,valley:(a,b)=>a*a+5*b*b},GR={bowl:(a,b)=>[2*a,2*b]
 let OS={p:[[-7,7]],yaw:.8,pit:1,tm:null};
 function ordraw(){const sf=SF[$('os').value],P=OS.p,S=300,X=v=>10+(v+10)/20*(S-20),Y=v=>S-10-(v+10)/20*(S-20);
 let s=`<svg viewBox="0 0 ${S} ${S}" id="osv"><rect x="${X(-10)}" y="${Y(10)}" width="${X(10)-X(-10)}" height="${Y(-10)-Y(10)}" fill="none" class="ax"/><line class="ax" x1="${X(-10)}" x2="${X(10)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(-10)}" y2="${Y(10)}"/>`;
-const bowl=$('os').value=='bowl';[10,30,60,100,160,230].forEach((c,i)=>{const a=Math.sqrt(c),b=bowl?a:Math.sqrt(c/5);s+=`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${X(a)-X(0)}" ry="${Y(0)-Y(b)}" fill="none" stroke="${PAL[i%2?0:1]}" opacity=".45"/>`});
+const bowl=$('os').value=='bowl';
+const CCOL=['#1d4ed8','#0f766e','#b45309','#be123c'];
+[10,30,60,100,160,230].forEach((c,i)=>{
+  const a=Math.sqrt(c),b=bowl?a:Math.sqrt(c/5);
+  s+=`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${X(a)-X(0)}" ry="${Y(0)-Y(b)}" fill="none" stroke="${CCOL[i%CCOL.length]}" stroke-width="1.6" opacity=".9"/>`;
+});
 const cl=P.filter(q=>Math.abs(q[0])<1e3&&Math.abs(q[1])<1e3);s+=`<path class="c1" d="${cl.map((q,i)=>(i?'L':'M')+X(Math.max(-12,Math.min(12,q[0]))).toFixed(1)+' '+Y(Math.max(-12,Math.min(12,q[1]))).toFixed(1)).join('')}"/>`+cl.map(q=>`<circle cx="${X(Math.max(-12,Math.min(12,q[0])))}" cy="${Y(Math.max(-12,Math.min(12,q[1])))}" r="3.5" fill="var(--wa)"/>`).join('')+`<text x="${S/2}" y="12" class="tt">Contour view (click to set start)</text></svg>`;
 $('o2').innerHTML=s;$('osv').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*S,py=(e.clientY-r.top)/r.height*S;OS.p=[[Math.round(((px-10)/(S-20)*20-10)*10)/10,Math.round(((S-10-py)/(S-20)*20-10)*10)/10]];ordraw()};
 const c=$('o3'),g=c.getContext('2d'),css=getComputedStyle(document.body),col=css.getPropertyValue('--ac').trim(),col2=css.getPropertyValue('--wa').trim(),mut=css.getPropertyValue('--bd').trim();g.clearRect(0,0,300,260);
