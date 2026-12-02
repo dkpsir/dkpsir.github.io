@@ -1,593 +1,408 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Unit 1 - Deep Learning</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Learning – Unit I | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
 <style>
-
-body{
-    margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#f4f7fc;
-    color:#333;
-}
-
-header{
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
-header h1{
-    margin:0;
-    font-size:38px;
-}
-
-header p{
-    margin-top:8px;
-    font-size:20px;
-}
-
-.container{
-    width:92%;
-    max-width:1200px;
-    margin:30px auto;
-}
-
-.card{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.12);
-}
-
-/* ---------- Topic Heading ---------- */
-
-.topic-heading{
-
-    color:#cc0000;
-    font-size:34px;
-    font-weight:bold;
-    text-align:left;
-    margin-top:40px;
-    margin-bottom:20px;
-    border-left:8px solid #cc0000;
-    padding-left:15px;
-
-}
-
-
-
-/* ================= Fixed Navigation Bar ================= */
-
-.top-navbar{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100px;
-
-    background:#003366;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:0 25px;
-
-    box-sizing:border-box;
-
-    z-index:9999;
-
-    box-shadow:0 3px 10px rgba(0,0,0,0.25);
-
-}
-
-.nav-left{
-
-    flex:1;
-
-}
-
-.nav-center{
-
-    flex:2;
-
-    text-align:center;
-
-    font-size:28px;
-
-    font-weight:bold;
-
-}
-
-.nav-right{
-
-    flex:1;
-
-    text-align:right;
-
-}
-
-.top-navbar a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-}
-
-.top-navbar a:hover{
-
-    color:#ffcc00;
-
-}
-
-/* Leave space for the fixed bar */
-
-body{
-
-    padding-top:104px;
-
-}
-/* ---------- Image ---------- */
-
-.image{
-
-    text-align:center;
-    margin-bottom:50px;
-
-}
-
-.image img{
-
-    width:100%;
-    max-width:1100px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-.two-column{
-
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-    margin-bottom:30px;
-
-}
-
-.left-column{
-
-    flex:2;
-
-}
-
-.right-column{
-
-    flex:1;
-    text-align:center;
-
-}
-
-.right-column img{
-
-    width:100%;
-    max-width:380px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-h3{
-
-    color:#003366;
-    font-size:26px;
-    margin-top:25px;
-
-}
-
-p,li{
-
-    font-size:20px;
-    line-height:1.8;
-
-}
-
-.formula-box{
-
-    background:#f8f9fa;
-    border-left:6px solid #0066cc;
-    padding:15px 20px;
-    margin:20px 0;
-    font-size:24px;
-    font-family:"Cambria Math","Times New Roman",serif;
-
-}
-
-hr{
-
-    margin:35px 0;
-
-}
-
-/* ---------- Buttons ---------- */
-
-.buttons{
-
-    text-align:center;
-    margin-top:30px;
-
-}
-
-.btn{
-
-    display:inline-block;
-    text-decoration:none;
-    background:#0066cc;
-    color:white;
-    padding:12px 22px;
-    margin:8px;
-    border-radius:6px;
-    font-weight:bold;
-
-}
-
-.btn:hover{
-
-    background:#004c99;
-
-}
-
-footer{
-
-    margin-top:40px;
-    background:#003366;
-    color:white;
-    text-align:center;
-    padding:18px;
-
-}
-/* ================= Reading Progress Bar ================= */
-
-#progress-container{
-
-    position:fixed;
-
-    top:100px;          /* Same as navbar height */
-
-    left:0;
-
-    width:100%;
-
-    height:6px;
-
-    background:#d0d0d0;
-
-    z-index:9999;
-
-}
-
-#progress-bar{
-
-    width:0%;
-
-    height:100%;
-
-    background:#d32f2f;;     /* Bright Red */
-
-    transition:width 0.15s linear;
-
-}
-</style>
-
-</head>
-
-<body>
-<div id="progress-container">
-
-    <div id="progress-bar"></div>
-
-</div>
-<div class="top-navbar">
-
-    <div class="nav-left">
-        <a href="../index.html">Deep Learning Home</a>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
     </div>
 
-    <div class="nav-center">
-        UNIT 1 : Basics of Neural Networks
-    </div>
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
 
-    <div class="nav-right">
-        <a href="index_learning_material.html">Learning Material Home ➜</a>
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit I sections"><b>Deep Learning · Unit I</b>
+<a href="#s1">1 Deep learning</a><a href="#s2">2 Biological neuron</a><a href="#s3">3 Artificial neuron</a><a href="#s4">4 McCulloch–Pitts</a><a href="#s5">5 Thresholding logic</a><a href="#s6">6 Perceptron</a><a href="#s7">7 Decision boundary</a><a href="#s8">8 Multi-layer perceptron</a><a href="#s9">9 Activation functions</a><a href="#s10">10 Network numericals</a><a href="#s11">11 Mistakes and self-test</a><a href="#s12">12 Application problems</a><a href="#s13">13 Quick revision</a></nav>
+<main>
+<h2 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit I</h2>
+<ul><li>Covers neurons, the M–P neuron, the perceptron, linear separability, MLPs, and activation functions, with every numerical solved step by step.</li><li>Open any <b>Solution</b> block to see the working; <b>Going deeper</b> blocks hold material for advanced learners.</li><li>Section 11 covers common mistakes and self-test questions; Section 12 provides application problems with full solutions.</li></ul>
+
+<h2 id="s1">1. Deep learning</h2>
+<ul><li>Deep learning is a subfield of machine learning that uses artificial neural networks with many layers (deep neural networks) to learn representations and patterns automatically from large amounts of data.</li><li>A deep model contains several hidden layers rather than a single layer.</li><li>This structure enables the network to learn complex non-linear relationships, extract high-level features, and perform tasks such as image recognition, speech understanding, and natural language processing.</li></ul>
+<figure><img src="images/unit1_2.webp" alt="Deep neural network with three hidden layers"><figcaption>Fig 1 – A deep network: input layer, three hidden layers, and output layer.</figcaption></figure>
+<h3>How it works</h3>
+<ul><li><b>Layers:</b> An input layer, several hidden layers, and an output layer. “Deep” refers to the number of hidden layers.</li>
+<li><b>Processing:</b> Data enters the input layer; each subsequent layer analyses the previous layer’s output and recognises increasingly complex features.</li>
+<li><b>Output:</b> The final layer produces a prediction or class label.</li>
+<li><b>Training:</b> Connection weights are adjusted iteratively over many examples to improve prediction accuracy.</li></ul>
+<h3>Key characteristics and applications</h3>
+<ul><li>Learns from examples and adapts to new data without hand-coded rules for every case.</li>
+<li>Performs automatic feature extraction, which is especially valuable for raw, unstructured data such as images, audio, and text.</li>
+<li>Computationally intensive: typically requires large datasets and GPUs or TPUs for efficient training.</li>
+<li>Applications: Image and speech recognition, natural language processing (translation, sentiment analysis, assistants), game playing, and robotics.</li></ul>
+
+<h3>Machine learning vs deep learning</h3>
+<div class="sc"><table><tr><th>Aspect</th><th>Traditional ML</th><th>Deep learning</th></tr>
+<tr><td>Features</td><td>Designed by hand by domain experts</td><td>Learned automatically from raw data</td></tr>
+<tr><td>Data needed</td><td>Small to medium datasets often suffice</td><td>Usually requires large datasets</td></tr>
+<tr><td>Compute</td><td>CPU is often sufficient</td><td>GPUs or TPUs for training</td></tr>
+<tr><td>Interpretability</td><td>Often easier to explain</td><td>Harder; often behaves like a black box</td></tr>
+<tr><td>Best suited to</td><td>Tabular, structured data</td><td>Images, speech, text, and video</td></tr></table></div>
+<h3>Milestones</h3>
+<ul><li><b>1943:</b> McCulloch–Pitts neuron model introduced.</li><li><b>1957:</b> Rosenblatt’s perceptron introduced.</li><li><b>1969:</b> Minsky and Papert show that a single perceptron cannot learn XOR.</li><li><b>1986:</b> Backpropagation is popularised for training multi-layer networks.</li><li><b>2012:</b> A deep CNN (AlexNet) wins the ImageNet challenge, sparking the modern deep-learning era.</li></ul>
+
+<h2 id="s2">2. Neural networks and the biological neuron</h2>
+<ul><li>A biological neural network processes information and learns patterns through interconnected neurons.</li><li>In computing, we model this structure so machines can recognise patterns and make decisions from data.</li></ul>
+<figure><img src="images/unit1_1.webp" alt="Biological neuron"><figcaption>Fig 2 – Biological neuron: dendrites, soma, axon, axon terminals, and synapses.</figcaption></figure>
+<ul><li><b>Dendrites:</b> Tree-like extensions that receive incoming signals from other neurons.</li><li><b>Cell body (soma):</b> Houses the nucleus and integrates incoming signals.</li><li><b>Axon:</b> Long fibre carrying the electrical impulse (action potential) away from the soma.</li><li><b>Axon terminals:</b> Release neurotransmitters across the <b>synapse</b>, the junction with the next neuron.</li></ul>
+<p><b>Functioning:</b> (1) Dendrites receive signals → (2) the soma integrates them and fires an action potential if the combined signal is strong enough → (3) the impulse travels along the axon → (4) neurotransmitters cross the synapse to influence the next cell.</p>
+<div class="box"><p><b>Why?</b> Mapping to the artificial neuron: dendrites correspond to inputs $x_i$; synapse strength corresponds to weight $w_i$; soma integration corresponds to summation; firing only when strong enough corresponds to threshold or activation; the axon corresponds to output.</p></div>
+
+<h2 id="s3">3. Artificial neural network and artificial neuron</h2>
+<ul><li>An ANN is a computational model inspired by biological neural networks, consisting of interconnected processing elements (neurons) that work together to learn patterns and make decisions.</li><li>It belongs to soft computing and forms the foundation of machine learning and deep learning.</li><li>An artificial neuron (node or processing element) receives inputs, computes a weighted response, and passes an output to downstream neurons.</li></ul>
+<div class="grid"><figure><img src="images/unit1_3.webp" alt="Artificial neuron with sum and activation"><figcaption>Fig 3 – Artificial neuron.</figcaption></figure><figure><img src="images/unit1_4.webp" alt="Neuron with inputs, weights, bias and output"><figcaption>Fig 4 – Inputs, weights, bias, summation, and activation.</figcaption></figure></div>
+<h3>Core components</h3>
+<ol><li><b>Inputs</b> $x_1,\dots,x_n$: Feature values such as pixel intensities or sensor readings.</li>
+<li><b>Weights</b> $w_1,\dots,w_n$: Parameters controlling the influence of each input, learned during training. In digit recognition, central pixels often receive larger weights.</li>
+<li><b>Bias</b> $b$: A constant added to the weighted sum that shifts the decision boundary or activation curve independently of the inputs.</li>
+<li><b>Summation:</b> $y_{in}=w_1x_1+w_2x_2+\dots+w_nx_n+b$</li>
+<li><b>Activation function</b> $f$: Introduces non-linearity; without a non-linear activation, a multi-layer network collapses into a linear model.</li>
+<li><b>Output:</b> $y=f(y_{in})$: Produces a class label (such as $0/1$ or $-1/+1$) or a continuous value (regression).</li>
+<li><b>Loss function:</b> Measures the discrepancy between the predicted output and the target output.</li></ol>
+<p>Signal flow: inputs → weighted sum + bias → activation function (ReLU, sigmoid, etc.) → output $y$.</p>
+<div class="box"><ul><li><b>Why include a bias?</b> Without bias $b$, the decision boundary $w_1x_1+w_2x_2=0$ is forced to pass through the origin $(0,0)$.</li><li>Bipolar AND requires the boundary $x_1+x_2=1$, which does not pass through the origin, making a bias term essential.</li><li>The bias shifts the decision line or hyperplane away from the origin.</li></ul></div>
+
+<h2 id="s4">4. McCulloch–Pitts (M–P) neuron</h2>
+<ul><li>The earliest formal mathematical model of a neuron (1943).</li><li>Neurons are connected by directed weighted links classified as <b>excitatory</b> (positive weight $w$, typically equal across excitatory links) or <b>inhibitory</b> (negative weight $-p$).</li><li>Each neuron uses a threshold $\theta$: if the net input satisfies $y_{in} \ge \theta$, it fires with output $1$; otherwise its output is $0$.</li><li>In the classic M–P veto rule, any active inhibitory input blocks firing (output $0$) regardless of excitatory inputs. In additive/weighted formulations, choosing a sufficiently large inhibitory magnitude (e.g., $p \ge \theta$ when excitatory inputs can reach $\theta$) achieves the same veto effect.</li><li>Used to construct basic Boolean logic gates such as AND, OR, and NOT.</li></ul>
+<figure><img src="images/unit1_5.webp" alt="M-P neuron architecture"><figcaption>Fig 5 – M–P neuron: excitatory inputs with weight $w$ and inhibitory inputs with weight $-p$.</figcaption></figure>
+<ul><li><b>Learning:</b> There is no learning algorithm in the M–P model.</li><li>Weights and threshold are set manually from logical specifications, making the model rule-based rather than data-driven.</li></ul>
+<div class="box"><ul><li><b>Why?</b> The threshold $\theta$ acts like a negative bias: $\sum w_ix_i\ge\theta \iff \sum w_ix_i-\theta\ge 0$, which corresponds to $b=-\theta$.</li><li>The perceptron retains this threshold/bias relationship while making weights and bias learnable from data.</li></ul></div>
+<h3>Example 1 – AND with an M–P neuron (binary data)</h3>
+<ul><li>Activation rule: $y=1$ if $y_{in}\ge\theta$, else $0$, where $y_{in}=w_1x_1+w_2x_2$.</li><li>Start with $w_1=w_2=1$.</li></ul>
+<details open><summary>Solution</summary>
+<p><b>Epoch 1 ($\theta = 1$):</b> Inputs $(0,1)$ and $(1,0)$ yield $y_{in}=1\ge1$, producing $y=1$ when the target is $0$ – incorrect.</p><div id="mpa1"></div>
+<p><b>Epoch 2 ($\theta = 2$):</b> Raise the threshold to $2$ so a single active input cannot fire the neuron.</p><div id="mpa2"></div>
+<p class="res">Final: w₁ = 1, w₂ = 1, θ = 2.</p></details>
+<h3>Example 2 – OR with an M–P neuron (binary data)</h3>
+<details open><summary>Solution</summary>
+<ul><li>Choose $w_1=w_2=1$ and $\theta = 1$.</li><li>Any single active input already produces a net input of $1$, firing the neuron.</li></ul><div id="mpo"></div>
+<p class="res">Final: w₁ = 1, w₂ = 1, θ = 1.</p>
+</details>
+
+<h2 id="s5">5. Thresholding logic</h2>
+<ul><li>Thresholding logic is a decision rule that compares a numeric value against a threshold $\theta$ and outputs a discrete decision: $\text{Output}=1$ if $x\ge\theta$, else $0$.</li><li>It converts continuous or graded quantities into binary decisions.</li></ul>
+<ul><li><b>Neural networks (M–P / perceptron):</b> Multiply inputs by weights, sum them, and compare against $\theta$: $y=1$ if $\sum w_ix_i\ge\theta$, else $0$. This corresponds to the step activation function.</li>
+<li><b>Image processing:</b> For grayscale intensities in $0\text{–}255$ and a chosen threshold $T$, a pixel becomes white ($1$) if intensity $\ge T$, and black ($0$) otherwise.</li></ul>
+
+<h2 id="s6">6. Linear perceptron</h2>
+<ul><li>Introduced by Frank Rosenblatt (1957): the first <b>trainable</b> artificial neuron and a foundational precursor to modern neural networks.</li><li>Compared with the M–P neuron, it introduces learnable weights, a bias, an error-driven learning rule, and a linear decision boundary.</li></ul>
+<figure><img src="images/unit1_6.webp" alt="Perceptron architecture"><figcaption>Fig 6 – Perceptron: $n$ input units, bias, and one output unit.</figcaption></figure>
+<ul><li><b>Architecture:</b> Accepts binary or bipolar inputs with bipolar targets, uses a threshold rule (equivalent to a bias with threshold $0$), and connects $n$ inputs plus a bias through learnable weights to one output neuron.</li><li>Classifies input patterns into one of two classes.</li><li>Bipolar activation ($\theta = 0$): $y=+1$ if $y_{in}\ge0$, else $-1$.</li></ul>
+<h3>Learning rule and algorithm</h3>
+<ul><li>If $y\ne t$: $w_{new}=w_{old}+\alpha(t-y)x_i$ and $b_{new}=b_{old}+\alpha(t-y)$ (treating the bias input as $1$ with the same learning rate $\alpha$).</li><li>If $y=t$: No update is needed.</li></ul>
+<ol><li>Initialise $w_i=0$ and $b=0$, and choose a learning rate $\alpha>0$ (worked examples use $\alpha = 1$).</li><li>For each training pattern: compute $y_{in}=\sum w_ix_i+b$, apply the activation function to obtain $y$, compare with target $t$, and update weights and bias if $y\ne t$.</li><li>Stop if an entire pass (epoch) completes with no misclassifications; otherwise begin the next epoch from step 2.</li></ol>
+
+<div class="box"><ul><li><b>Why does the update work?</b> With bias updated using input $1$ and learning rate $\alpha$, an update on pattern $x$ shifts the net input on that same pattern to $y_{in}^{new}=y_{in}^{old}+\alpha(t-y)(\lVert x\rVert^2+1)$.</li><li>If $t=+1$ and $y=-1$, then $(t-y)=2>0$, increasing $y_{in}$ toward positive values; if $t=-1$ and $y=+1$, then $(t-y)=-2<0$, decreasing $y_{in}$ toward negative values.</li><li>Each update therefore moves the net input for that pattern toward the correct side of the decision boundary.</li></ul></div>
+<h3>Limitations</h3>
+<ul><li>Cannot learn XOR or any dataset that is not linearly separable.</li><li>The step activation function has zero derivative almost everywhere and is discontinuous/non-differentiable at the threshold, making it unsuitable for gradient-based backpropagation.</li></ul>
+
+<h3>Example 3 – AND, bipolar inputs and targets</h3>
+<details open><summary>Solution (α = 1, initial w = 0, b = 0)</summary>
+<ul><li>For each sample: compute $y_{in}$, find $y$, compare with $t$, and apply $\Delta w_i=(t-y)x_i$ and $\Delta b=(t-y)$ when $y\ne t$.</li><li>Sample 1: $y_{in}=0\Rightarrow y=+1\ne-1$, so $(t-y)=-2$: $w_1=0+(-2)(-1)=2$, $w_2=0+(-2)(-1)=2$, and $b=0+(-2)=-2$.</li><li>Highlighted (red) rows indicate samples where a weight/bias update occurred.</li></ul><div id="pa"></div></details>
+<h3>Example 4 – OR, bipolar inputs and targets</h3>
+<details open><summary>Solution</summary><div id="po"></div>
+</details>
+<h3>Example 5 – XOR (bipolar inputs and targets)</h3>
+<details open><summary>Solution</summary><p>The table below uses bipolar inputs and targets ($\{-1, +1\}$).</p><div id="px"></div>
+<ul><li>At the end of Epoch 1, the weights and bias return to $(0, 0, 0)$, so Epoch 2 repeats Epoch 1 identically and never converges.</li><li>XOR is <b>not linearly separable</b>; a hidden layer with non-linear activation is required.</li></ul></details>
+
+<h3>Interactive: watch the perceptron learn</h3>
+<ul><li>Select a dataset (bipolar inputs and targets), set $\alpha$, and click <b>Step</b> to advance one sample or <b>Play</b> to run automatically.</li><li>The decision boundary is $w_1x_1+w_2x_2+b=0$; it updates only when a sample is misclassified.</li><li>AND, OR, and NAND converge. XOR does not converge: the boundary oscillates and halts after 30 epochs.</li></ul>
+<div class="box eq"><div class="ctl">Dataset <select id="ds"><option>AND</option><option>OR</option><option>NAND</option><option>XOR</option></select> α <input id="al" type="number" value="1" min="0.1" step="0.1"> <button id="bs">Step</button><button id="bp">Play</button><button id="br">Reset</button></div><div id="pv"></div><p id="pl2"></p></div>
+<details><summary>Going deeper: the perceptron convergence theorem</summary>
+<ul><li><b>Statement:</b> If a unit vector $w^*$ separates the augmented samples $\tilde x_i=(x_i,1)$ with margin $\gamma>0$, meaning $t_i\,(w^*\!\cdot\tilde x_i)\ge\gamma$ for all $i$, and $\lVert\tilde x_i\rVert\le R$ for all $i$, then the perceptron makes at most $(R/\gamma)^2$ updates before converging.</li>
+<li><b>Step 1 (alignment grows):</b> Starting from $w_0=0$ with $\alpha=1$, each mistake adds $t_i\tilde x_i$, so after $k$ mistakes $w^*\!\cdot w_k\ge k\gamma$.</li>
+<li><b>Step 2 (norm grows at most linearly):</b> Since a mistake satisfies $t_i(w\cdot\tilde x_i)\le0$, we have $\lVert w+t_i\tilde x_i\rVert^2=\lVert w\rVert^2+2t_i(w\cdot\tilde x_i)+\lVert\tilde x_i\rVert^2\le\lVert w\rVert^2+R^2$, giving $\lVert w_k\rVert^2\le kR^2$.</li>
+<li><b>Combine:</b> $k\gamma\le w^*\!\cdot w_k\le\lVert w_k\rVert\le\sqrt k\,R \implies k\le(R/\gamma)^2$.</li>
+<li><b>Meaning:</b> A wider margin yields a smaller upper bound on mistakes, independent of input dimension or dataset size. For non-separable data like XOR, no separating vector exists and the bound does not apply.</li></ul></details>
+
+<h2 id="s7">7. Decision boundary and linear separability</h2>
+<ul><li>A single perceptron defines a linear decision boundary $w_1x_1+w_2x_2+b=0$: a line in 2-D, a plane in 3-D, and a hyperplane in $n$-D.</li><li>It can solve only linearly separable classification problems.</li><li>Linear separability means two classes in the input space can be separated cleanly by a straight line (or hyperplane).</li><li>For non-linearly separable problems, a single linear unit cannot achieve zero classification error, though multi-layer networks can approximate complex boundaries.</li></ul>
+<ul><li><b>AND decision boundary:</b> Setting $y_{in}=0$ with $w_1=w_2=2$ and $b=-2$ gives $2x_1+2x_2-2=0 \implies x_2=-x_1+1$.</li><li>Points with $y_{in}\ge0$ lie on or above the line ($y=+1$); points with $y_{in}<0$ lie below ($y=-1$).</li><li>Check $(1,1)$: $2(1)+2(1)-2=2\ge0 \implies +1$ ✓; check $(-1,-1)$: $2(-1)+2(-1)-2=-6<0 \implies -1$ ✓.</li></ul>
+<figure><img src="images/unit1_7.webp" alt="AND separable, XOR not separable"><figcaption>Fig 7 – AND is linearly separable with one line; XOR requires more than one boundary.</figcaption></figure>
+<div class="grid" id="dec"></div>
+<p style="font:13px system-ui;color:var(--mut)">Filled = target −1, hollow = target +1. AND: one line separates the classes. XOR: no single line works, whereas two lines (right) isolate the +1 points.</p>
+<div class="box"><ul><li><b>Why XOR fails (binary proof):</b> For binary inputs $\{0,1\}$ and threshold $\theta=0$, XOR requires: $(0,0)\to0$: $b<0$; $(0,1)\to1$: $w_2+b\ge0$; $(1,0)\to1$: $w_1+b\ge0$; $(1,1)\to0$: $w_1+w_2+b<0$.</li><li>Adding the middle two inequalities gives $w_1+w_2+2b\ge0$, so $w_1+w_2+b\ge-b>0$, which contradicts $w_1+w_2+b<0$.</li><li>(The same contradiction holds under bipolar inputs $\{-1,+1\}$: summing opposite pairs yields conflicting inequalities for $w_1+w_2$.) No single linear threshold unit can satisfy all four conditions.</li></ul></div>
+
+<h2 id="s8">8. Multi-layer perceptron (MLP)</h2>
+<ul><li>A feed-forward ANN consisting of an input layer, one or more hidden layers, and an output layer.</li><li>Hidden layers with non-linear activations allow MLPs to learn non-linear decision boundaries.</li></ul>
+<figure><img src="images/unit1_8.webp" alt="MLP architecture"><figcaption>Fig 8 – MLP: input layer, hidden layers, and output layer.</figcaption></figure>
+<ul><li><b>Input layer:</b> Receives feature vector $x_1,\dots,x_n$ without applying non-linear activation.</li><li><b>Hidden layers:</b> Each neuron computes $y_{in}=\sum w_ix_i+b$ followed by a non-linear activation $y=f(y_{in})$.</li><li><b>Output layer:</b> Uses a linear activation for regression, sigmoid for binary classification, or softmax for multi-class classification.</li></ul>
+<div class="box eq"><p><b>XOR solved by an MLP:</b> Using two hidden ReLU units, $h_1=\mathrm{ReLU}(x_1+x_2)$ and $h_2=\mathrm{ReLU}(x_1+x_2-1)$, with output $y=h_1-2h_2$ on binary inputs $\{0,1\}$:</p>
+<div class="sc"><table><tr><th>x₁</th><th>x₂</th><th>h₁</th><th>h₂</th><th>y = h₁ − 2h₂</th><th>XOR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>2</td><td>1</td><td>0</td><td>0</td></tr></table></div>
+<p>Each hidden unit activates along a distinct boundary line, and the output layer combines them to produce XOR.</p></div>
+
+<details><summary>Going deeper: why hidden layers help</summary>
+<ul><li><b>Universal approximation:</b> A feed-forward network with a single hidden layer containing enough non-linear units can approximate any continuous function on a compact domain to arbitrary accuracy. The theorem guarantees existence, not compactness of architecture or ease of optimisation.</li>
+<li><b>Depth efficiency and feature hierarchy:</b> Depth often represents certain functions with far fewer parameters/units than a shallow wide layer, while composing hierarchical representations (such as edges → parts → objects).</li>
+<li><b>Piecewise linear structure:</b> Each ReLU unit partitions input space along the hyperplane $w\cdot x+b=0$ (zero on one side, linear on the other). Across all units, the network forms a piecewise linear function over many regions; for instance, the XOR construction uses the boundaries $x_1+x_2=0$ and $x_1+x_2=1$.</li></ul></details>
+<h3>Counting the parameters of an MLP</h3>
+<ul><li>A dense layer with $n_{in}$ inputs and $n_{out}$ neurons has $n_{in}n_{out}$ weights and $n_{out}$ biases, giving $n_{in}n_{out}+n_{out}$ trainable parameters.</li><li>Total parameters equal the sum across all layers. Standard fixed activation functions add zero parameters (unless learnable parameters are introduced, such as in PReLU).</li><li>Example for $784 \to 128 \to 64 \to 10$: $(784\cdot128+128)+(128\cdot64+64)+(64\cdot10+10)=100,480+8,256+650=109,386$.</li></ul>
+
+<h2 id="s9">9. Activation functions</h2>
+<ul><li>Activation functions introduce non-linearity into neural networks.</li><li>Without non-linear activations, any stack of linear layers reduces to a single linear transformation.</li></ul>
+<div class="box eq"><h3 style="margin-top:0">Numerical: why activation is needed</h3>
+<ul><li>Consider a $2\to2\to1$ network with $W_1=\begin{bmatrix}1&-1\\2&1\end{bmatrix}$, $W_2=\begin{bmatrix}1&1\end{bmatrix}$, and zero biases.</li><li>Evaluate on inputs $a=(1,0)$, $b=(-1,0)$, and $a+b=(0,0)$.</li></ul>
+<p><b>Without activation:</b> $y=W_2W_1x=\begin{bmatrix}1&1\end{bmatrix}\begin{bmatrix}1&-1\\2&1\end{bmatrix}x=\begin{bmatrix}3&0\end{bmatrix}x=3x_1$, collapsing two layers into one linear map.</p>
+<div class="sc"><table><tr><th>Input</th><th>Hidden $W_1x$</th><th>y (no activation)</th><th>Hidden after ReLU</th><th>y (with ReLU)</th></tr>
+<tr><td>a = (1, 0)</td><td>(1, 2)</td><td>3</td><td>(1, 2)</td><td>3</td></tr>
+<tr><td>b = (−1, 0)</td><td>(−1, −2)</td><td>−3</td><td>(0, 0)</td><td>0</td></tr>
+<tr><td>a + b = (0, 0)</td><td>(0, 0)</td><td>0</td><td>(0, 0)</td><td>0</td></tr></table></div>
+<ul><li>Without activation, $y(a)+y(b)=3+(-3)=0=y(a+b)$: additivity (superposition) holds, confirming purely linear behaviour.</li><li>With ReLU, $y(a)+y(b)=3+0=3\ne0=y(a+b)$: superposition breaks, giving genuine non-linearity.</li><li>This non-linearity is essential for solving XOR and other non-linearly separable tasks.</li></ul></div>
+
+<h3>Binary step and bipolar step</h3>
+<div class="grid" id="a_step"></div><p class="note">Plots: solid curve = $f(x)$, dashed curve = $f'(x)$ where defined.</p>
+<ul><li><b>Binary step:</b> $y=1$ if $y_{in}\ge\theta$, else $0$ (used in the M–P neuron).</li><li><b>Bipolar step:</b> $y=+1$ if $y_{in}\ge\theta$, else $-1$.</li><li>Zero derivative almost everywhere and non-differentiable at $\theta$, so it cannot support gradient-based backpropagation.</li></ul>
+
+<h3>ReLU and Leaky ReLU</h3>
+<div class="grid" id="a_relu"></div>
+<ul><li><b>ReLU:</b> $f(x)=\max(0,x)$, giving $0$ for $x<0$ and $x$ for $x\ge0$.</li><li>Derivative is $1$ for $x>0$, enabling fast gradient flow and inexpensive computation.</li><li>If a neuron's pre-activation stays negative across training data, its gradient is $0$ and weights stop updating (“dying ReLU”). <b>Leaky ReLU</b> keeps a small positive slope $\alpha$ for $x<0$ (e.g., $\alpha=0.01$ or $0.1$): $f(x)=x$ for $x\ge0$ and $\alpha x$ for $x<0$.</li></ul>
+<div class="box"><ul><li><b>Why?</b> If a unit has $z=-2$, ReLU outputs $0$ with derivative $0$, preventing recovery on negative inputs.</li><li>Leaky ReLU outputs $-0.02$ (for $\alpha=0.01$) with derivative $0.01$, preserving a non-zero gradient signal.</li></ul></div>
+
+<h3>Sigmoid</h3>
+<div class="grid" id="a_sig"></div>
+<ul><li>$f(x)=\dfrac1{1+e^{-x}}$: Smooth, differentiable, S-shaped curve mapping inputs into $(0, 1)$, well suited for binary probabilities.</li><li>Derivative: $f'(x)=f(x)(1-f(x))$, which is straightforward to compute from the activation value.</li></ul>
+<div class="box"><ul><li><b>Why vanishing gradients occur:</b> $f'(x)$ has a maximum of $0.25$ at $x=0$ and approaches $0$ for large $|x|$.</li><li>Across $L$ layers with factors $\le 0.25$, gradients shrink exponentially (e.g., $0.25^5 \approx 0.00098$), slowing learning in early layers.</li></ul></div>
+
+<h3>Tanh</h3>
+<div class="grid" id="a_tanh"></div>
+<ul><li>$\tanh x=\dfrac{e^x-e^{-x}}{e^x+e^{-x}}$: Smooth, zero-centred S-shaped function with range $(-1, 1)$.</li><li>Derivative: $1-\tanh^2x$ (maximum value $1$ at $x=0$), giving stronger gradients near zero than sigmoid.</li><li>Often preferred over sigmoid in hidden layers and commonly used in recurrent architectures.</li></ul>
+
+<h3>Softmax</h3>
+<div class="grid" id="a_soft"></div>
+<ul><li>$\mathrm{softmax}(z_i)=\dfrac{e^{z_i}}{\sum_{j=1}^{K}e^{z_j}}$: Converts a vector of raw logits $z$ into probabilities in $(0, 1)$ that sum to $1$.</li><li>Used in the output layer for multi-class classification over $K$ mutually exclusive classes.</li></ul>
+<div class="box"><ul><li><b>Why exponentials?</b> $e^{z_i} > 0$ guarantees positive probabilities, preserves ordering, and accentuates larger scores relative to smaller ones.</li><li>For numerical stability, subtracting $\max_j z_j$ from every logit avoids overflow without changing the output probabilities.</li></ul></div>
+
+<h3>Other modern activations</h3>
+<div class="grid" id="a_oth"></div>
+<ul><li><b>ELU:</b> $f(x)=x$ for $x\ge0$, and $\alpha(e^x-1)$ for $x<0$; smooth negative values help keep activations closer to zero mean.</li>
+<li><b>Softplus:</b> $f(x)=\ln(1+e^x)$; a smooth approximation to ReLU whose derivative is the sigmoid function, $\dfrac{d}{dx}\ln(1+e^x) = \sigma(x)$.</li>
+<li><b>Swish / SiLU:</b> $f(x)=x\,\sigma(x)$; smooth and non-monotonic, used in modern vision architectures such as EfficientNet.</li>
+<li><b>GELU:</b> $f(x)=x\,\Phi(x)$, where $\Phi(x)$ is the standard normal CDF (plotted using the standard tanh approximation); widely used in Transformer models.</li></ul>
+
+<h3>Softmax in practice</h3>
+<ul><li><b>Temperature scaling:</b> $\mathrm{softmax}(z/T)$. Lower $T$ sharpens the probability distribution toward the top class; higher $T$ softens it toward uniform. For logits $(2, 1, 0.1)$:</li></ul>
+<div id="a_temp"></div>
+<ul><li><b>Numerical stability:</b> For logits $(1000, 1001)$, computing $e^{1001}$ directly overflows floating-point range. Subtracting $\max z = 1001$ gives $(-1, 0)$, yielding $e^{-1}\approx0.3679$ and $e^0=1$, and probabilities $0.2689$ and $0.7311$ – identical to the exact mathematical result.</li>
+<li><b>Why shifting works:</b> $\dfrac{e^{z_i-c}}{\sum_j e^{z_j-c}}=\dfrac{e^{-c}e^{z_i}}{e^{-c}\sum_j e^{z_j}}$, so any constant shift $c$ cancels out in the ratio.</li></ul>
+
+<h3>Activation functions at a glance</h3>
+<div class="sc"><table><tr><th>Function</th><th>Output range</th><th>Derivative / Jacobian</th><th>Strength</th><th>Weakness</th></tr>
+<tr><td>Binary step</td><td>{0, 1}</td><td>0 (undefined at θ)</td><td>Simple, clear threshold</td><td>No gradient, non-differentiable</td></tr>
+<tr><td>Bipolar step</td><td>{−1, +1}</td><td>0 (undefined at θ)</td><td>Zero-centred output</td><td>No gradient, non-differentiable</td></tr>
+<tr><td>Sigmoid</td><td>(0, 1)</td><td>f(1 − f), max 0.25</td><td>Smooth, probability output</td><td>Vanishing gradient, not zero-centred</td></tr>
+<tr><td>Tanh</td><td>(−1, 1)</td><td>1 − tanh², max 1</td><td>Zero-centred, smooth</td><td>Saturates for large |x|</td></tr>
+<tr><td>ReLU</td><td>[0, ∞)</td><td>0 or 1</td><td>Fast, simple, avoids saturation for x &gt; 0</td><td>Dying ReLU</td></tr>
+<tr><td>Leaky ReLU</td><td>(−∞, ∞)</td><td>α or 1</td><td>Mitigates dead neurons</td><td>Extra hyperparameter α</td></tr>
+<tr><td>Softmax</td><td>(0, 1), sums to 1</td><td>Jacobian: s<sub>i</sub>(δ<sub>ij</sub> − s<sub>j</sub>)</td><td>Multi-class probability distribution</td><td>Needs max-subtraction for stability</td></tr></table></div>
+
+<h3>Real-time applications</h3>
+<div class="sc"><table class="ap"><tr><th>Function</th><th>Where it is used in practice</th></tr>
+<tr><td>Step</td><td><ul><li>Threshold alarms and limit switches, such as overheat or over-pressure alerts.</li><li>Image binarisation prior to optical character recognition (OCR).</li><li>Early rule-based logic and threshold circuits.</li></ul></td></tr>
+<tr><td>Sigmoid</td><td><ul><li>Binary classification such as spam detection or fault/no-fault checks.</li><li>Estimated probability of an event (such as churn, default, or click-through).</li><li>Gating mechanisms in LSTM and GRU units.</li></ul></td></tr>
+<tr><td>Tanh</td><td><ul><li>Hidden-state updates in RNN and LSTM networks for sequence and time-series data.</li><li>Zero-centred bounded activations in recurrent loops.</li></ul></td></tr>
+<tr><td>ReLU</td><td><ul><li>Default hidden activation in CNNs for image classification, inspection, and perception.</li><li>Fast computation on GPUs in deep feed-forward and convolutional models.</li></ul></td></tr>
+<tr><td>Leaky ReLU</td><td><ul><li>GAN generators and discriminators where sparse gradients can stall training.</li><li>Deep networks prone to dead ReLU units.</li></ul></td></tr>
+<tr><td>Softmax</td><td><ul><li>Multi-class image classification (such as digits or object categories).</li><li>Next-token probability distributions in language models and voice commands.</li></ul></td></tr>
+<tr><td>Linear (identity)</td><td><ul><li>Regression outputs such as temperature, energy load, price, or sensor estimation.</li></ul></td></tr></table></div>
+<div class="box eq"><h3 style="margin-top:0">Choosing an activation</h3><ul><li><b>Hidden layers:</b> Start with ReLU; switch to Leaky ReLU (or modern variants) if neurons go dead.</li><li><b>Recurrent gates and states:</b> Sigmoid for gates; tanh for candidate/hidden states.</li><li><b>Regression output:</b> Linear (identity).</li><li><b>Binary classification output:</b> Sigmoid.</li><li><b>Multi-class classification output:</b> Softmax.</li></ul></div>
+
+<h2 id="s10">10. Network numericals</h2>
+<h3>Example 6 – Single neuron, sigmoid</h3>
+<figure><img src="images/unit1_9.webp" alt="Three inputs 0.3, 0.5, 0.6 with weights 0.2, 0.1, -0.3"><figcaption>Fig 9 – Inputs $x=(0.3,0.5,0.6)$, weights $(0.2,0.1,-0.3)$.</figcaption></figure>
+<details open><summary>Solution</summary><div id="e6"></div></details>
+<h3>Example 7 – Hidden layer ReLU, output sigmoid ($x_1=x_2=1$)</h3>
+<figure><img src="images/unit1_10.webp" alt="2-2-1 network with biases"><figcaption>Fig 10 – Weights: $X_1\to Z_1$ 0.5, $X_2\to Z_1$ −0.1, $X_1\to Z_2$ −0.6, $X_2\to Z_2$ 0.7; biases 0.2, 0.4, −0.4; $Z_1\to Y$ 0.3, $Z_2\to Y$ 0.2.</figcaption></figure>
+<details open><summary>Solution</summary><div id="e7"></div></details>
+<h3>Example 8 – Hidden layer tanh, output sigmoid ($x_1=x_2=1$)</h3>
+<figure><img src="images/unit1_11.webp" alt="2-2-1 network tanh hidden, sigmoid output"><figcaption>Fig 11 – Hidden biases 0.3 and 0.15; output bias 0.5; output weights 0.5, 0.5.</figcaption></figure>
+<details open><summary>Solution</summary><div id="e8"></div></details>
+<h3>Example 9 – Softmax output ($x=(1,2,1)$)</h3>
+<figure><img src="images/unit1_12.webp" alt="3-input, 2-output softmax network"><figcaption>Fig 12 – Output $y_1$: weights (0.3, 0.2, −0.1), bias 0.1; output $y_2$: weights (−0.2, 0.4, 0.3), bias −0.4.</figcaption></figure>
+<details open><summary>Solution</summary><div id="e9"></div></details>
+
+<h2 id="s11">11. Common mistakes and self-test</h2>
+<h3>Common mistakes</h3>
+<ul><li>Mixing binary ($0/1$) and bipolar ($-1/+1$) target conventions: the error term $(t-y)$ differs, changing the update magnitudes.</li>
+<li>Forgetting to update the bias or omitting the unit input ($1$) when deriving the bias update.</li>
+<li>Stopping after a single correct sample instead of requiring a <b>complete epoch</b> with zero errors.</li>
+<li>Confusing threshold $\theta$ and bias $b$: with $\sum w_ix_i \ge \theta$, the equivalent bias is $b = -\theta$.</li>
+<li>Applying a non-linear activation to raw input features instead of passing the input vector directly into the first hidden layer.</li>
+<li>Using softmax on a single output unit (which always outputs $1$) or using independent sigmoids when classes are mutually exclusive.</li>
+<li>Treating $y_{in}=0$ as ambiguous when the rule states $y_{in}\ge0 \implies +1$.</li></ul>
+<h3>Self-test</h3>
+<details><summary>1. Why can’t an M–P neuron “learn”?</summary><p>It has no learning rule; its weights and threshold are chosen manually according to the desired logic function.</p></details>
+<details><summary>2. What does the bias do geometrically?</summary><p>It shifts the decision boundary away from the origin; without bias, $w\cdot x=0$ always passes through the origin.</p></details>
+<details><summary>3. Train bipolar AND with α = 0.5. What are the final weights?</summary><p>On sample 1, $\Delta = 0.5(-1-1) = -1$, giving $w=(1,1)$ and $b=-1$. All four samples then classify correctly (net inputs $-3, -1, -1, +1$), so training stops. The boundary line $x_1+x_2=1$ is unchanged from $\alpha=1$; only the scale of $(w,b)$ is halved.</p></details>
+<details><summary>4. Why does XOR need a hidden layer?</summary><p>No single straight line separates its two classes; hidden units create multiple linear boundaries that the output layer combines.</p></details>
+<details><summary>5. Which output activation fits a 5-class problem, and what property do its outputs have?</summary><p>Softmax; the five outputs are positive and sum to $1$, forming a probability distribution across the classes.</p></details>
+<details><summary>6. Why does ReLU train faster than sigmoid in deep networks?</summary><p>Its gradient is $1$ for positive inputs, whereas sigmoid has a maximum derivative of $0.25$ and saturates near $0$ for large magnitudes.</p></details>
+<details><summary>7. A 10-layer network uses identity activations. How many layers is it equivalent to?</summary><p>One linear layer: composing linear transformations produces a single linear transformation.</p></details>
+
+<h2 id="s12">12. Application problems</h2>
+<h3>Problem 1 – Machine safety interlock (M–P neuron)</h3>
+<p>A press may run (output $1$) only when the safety guard is closed ($x_1$), power is healthy ($x_2$), and the emergency stop is <b>not</b> pressed ($x_3$, inhibitory). Design an M–P neuron.</p>
+<details><summary>Solution</summary><ul><li>Assign excitatory weight $+1$ to $x_1$ and $x_2$, inhibitory weight $-1$ to $x_3$, and threshold $\theta = 2$.</li><li>Firing requires $x_1=x_2=1$ and $x_3=0$ ($y_{in}=2\ge2$); if $x_3=1$ (e-stop active), $y_{in}$ drops by $1$ so the neuron does not fire. (If a third excitatory input were added, use a larger inhibitory magnitude so an active e-stop always vetoes firing.)</li></ul><div id="q1"></div><p class="res">w = (1, 1, −1), θ = 2</p></details>
+<h3>Problem 2 – Two-out-of-three sensor voting; NOR gate</h3>
+<p>(a) Sound an alarm (output $1$) when at least $2$ of $3$ sensors trigger. (b) Realise a NOR gate with an M–P neuron.</p>
+<details><summary>Solution</summary><ul><li><b>(a)</b> Set $w=(1,1,1)$ and $\theta = 2$: the net input equals the number of active sensors, firing when at least two are $1$.</li></ul><div id="q2"></div><ul><li><b>(b)</b> NOR outputs $1$ only for $(0,0)$. Set $w=(-1,-1)$ and $\theta = 0$: $(0,0)$ gives $0\ge0 \implies y=1$, while any active input gives a negative net input $\implies y=0$.</li></ul></details>
+<h3>Problem 3 – Perceptron training: NAND (bipolar)</h3>
+<p>Train a perceptron ($\alpha = 1$, initial $w=0$, $b=0$) on bipolar NAND with targets $(-1,-1)\to+1$, $(-1,1)\to+1$, $(1,-1)\to+1$, and $(1,1)\to-1$. State the resulting boundary and compare with AND.</p>
+<details><summary>Solution</summary><div id="q3"></div><ul><li>The first three samples start with $y_{in}=0\implies y=+1$, matching their targets; sample 4 misclassifies ($+1$ vs. $-1$) and triggers the first update.</li><li>The converged boundary $x_2=1-x_1$ has the same geometry as bipolar AND, but with opposite signs on $w$ and $b$ because NAND negates AND.</li></ul></details>
+<h3>Problem 4 – Redundant sensors that must agree (XNOR)</h3>
+<p>Two redundant sensors output $0$ or $1$. The agreement check passes (output $1$) when both sensors agree. (a) Show a single perceptron cannot realise it. (b) Design an MLP with ReLU hidden units.</p>
+<details><summary>Solution</summary><ul><li><b>(a)</b> For binary inputs with threshold $0$, agreement requires: $(0,0)\to1$: $b\ge0$; $(0,1)\to0$: $w_2+b<0$; $(1,0)\to0$: $w_1+b<0$; $(1,1)\to1$: $w_1+w_2+b\ge0$. Adding the two strict inequalities gives $w_1+w_2+2b<0$, so $w_1+w_2+b<-b\le0$, contradicting $w_1+w_2+b\ge0$.</li>
+<li><b>(b)</b> Since $\mathrm{XNOR} = 1 - \mathrm{XOR}$, use $h_1=\mathrm{ReLU}(x_1+x_2)$, $h_2=\mathrm{ReLU}(x_1+x_2-1)$, and output $y=1-h_1+2h_2$:</li></ul>
+<div class="sc"><table><tr><th>x₁</th><th>x₂</th><th>h₁</th><th>h₂</th><th>y</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>2</td><td>1</td><td>1</td></tr></table></div></details>
+<h3>Problem 5 – Smart thermostat network (mixed activations)</h3>
+<p>Inputs: temperature deviation $0.5$, humidity deviation $-1.0$, and occupancy $2.0$. Hidden layer: two Leaky ReLU ($\alpha = 0.1$) neurons—$h_1$ with weights $(0.4, 0.2, -0.1)$ and bias $0.1$; $h_2$ with weights $(-0.3, 0.5, 0.2)$ and bias $-0.2$. Output layer: two linear neurons—heating score with weights $(1, -2)$ and bias $0.5$; cooling score with weights $(-1.5, 2.5)$ and bias $0.2$—followed by softmax over $(\text{heat}, \text{cool})$ to select one mutually exclusive mode. Compute the probabilities.</p>
+<details><summary>Solution</summary><div id="q5"></div></details>
+<h3>Problem 6 – Sizing a sensor-classifier MLP</h3>
+<p>A $28\times28$ input is flattened to $784$ features in a $784 \to 128 \to 64 \to 10$ MLP. Find (a) parameters per layer and total parameters, (b) multiplications in one forward pass, and (c) memory required in `float32` ($4$ bytes per parameter).</p>
+<details><summary>Solution</summary><ul><li><b>(a)</b> Layer 1: $784\cdot128+128 = 100,480$; Layer 2: $128\cdot64+64 = 8,256$; Layer 3: $64\cdot10+10 = 650$. Total = <b>109,386</b> parameters.</li><li><b>(b)</b> One multiplication per weight: $100,352 + 8,192 + 640 = <b>109,184</b> multiplications (plus $202$ bias additions if counting MAC/bias additions separately).</li><li><b>(c)</b> $109,386 \times 4\text{ bytes} = 437,544\text{ bytes} \approx \mathbf{0.42\text{ MB}}$ (decimal MB: $0.438\text{ MB}$; binary MiB: $\approx 0.417\text{ MiB}$).</li><li>Changing standard non-learnable activations does not alter parameter count, weight multiplications, or parameter memory.</li></ul></details>
+<h3>Problem 7 – Signal strength through a deep chain</h3>
+<p>Consider a chain of $n$ neurons, each with unit weight $1$, propagating gradient signals backward through activation derivatives. Compare sigmoid (peak derivative $0.25$), $\tanh$ at $z=1$ ($1-\tanh^2 1\approx0.42$), and an active ReLU ($1$) for $n=1\ldots6$. How large must weights be in a sigmoid chain so the product of derivative and weight factors does not shrink?</p>
+<details><summary>Solution</summary><div id="q7"></div><ul><li>After $6$ sigmoid stages, the factor drops to about $2.44\times10^{-4}$, illustrating severe gradient attenuation in deep chains.</li><li>To prevent shrinkage across a single stage of weight $w$, we need $0.25\,w \ge 1$, i.e., $w \ge 4$; large weights increase the risk of saturation and instability.</li><li>An active ReLU has derivative $1$, avoiding exponential decay across depth.</li></ul></details>
+<h3>Problem 8 – Choose the activation</h3>
+<p>Select a suitable activation function for each scenario and explain why.</p>
+<details><summary>(a) Probability that it rains tomorrow</summary><p>Sigmoid: produces a single value in $(0, 1)$, suitable for a binary probability.</p></details>
+<details><summary>(b) Recognising one of 12 hand gestures</summary><p>Softmax with $12$ outputs: outputs positive values summing to $1$ across mutually exclusive classes.</p></details>
+<details><summary>(c) Predicting tomorrow’s temperature in °C</summary><p>Linear (identity): allows unbounded continuous real-valued predictions.</p></details>
+<details><summary>(d) After training with a high learning rate, 40% of hidden neurons output 0 for every input</summary><p>These units are likely dead ReLU neurons sitting in the $x<0$ region with zero gradient. Try Leaky ReLU or a lower learning rate.</p></details>
+<details><summary>(e) Gate inside an LSTM cell controlling how much information to retain</summary><p>Sigmoid: outputs in $(0, 1)$ act smoothly as retention weights; $\tanh$ is typically used for candidate state values.</p></details>
+<details><summary>(f) A bipolar perceptron has $y_{in}=0$ exactly. What is its output?</summary><p>Output is $+1$ under the convention $y=+1$ for $y_{in}\ge0$.</p></details>
+
+<h2 id="s13">13. Quick revision</h2>
+<div class="sc"><table><tr><th>Model</th><th>Learns?</th><th>Activation</th><th>Solves XOR?</th><th>Key formula</th></tr>
+<tr><td>M–P neuron</td><td>No (manual)</td><td>Binary step</td><td>No</td><td>y = 1 if Σwx ≥ θ</td></tr>
+<tr><td>Perceptron</td><td>Yes (update rule)</td><td>Bipolar step</td><td>No</td><td>w ← w + α(t − y)x, b ← b + α(t − y)</td></tr>
+<tr><td>MLP</td><td>Yes (backpropagation)</td><td>Non-linear</td><td>Yes</td><td>y = f(W₂ f(W₁x + b₁) + b₂)</td></tr></table></div>
+<ul><li>Net input: $y_{in} = \sum w_ix_i + b$; output: $y = f(y_{in})$.</li><li>Decision boundary: $w_1x_1 + w_2x_2 + b = 0$; bipolar AND yields $x_2 = 1 - x_1$ (for $w_1=w_2=1, b=-1$).</li><li>Derivatives: $\sigma' = \sigma(1-\sigma)$, $\tanh' = 1-\tanh^2$, $\mathrm{ReLU}' = 1$ ($x>0$), and $\dfrac{d}{dx}\ln(1+e^x)=\sigma(x)$.</li><li>Softmax probabilities are positive and sum to $1$.</li></ul>
+</main>
 </div>
 
-</div>
-
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="topic-heading">1.1 Introduction to Deep Learning</h2>
-
-<div class="image">
-<img src="images/unit1_image1a.webp"
-     alt="Introduction to Deep Learning">
-</div>
-
-<h2 class="topic-heading">AI vs ML Vs Deep Learning</h2>
-
-<div class="image">
-<img src="images/unit1_image1b.webp"
-     alt="AI vs ML Vs Deep Learning">
-</div>
-
-
-
-<h2 class="topic-heading">1.2 Biological Neuron</h2>
-
-<div class="image">
-<img src="images/unit1_image2.webp"
-     alt="Biological Neuron">
-</div>
-
-
-
-
-<h2 class="topic-heading">1.3 Artificial Neuron</h2>
-
-<div class="image">
-<img src="images/unit1_image3.webp"
-     alt="Artificial Neuron">
-</div>
-
-<h2 class="topic-heading">1.4 McCulloch–Pitts Neuron (M–P Neuron)</h2>
-
-<div class="image">
-<img src="images/unit1_image4.webp"
-     alt="McCulloch–Pitts Neuron (M–P Neuron)">
-</div>
-
-<h2 class="topic-heading">Numerical Problem 1 -  McCulloch–Pitts Neuron (M–P Neuron)</h2>
-
-<div class="image">
-<img src="images/unit1_image5.webp"
-     alt="Numerical Problem 1 -  McCulloch–Pitts Neuron (M–P Neuron)">
-</div>
-
-<h2 class="topic-heading">Numerical Problem 2 -  McCulloch–Pitts Neuron (M–P Neuron)</h2>
-
-<div class="image">
-<img src="images/unit1_image6.webp"
-     alt="Numerical Problem 2 -  McCulloch–Pitts Neuron (M–P Neuron)">
-</div>
-
-
-<h2 class="topic-heading">1.6 Thresholding Logic</h2>
-
-<h3>Definition</h3>
-
-<p>
-Thresholding logic is a decision-making rule that compares a value with a predefined threshold (<b>θ</b>) and produces an output based on whether the value crosses that threshold.
-</p>
-
-<hr>
-
-<h3>Basic Thresholding Rule</h3>
-
-<p>For an input value <b>x</b>:</p>
-
-<div class="formula-box">
-
-<pre>
-           ┌ 1 , if x ≥ θ
-y = f(x) = │
-           └ 0 , if x < θ
-</pre>
-
-</div>
-
-<ul>
-<li><b>θ (theta)</b> → Threshold value</li>
-<li>Converts continuous values into binary decisions.</li>
-</ul>
-
-<hr>
-
-<h3>Thresholding in Neural Networks (M–P Neuron / Perceptron)</h3>
-
-<p><b>Step-by-step Logic</b></p>
-
-<ol>
-<li>Multiply inputs with weights.</li>
-<li>Compute the weighted sum.</li>
-<li>Compare the weighted sum with the threshold.</li>
-<li>Generate the output.</li>
-</ol>
-
-<p><b>This is equivalent to a Step Activation Function.</b></p>
-
-<hr>
-
-<h3>Thresholding in Image Processing</h3>
-
-<ul>
-<li>Pixel values range from <b>0 to 255</b>.</li>
-<li>Choose a threshold <b>T</b>.</li>
-<li>Pixel ≥ T → White</li>
-<li>Pixel < T → Black</li>
-</ul>
-
-
-
-<h2 class="topic-heading"> 1.7 Linear Perceptron</h2>
-
-<div class="image">
-<img src="images/unit1_image7.webp"
-     alt="Linear Perceptron">
-</div>
-
-
-<h2 class="topic-heading"> Numerical Problem 1 - Linear Perceptron</h2>
-
-<div class="image">
-<img src="images/unit1_image8.webp"
-     alt="Numerical Problem 1 - Linear Perceptron">
-</div>
-
-<h2 class="topic-heading"> Numerical Problem 2 - Linear Perceptron</h2>
-
-<div class="image">
-<img src="images/unit1_image9.webp"
-     alt="Numerical Problem 2 - Linear Perceptron">
-</div>
-
-
-<h2 class="topic-heading"> Numerical Problem 3 - Linear Perceptron</h2>
-
-<div class="image">
-<img src="images/unit1_image10.webp"
-     alt="Numerical Problem 3 - Linear Perceptron">
-</div>
-
-<h2 class="topic-heading"> 1.8 Linear Seperability</h2>
-
-<div class="image">
-<img src="images/unit1_image11.webp"
-     alt="Linear Seperability">
-</div>
-
-<h2 class="topic-heading"> 1.9 Multi-Layer Perceptron </h2>
-
-<div class="image">
-<img src="images/unit1_image12.webp"
-     alt="Multi-Layer Perceptron ">
-</div>
-
-
-
-
-<h2 class="topic-heading">1.10 Activation Functions</h2>
-
-<h3>Activation Functions</h3>
-
-<ul>
-
-<li>Activation functions determine the output of a neuron based on its net input.</li>
-
-<li>They introduce non-linearity, enabling neural networks to learn complex patterns and solve non-linear problems.</li>
-
-<li>They control the flow of information from one layer to the next during forward propagation.</li>
-
-<li>Different activation functions are suitable for different layers and applications.</li>
-
-<li><b>Common Activation Functions:</b>
-    <ul>
-        <li>Binary Step Function</li>
-        <li>Bipolar Step Function</li>
-        <li>Sigmoid Function</li>
-        <li>Hyperbolic Tangent (Tanh) Function</li>
-        <li>ReLU (Rectified Linear Unit)</li>
-        <li>Leaky ReLU</li>
-        <li>Softmax Function</li>
-    </ul>
-</li>
-
-</ul>
-<div class="image">
-<img src="images/unit1_image13.webp"
-     alt="Activation Functions  ">
-</div>
-
-<h2 class="topic-heading"> Numerical Problem 1 - Activation Functions </h2>
-
-<div class="image">
-<img src="images/unit1_image14.webp"
-     alt="Numerical Problem 1 - Activation Functions ">
-</div>
-
-
-<h2 class="topic-heading"> Numerical Problem 2 - Activation Functions </h2>
-
-<div class="image">
-<img src="images/unit1_image15.webp"
-     alt="Numerical Problem 2 - Activation Functions ">
-</div>
-
-<h2 class="topic-heading"> Numerical Problem 3 - Activation Functions </h2>
-
-<div class="image">
-<img src="images/unit1_image16.webp"
-     alt="Numerical Problem 3 - Activation Functions ">
-</div>
-
-<h2 class="topic-heading"> Numerical Problem 4 - Activation Functions </h2>
-
-<div class="image">
-<img src="images/unit1_image17.webp"
-     alt="Numerical Problem 4 - Activation Functions ">
-</div>
-
-
-
-
-
-
-</div>
-
-<div class="buttons">
-
-<a class="btn" href="index.html">⬅ Back to Deep Learning</a>
-
-<a class="btn" href="index_unit2.html">Next Unit ➜</a>
-
-<a class="btn" href="../index.html">🏠 Home</a>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 D. Kiran Prasad
-
-</footer>
 <script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav><a href="/index.html">Home</a></nav>';
+    });
 
-window.onscroll = function(){
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+const X2=[[0,0],[0,1],[1,0],[1,1]],XB=[[-1,-1],[-1,1],[1,-1],[1,1]];
+function mp(id,t,th){$(id).innerHTML=T(['x₁','x₂','t','y<sub>in</sub> = x₁ + x₂','y','Compare'],X2.map((x,i)=>{const z=x[0]+x[1],y=z>=th?1:0,ok=y==t[i];return{c:ok?'':'bad',d:[x[0],x[1],t[i],z,y,ok?'y = t ✓':'y ≠ t ✗']}}))}
+mp('mpa1',[0,0,0,1],1);mp('mpa2',[0,0,0,1],2);mp('mpo',[0,1,1,1],1);
+function pc(id,t,maxE){let w=[0,0],b=0,r=[],ch=1;for(let e=1;e<=maxE&&ch;e++){ch=0;XB.forEach((x,i)=>{const z=w[0]*x[0]+w[1]*x[1]+b,y=z>=0?1:-1,o=[w[0],w[1],b];let n=o;if(y!=t[i]){const d=t[i]-y;n=[w[0]+d*x[0],w[1]+d*x[1],b+d];ch=1}
+r.push({c:y!=t[i]?'bad':'',d:[i?'':e,i+1,x[0],x[1],t[i],...o,`(${w[0]})(${x[0]}) + (${w[1]})(${x[1]}) + (${b}) = ${z}`,y,y==t[i]?'y = t':'y ≠ t',...n]});w=[n[0],n[1]];b=n[2]})}
+$(id).innerHTML=T(['Epoch','Sample','x₁','x₂','t','w₁ old','w₂ old','b old','y<sub>in</sub>','y','Compare','w₁ new','w₂ new','b new'],r)+(ch?`<p class="res">Weights return to (0, 0, 0) every epoch – no convergence.</p>`:`<p class="res">Final: w₁ = ${w[0]}, w₂ = ${w[1]}, b = ${b}; a full epoch with no change, so training stops.</p>`)}
+pc('pa',[-1,-1,-1,1],5);pc('po',[-1,1,1,1],5);pc('px',[-1,1,1,-1],2);
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const th=Math.tanh;
+const gl=x=>.5*x*(1+Math.tanh(.7978845608*(x+.044715*x**3)));
+[['a_step','Binary step (θ = 0)',x=>x>=0?1:0,null,[-5,5],[-.3,1.3]],['a_step','Bipolar step (θ = 0)',x=>x>=0?1:-1,null,[-5,5],[-1.4,1.4]],['a_sig','Sigmoid',sg,x=>sg(x)*(1-sg(x)),[-8,8],[-.2,1.2]],['a_tanh','Tanh',th,x=>1-th(x)**2,[-4,4],[-1.3,1.3]],['a_relu','ReLU',rl,x=>x>0?1:0,[-4,4],[-.5,4]],['a_relu','Leaky ReLU (α = 0.1)',x=>x>=0?x:.1*x,x=>x>0?1:.1,[-4,4],[-1,4]],
+['a_oth','ELU (α = 1)',x=>x>=0?x:Math.exp(x)-1,x=>x>=0?1:Math.exp(x),[-4,4],[-1.3,4]],['a_oth','Softplus',x=>Math.log(1+Math.exp(x)),sg,[-4,4],[-.3,4]],['a_oth','Swish / SiLU',x=>x*sg(x),x=>sg(x)+x*sg(x)*(1-sg(x)),[-4,4],[-.6,4]],['a_oth','GELU (tanh approx.)',gl,x=>(gl(x+1e-4)-gl(x-1e-4))/2e-4,[-4,4],[-.5,4]]]
+.forEach(([id,n,fn,d,xr,yr])=>G(id,xr,yr,n,P=>P(fn,'c1')+(d?P(d,'c2'):'')));
+G('dec',[-2,2],[-2,2],'AND: one line  x₂ = 1 − x₁',(P,Pt)=>P(x=>1-x,'c1')+Pt(-1,-1,'pt1')+Pt(-1,1,'pt1')+Pt(1,-1,'pt1')+Pt(1,1,'pt0'));
+G('dec',[-2,2],[-2,2],'XOR: two lines needed',(P,Pt)=>P(x=>1-x,'c1')+P(x=>-1-x,'c1')+Pt(-1,-1,'pt1')+Pt(1,1,'pt1')+Pt(-1,1,'pt0')+Pt(1,-1,'pt0'));
+function nr(n,xs,ws,b,a,an){const z=xs.reduce((s,x,i)=>s+x*ws[i],0)+(b||0),o=a(z);return{o,h:`<p><b>${n}:</b> net input = ${xs.map((x,i)=>`(${f(x)})(${ws[i]})`).join(' + ')}${b!==undefined?` + (${b})`:''} = <b>${f(z)}</b> → ${an}(${f(z)}) = <b>${f(o)}</b></p>`}}
+let a=nr('y',[.3,.5,.6],[.2,.1,-.3],undefined,sg,'σ');
+$('e6').innerHTML='<p><b>Step 1 – net input:</b> y<sub>in</sub> = (0.3)(0.2) + (0.5)(0.1) + (0.6)(−0.3) = 0.06 + 0.05 − 0.18 = <b>−0.07</b></p><p><b>Step 2 – sigmoid:</b> y = 1 / (1 + e<sup>0.07</sup>) = 1 / (1 + 1.0725) = 1 / 2.0725 ≈ <b>' + f(a.o) + '</b></p><p class="res">y = '+f(a.o)+'</p>';
+let z1=nr('Z₁',[1,1],[.5,-.1],.2,rl,'ReLU'),z2=nr('Z₂',[1,1],[-.6,.7],.4,rl,'ReLU'),y=nr('Y',[z1.o,z2.o],[.3,.2],-.4,sg,'σ');
+$('e7').innerHTML='<p><b>Hidden layer (ReLU)</b></p>'+z1.h+z2.h+'<p><b>Output neuron (sigmoid)</b></p>'+y.h+`<p class="res">Y = ${f(y.o)}</p>`;
+z1=nr('z₁',[1,1],[.05,.2],.3,th,'tanh');z2=nr('z₂',[1,1],[.1,.2],.15,th,'tanh');y=nr('y',[z1.o,z2.o],[.5,.5],.5,sg,'σ');
+$('e8').innerHTML='<p><b>Hidden layer (tanh)</b></p>'+z1.h+z2.h+'<p><b>Output neuron (sigmoid)</b></p>'+y.h+`<p class="res">Y = ${f(y.o)}</p><p>Hidden-layer values are carried at full precision; rounding them to two decimals only changes the last digit of the final answer.</p>`;
+const s1=nr('y₁',[1,2,1],[.3,.2,-.1],.1,z=>z,'identity'),s2=nr('y₂',[1,2,1],[-.2,.4,.3],-.4,z=>z,'identity'),e=[Math.exp(s1.o),Math.exp(s2.o)],S=e[0]+e[1];
+$('e9').innerHTML='<p><b>Step 1 – net inputs (raw scores)</b></p>'+s1.h.replace(/ → identity.*<\/p>/,'</p>')+s2.h.replace(/ → identity.*<\/p>/,'</p>')+`<p><b>Step 2 – exponentials:</b> e<sup>0.7</sup> = ${f(e[0])}, e<sup>0.5</sup> = ${f(e[1])}; sum = ${f(S)}</p><p><b>Step 3 – normalise:</b> y₁ = ${f(e[0])} / ${f(S)} = <b>${f(e[0]/S,3)}</b>; y₂ = ${f(e[1])} / ${f(S)} = <b>${f(e[1]/S,3)}</b></p><p class="res">Output = (${f(e[0]/S,3)}, ${f(e[1]/S,3)}); sum = 1, so class 1 is the more likely.</p>`;
 
-    let scrollTop = document.documentElement.scrollTop;
-
-    let scrollHeight = document.documentElement.scrollHeight -
-                       document.documentElement.clientHeight;
-
-    let progress = (scrollTop / scrollHeight) * 100;
-
-    document.getElementById("progress-bar").style.width = progress + "%";
-
-};
-
-</script>
-</body>
-
-</html>
+(()=>{const z=[2,1,.1],e=z.map(Math.exp),S=e.reduce((a,b)=>a+b),p=e.map(v=>v/S);$('a_soft').innerHTML=T(['Class','Raw score z','e<sup>z</sup>','Probability'],z.map((v,i)=>({d:['Class '+(i+1),v,f(e[i]),`<div class="bar"><i style="width:${p[i]*100}%"></i></div>${f(p[i],3)}`]})))})();
+(()=>{const z=[2,1,.1];$('a_temp').innerHTML=T(['T','p₁','p₂','p₃'],[.5,1,2].map(t=>{const e=z.map(v=>Math.exp(v/t)),S=e.reduce((a,b)=>a+b);return{d:[t,...e.map(v=>f(v/S,3))]}}))})();
+function tt(id,w,th,h){const r=[];for(let m=0;m<2**w.length;m++){const x=w.map((_,i)=>m>>(w.length-1-i)&1),z=x.reduce((s,v,i)=>s+v*w[i],0);r.push({d:[...x,z,z>=th?1:0]})}$(id).innerHTML=T([...h,'net input','y'],r)}
+tt('q1',[1,1,-1],2,['Guard closed x₁','Power ok x₂','E-stop x₃']);tt('q2',[1,1,1],2,['Sensor A','Sensor B','Sensor C']);
+pc('q3',[1,1,1,-1],8);
+(()=>{const x=[.5,-1,2],lk=z=>z>=0?z:.1*z,I=z=>z,h1=nr('h₁',x,[.4,.2,-.1],.1,lk,'LeakyReLU'),h2=nr('h₂',x,[-.3,.5,.2],-.2,lk,'LeakyReLU'),o1=nr('o₁',[h1.o,h2.o],[1,-2],.5,I,'linear'),o2=nr('o₂',[h1.o,h2.o],[-1.5,2.5],.2,I,'linear'),e=[Math.exp(o1.o),Math.exp(o2.o)],S=e[0]+e[1];
+$('q5').innerHTML='<p><b>Hidden layer</b></p>'+h1.h+h2.h+'<p><b>Output layer (linear scores)</b></p>'+o1.h.replace(/ → linear.*<\/p>/,'</p>')+o2.h.replace(/ → linear.*<\/p>/,'</p>')+`<p><b>Softmax:</b> e<sup>${f(o1.o)}</sup> = ${f(e[0])}, e<sup>${f(o2.o)}</sup> = ${f(e[1])}; sum = ${f(S)}</p><p class="res">P(heat) = ${f(e[0]/S,3)}, P(cool) = ${f(e[1]/S,3)}</p>`})();
+$('q7').innerHTML=T(['Layers n','Sigmoid, best case 0.25ⁿ','tanh at z = 1: 0.42ⁿ','ReLU, active: 1ⁿ'],[1,2,3,4,5,6].map(n=>({d:[n,(.25**n).toExponential(2),(.42**n).toExponential(2),1]})));
+const DS={AND:[[-1,-1,-1],[-1,1,-1],[1,-1,-1],[1,1,1]],OR:[[-1,-1,-1],[-1,1,1],[1,-1,1],[1,1,1]],NAND:[[-1,-1,1],[-1,1,1],[1,-1,1],[1,1,-1]],XOR:[[-1,-1,-1],[-1,1,1],[1,-1,1],[1,1,-1]]};
+let st,tm=null;
+function dr(){const D=DS[$('ds').value],m=26,S=300,X=v=>m+(v+2)/4*(S-2*m),Y=v=>S-m-(v+2)/4*(S-2*m),[w1,w2]=st.w,b=st.b;
+let s=`<svg viewBox="0 0 ${S} ${S}" role="img" aria-label="Perceptron decision line"><line class="ax" x1="${X(-2)}" x2="${X(2)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(-2)}" y2="${Y(2)}"/>`;
+if(w2!=0)s+=`<line class="c1" x1="${X(-2)}" y1="${Y(-(w1*-2+b)/w2)}" x2="${X(2)}" y2="${Y(-(w1*2+b)/w2)}"/>`;else if(w1!=0)s+=`<line class="c1" x1="${X(-b/w1)}" x2="${X(-b/w1)}" y1="${Y(-2)}" y2="${Y(2)}"/>`;
+D.forEach((q,i)=>{s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="7" class="${q[2]>0?'pt0':'pt1'}"/>`;if(i===st.cur)s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="12" class="ring"/>`});
+$('pv').innerHTML=s+'</svg>';$('pl2').innerHTML=`<b>w₁ = ${f(w1)}, w₂ = ${f(w2)}, b = ${f(b)}</b><br>${st.log}`}
+function rs(){clearInterval(tm);tm=null;$('bp').textContent='Play';st={w:[0,0],b:0,i:0,e:1,ch:0,done:0,cur:-1,log:'Press Step or Play. Filled = target −1, hollow = target +1; the ring marks the current sample.'};dr()}
+function sp(){if(st.done){clearInterval(tm);tm=null;$('bp').textContent='Play';return}const D=DS[$('ds').value],a=+$('al').value||1,[x1,x2,t]=D[st.i],z=st.w[0]*x1+st.w[1]*x2+st.b,y=z>=0?1:-1;let m=`Epoch ${st.e}, sample ${st.i+1}: x = (${x1}, ${x2}), t = ${t}, y<sub>in</sub> = ${f(z)}, y = ${y}. `;
+if(y!=t){const d=a*(t-y);st.w=[st.w[0]+d*x1,st.w[1]+d*x2];st.b+=d;st.ch=1;m+='Wrong, so the weights are updated.'}else m+='Correct, no change.';
+st.cur=st.i;st.i++;if(st.i==D.length){st.i=0;if(!st.ch){st.done=1;m+=' <b>A full epoch with no mistakes: converged.</b>'}else if(st.e>=30){st.done=1;m+=' <b>30 epochs without converging: the data is not linearly separable.</b>'}st.e++;st.ch=0}st.log=m;dr()}
+$('ds').onchange=$('al').onchange=rs;$('bs').onclick=sp;$('br').onclick=rs;$('bp').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('bp').textContent='Play'}else{tm=setInterval(sp,900);$('bp').textContent='Pause'}};rs();
+</script></body></html>
