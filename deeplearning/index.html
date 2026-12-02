@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Deep Learning</title>
+<title>Deep Learning | D. Kiran Prasad</title>
 
 <style>
 
@@ -38,28 +38,13 @@ gap:12px;
 .brand h1{
 margin:0;
 font-size:38px;
+color:#fff;
 }
 
 .brand p{
 margin:6px 0 0;
 font-size:18px;
-}
-
-nav{
-margin-top:18px;
-display:flex;
-flex-wrap:wrap;
-gap:22px;
-}
-
-nav a{
 color:#fff;
-text-decoration:none;
-font-weight:600;
-}
-
-nav a:hover{
-text-decoration:underline;
 }
 
 /* Page Banner */
@@ -91,8 +76,8 @@ padding:40px 0;
 .card{
 background:white;
 border-radius:12px;
-padding:25px;
-margin-bottom:25px;
+padding:25px 28px;
+margin-bottom:32px;
 box-shadow:0 5px 15px rgba(0,0,0,.12);
 }
 
@@ -101,82 +86,82 @@ color:#003366;
 margin-top:0;
 }
 
-.grid{
-
-display:grid;
-
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-
-gap:25px;
-
+.card p{
+line-height:1.7;
+font-size:16px;
 }
 
-.box{
-
-background:white;
-
-border-radius:10px;
-
-padding:25px;
-
-text-align:center;
-
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-
-transition:.3s;
-
+.card ul{
+margin:12px 0 0;
+padding-left:20px;
+line-height:1.7;
+font-size:15.5px;
 }
 
-.box:hover{
-
-transform:translateY(-6px);
-
+/* Unit-wise Learning Materials Section */
+.units-section{
+margin-top:28px;
 }
 
-.box h3{
-
+.units-section > h2{
 color:#003366;
+margin-top:0;
+margin-bottom:18px;
+}
 
+.units-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:20px;
+}
+
+.unit-card{
+background:white;
+border-radius:10px;
+padding:22px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+border-top:4px solid #0066cc;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+
+.unit-card h3{
+color:#003366;
+margin:0 0 8px;
+font-size:19px;
+}
+
+.unit-card ul{
+margin:0;
+padding-left:18px;
+color:#333;
+line-height:1.6;
+font-size:15px;
 }
 
 .button{
-
 display:inline-block;
-
-margin-top:15px;
-
+margin-top:16px;
 padding:10px 20px;
-
 background:#0066cc;
-
 color:white;
-
 text-decoration:none;
-
 border-radius:6px;
-
 font-weight:bold;
-
+align-self:flex-start;
 }
 
 .button:hover{
-
 background:#004999;
-
 }
 
 footer{
-
 background:#003366;
-
 color:white;
-
 padding:20px;
-
 text-align:center;
-
 margin-top:40px;
-
 }
 
 @media(max-width:900px){
@@ -214,64 +199,86 @@ margin-top:40px;
 <h2>Course Overview</h2>
 
 <p>
-
-Welcome to the Deep Learning course.
-
-This portal contains complete learning resources including lecture videos,
-
-PowerPoint presentations, datasets, Python implementations,
-
-Excel prediction tools and mini-projects.
-
+This Deep Learning course builds a structured foundation from single-neuron logic and training mechanics to modern vision, sequence, and generative architectures. Across five units, learners progress from basic neural computation and error backpropagation to convolutional networks, recurrent/gated sequence models, and attention-based and energy-based systems.
 </p>
 
-</div>
-
-<h2 style="color:#003366;">Course Contents</h2>
-
-<div class="grid">
-
-<div class="box">
-
-<h3>📘 Learning Material</h3>
-
-<p>Learning Materials - Unit wise</p>
-
-<a href="Units/index_learning_material.html" class="button">Open</a>
+<ul>
+<li><b>Unit I – Basics of Neural Networks:</b> Biological and artificial neurons, McCulloch–Pitts threshold logic, linear perceptrons and decision boundaries, multi-layer perceptrons (MLPs), and activation functions.</li>
+<li><b>Unit II – Better Training of Neural Networks:</b> Loss functions, backpropagation and gradient descent variants, momentum and adaptive optimisers, second-order methods, regularisation, dropout, and batch normalisation.</li>
+<li><b>Unit III – Convolutional Neural Networks:</b> Spatial convolution, kernels, stride, padding, pooling, receptive fields, classic architectures (AlexNet, VGG16, GoogLeNet, ResNet, U-Net), and object detection (sliding window, YOLO).</li>
+<li><b>Unit IV – Recurrent Neural Networks:</b> Sequential and time-series data processing, standard RNNs, LSTM and GRU gated architectures, and bidirectional sequence models.</li>
+<li><b>Unit V – Recent Trends in Deep Learning:</b> Autoencoders, transformers and attention mechanisms, energy-based models, Boltzmann machines, and modern deep learning applications.</li>
+</ul>
 
 </div>
 
-<div class="box">
+<section id="unit-wise-materials" class="units-section">
+    <h2>Learning Material</h2>
 
-<h3>📄 PPTs</h3>
+    <div class="units-grid">
 
-<p>Download Presentations</p>
+        <div class="unit-card">
+            <div>
+                <h3>Unit I – Basics of Neural Networks</h3>
+                <ul>
+                    <li>Biological &amp; Artificial Neurons</li>
+                    <li>McCulloch–Pitts &amp; Perceptron</li>
+                    <li>MLP &amp; Activation Functions</li>
+                </ul>
+            </div>
+            <a href="Units/index_unit1.html" class="button">Open Unit 1</a>
+        </div>
 
-<a href="#" class="button">Will be updated shortly</a>
+        <div class="unit-card">
+            <div>
+                <h3>Unit II – Better Training of Neural Networks</h3>
+                <ul>
+                    <li>Loss Functions &amp; Backpropagation</li>
+                    <li>Gradient Descent &amp; Optimisers</li>
+                    <li>Regularisation, Dropout &amp; BatchNorm</li>
+                </ul>
+            </div>
+            <a href="Units/index_unit2.html" class="button">Open Unit 2</a>
+        </div>
 
-</div>
+        <div class="unit-card">
+            <div>
+                <h3>Unit III – Convolutional Neural Networks</h3>
+                <ul>
+                    <li>Convolution, Kernels &amp; Pooling</li>
+                    <li>AlexNet, VGG16, GoogLeNet, ResNet &amp; U-Net</li>
+                    <li>Object Detection (YOLO)</li>
+                </ul>
+            </div>
+            <a href="Units/index_unit3.html" class="button">Open Unit 3</a>
+        </div>
 
-<div class="box">
+        <div class="unit-card">
+            <div>
+                <h3>Unit IV – Recurrent Neural Networks</h3>
+                <ul>
+                    <li>Sequential Data &amp; Basic RNN</li>
+                    <li>LSTM &amp; GRU Networks</li>
+                    <li>Bidirectional RNN</li>
+                </ul>
+            </div>
+            <a href="Units/index_unit4.html" class="button">Open Unit 4</a>
+        </div>
 
-<h3>🐍 Python Code</h3>
+        <div class="unit-card">
+            <div>
+                <h3>Unit V – Recent Trends in Deep Learning</h3>
+                <ul>
+                    <li>Autoencoders &amp; Transformers</li>
+                    <li>Attention, Energy-Based &amp; Boltzmann Models</li>
+                    <li>Recent Deep Learning Applications</li>
+                </ul>
+            </div>
+            <a href="Units/index_unit5.html" class="button">Open Unit 5</a>
+        </div>
 
-<p>Complete Source Code</p>
-
-<a href="#" class="button">Will be updated shortly</a>
-
-</div>
-
-<div class="box">
-
-<h3>📝 Assignments</h3>
-
-<p>Practice Questions</p>
-
-<a href="#" class="button">Will be updated shortly</a>
-
-</div>
-
-</div>
+    </div>
+</section>
 
 </div>
 
@@ -293,7 +300,7 @@ Excel prediction tools and mini-projects.
         })
         .catch(() => {
             document.getElementById('nav-placeholder').innerHTML =
-                '<nav><a href="/index.html">Home</a></nav>';
+                '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
         });
 </script>
 
