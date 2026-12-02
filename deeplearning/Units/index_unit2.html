@@ -1,1118 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
-
-<title>Unit 2 - Deep Learning</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Learning – Unit II | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
 <style>
-
-body{
-    margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#f4f7fc;
-    color:#333;
-}
-
-header{
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
-header h1{
-    margin:0;
-    font-size:38px;
-}
-
-header p{
-    margin-top:8px;
-    font-size:20px;
-}
-
-.container{
-    width:94%;
-    max-width:1500px;
-    margin:30px auto;
-}
-
-.image{
-    text-align:center;
-    margin-bottom:50px;
-}
-
-.image img{
-    width:100%;
-    max-width:1350px;
-    height:auto;
-    display:block;
-    margin:auto;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,.18);
-}
- .two-column{
-
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-    margin-bottom:30px;
-
-}
-
-.left-column{
-
-    flex:2;
-
-}
-
-.right-column{
-
-    flex:1;
-    text-align:center;
-
-}
-
-.right-column img{
-
-    width:100%;
-    max-width:380px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-h3{
-
-    color:#003366;
-    font-size:26px;
-    margin-top:25px;
-
-}
-
-p,li{
-
-    font-size:20px;
-    line-height:1.8;
-
-}
-
-.formula-box{
-
-    background:#f8f9fa;
-    border-left:6px solid #0066cc;
-    padding:15px 20px;
-    margin:20px 0;
-    font-size:24px;
-    font-family:"Cambria Math","Times New Roman",serif;
-
-}
-
-hr{
-
-    margin:35px 0;
-
-}
-
-/* ---------- Buttons ---------- */
-
-.buttons{
-
-    text-align:center;
-    margin-top:30px;
-
-}
-
-.btn{
-
-    display:inline-block;
-    text-decoration:none;
-    background:#0066cc;
-    color:white;
-    padding:12px 22px;
-    margin:8px;
-    border-radius:6px;
-    font-weight:bold;
-
-}
-
-.btn:hover{
-
-    background:#004c99;
-
-}
-
-footer{
-
-    margin-top:40px;
-    background:#003366;
-    color:white;
-    text-align:center;
-    padding:18px;
-
-}
-/* ================= Reading Progress Bar ================= */
-
-#progress-container{
-
-    position:fixed;
-
-    top:72px;           /* Same as navbar height */
-
-    left:0;
-
-    width:100%;
-
-    height:8px;
-
-    background:#d0d0d0;
-
-    z-index:9999;
-
-}
-
-#progress-bar{
-
-    width:0%;
-
-    height:100%;
-
-    background:#d32f2f;;     /* Bright Red */
-
-    transition:width 0.15s linear;
-
-}
-.opt-table{
-
-    width:100%;
-    border-collapse:collapse;
-    margin-top:20px;
-    font-size:18px;
-    background:white;
-    border:2px solid #000;          /* Outer Border */
-
-}
-
-.opt-table th{
-
-    background:#003366;
-    color:white;
-    padding:14px;
-    text-align:center;
-    border:1.5px solid #000;        /* Header Borders */
-
-}
-
-.opt-table td{
-
-    padding:14px;
-    border:1.5px solid #000;        /* Cell Borders */
-    vertical-align:middle;
-
-}
-
-.opt-table tbody tr:nth-child(even){
-
-    background:#f8fbff;
-
-}
-
-.opt-table tbody tr:hover{
-
-    background:#fff9db;
-    transition:.3s;
-
-}
-
-.yes{
-
-    color:#008000;
-    font-weight:bold;
-    text-align:center;
-
-}
-
-.no{
-
-    color:#d00000;
-    font-weight:bold;
-    text-align:center;
-
-}
-.opt-table{
-    border:2px solid #000;
-}
-
-.opt-table th,
-.opt-table td{
-    border:1px solid #555;
-}
-
-/* ---------- Fixed Top Navigation ---------- */
-
-.top-navbar{
-    position:sticky;
-    top:0;
-    z-index:10000;
-
-    min-height:72px;
-    box-sizing:border-box;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-
-    padding:12px 24px;
-
-    box-shadow:0 3px 10px rgba(0,0,0,.20);
-}
-
-.top-navbar a{
-    color:white;
-    text-decoration:none;
-    font-size:21px;
-    font-weight:700;
-    padding:8px 12px;
-    border-radius:6px;
-}
-
-.top-navbar a:hover{
-    background:rgba(255,255,255,.15);
-}
-
-.nav-left,
-.nav-center,
-.nav-right{
-    display:flex;
-    align-items:center;
-}
-
-.nav-center{
-    font-size:26px;
-    font-weight:700;
-    text-align:center;
-}
-
-.nav-right{
-    justify-content:flex-end;
-}
-
-@media (max-width:800px){
-    .top-navbar{
-        padding:10px 14px;
-    }
-
-    .top-navbar a{
-        font-size:17px;
-    }
-
-    .nav-center{
-        font-size:20px;
-    }
-}
-
-@media (max-width:600px){
-    .nav-center{
-        font-size:17px;
-    }
-
-    .top-navbar a{
-        font-size:15px;
-        padding:6px 8px;
-    }
-}
-
-
-/* ---------- Numerical Problem Buttons ---------- */
-.num-btn{
-    display:inline-block;
-    margin:12px 6px 4px 0;
-    padding:9px 16px;
-    background:#e67e22;
-    color:white;
-    text-decoration:none;
-    border-radius:6px;
-    font-size:16px;
-    font-weight:700;
-    cursor:pointer;
-    border:0;
-}
-.num-btn:hover{background:#ca6413}
-.num-area{text-align:center;margin-top:12px}
-
-
-.gd-demo{margin:30px 0 35px;padding:22px;background:#fff;border:1px solid #d5dce5;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.10)}
-.gd-demo h3{text-align:center;color:#003366;margin-top:0;margin-bottom:20px}
-.gd-demo-row{
-    display:flex;
-    gap:15px;
-    align-items:stretch;
-}
-
-.gd-plot{
-    flex:1;
-    min-width:0;
-    height:400px;
-}
-
-.gd-table-container{
-    flex:0 0 250px;
-    max-height:400px;
-    overflow-y:auto;
-}
-.gd-controls{text-align:center;margin:14px 0}
-.gd-controls button{padding:9px 16px;margin:5px;border:0;border-radius:6px;background:#0066cc;color:#fff;font-weight:700;cursor:pointer}
-.gd-controls button:hover{background:#004c99}
-.gd-table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;font-size:16px}
-.gd-table th,.gd-table td{border:1px solid #555;padding:8px 10px;text-align:center}
-.gd-table th{background:#003366;color:#fff}
-@media(max-width:800px){
-    .gd-demo-row{
-        flex-direction:column;
-    }
-
-    .gd-plot{
-        height:350px;
-    }
-
-    .gd-table-container{
-        flex:none;
-        width:100%;
-        max-height:250px;
-    }
-}
-
-
-/* ---------- Training vs Testing Loss Animation ---------- */
-.loss-animation{
-    margin:32px 0 35px;
-    padding:22px;
-    background:#fff;
-    border:1px solid #d5dce5;
-    border-radius:10px;
-    box-shadow:0 4px 12px rgba(0,0,0,.10);
-}
-.loss-animation h3{
-    text-align:center;
-    color:#003366;
-    margin-top:0;
-    margin-bottom:14px;
-}
-.loss-description{
-    font-size:19px;
-    line-height:1.7;
-    margin:8px 10px;
-}
-.loss-description b{color:#003366}
-.loss-canvas{
-    display:block;
-    width:100%;
-    max-width:900px;
-    height:auto;
-    margin:18px auto 8px;
-    border:1px solid #222;
-    background:#fff;
-}
-.loss-legend{
-    text-align:center;
-    font-size:17px;
-    margin:8px 0 4px;
-}
-.loss-legend .training{color:#D32F2F;font-weight:bold;margin-right:25px}
-.loss-legend .testing{color:#1565C0;font-weight:bold}
-
-</style>
-
-</head>
-
-<body>
-<div id="progress-container">
-
-    <div id="progress-bar"></div>
-
-</div>
-<div class="top-navbar">
-
-    <div class="nav-left">
-        <a href="../index.html">Deep Learning Home</a>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
     </div>
 
-    <div class="nav-center">
-        UNIT 2 : Better Training of Neural Networks
-    </div>
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
 
-    <div class="nav-right">
-        <a href="index_learning_material.html">Learning Material Home ➜</a>
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit II sections"><b>Deep Learning · Unit II</b><a href="#s1">1 Loss functions</a><a href="#s2">2 Backpropagation</a><a href="#s3">3 Gradient descent</a><a href="#s4">4 Optimisation algorithms</a><a href="#s5">5 Second-order methods</a><a href="#s6">6 Regularisation</a><a href="#s7">7 Training challenges</a><a href="#s8">8 Application problems</a><a href="#s9">9 Quick revision</a></nav>
+<main>
+<h2 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit II</h2>
+<ul><li>Covers loss functions, backpropagation, gradient descent and adaptive optimisers, second-order methods, regularisation, and practical training challenges.</li><li>Open any <b>Solution</b> block to inspect the step-by-step arithmetic and physical interpretation; every table and plot on the page is generated directly from the equations.</li><li>Section 8 contains real-world application problems with full solutions and engineering interpretations.</li></ul>
+
+<h2 id="s1">1. Loss functions</h2>
+<ul><li>A loss function (objective or cost function) compares the model’s prediction $\hat y$ with the ground-truth target $y$ and converts prediction error into a single scalar penalty.</li><li><b>Why is a loss function needed?</b> Without a scalar error metric, the network has no quantitative way to measure how wrong it is or which direction to adjust its weights during training.</li><li><b>How it guides learning:</b> Low loss means predictions are close to targets; high loss indicates large error, producing steeper gradients that push weights toward better values.</li><li><b>Regression:</b> Mean Squared Error (MSE), Sum of Squared Errors (SSE), Mean Absolute Error (MAE), and Huber loss. <b>Classification:</b> Binary Cross-Entropy (BCE / log loss) and Categorical Cross-Entropy (CCE).</li></ul>
+<figure><img src="images/unit2_1.webp" alt="Six loss functions"><figcaption>Fig 1 – (a) Squared error, (b) absolute error, (c) Huber loss, (d) log-cosh, (e) quantile, and (f) ε-insensitive loss.</figcaption></figure>
+<h3>Loss functions for regression</h3>
+<div class="sc"><table><tr><th>Loss (Full Name)</th><th>Formula</th><th>How &amp; Why It Behaves This Way</th></tr>
+<tr><td><b>MSE</b><br>(Mean Squared Error)</td><td>$\mathrm{MSE}=\dfrac1n\sum_{i=1}^{n}(y_i-\hat y_i)^2$</td><td>Squares each residual, penalising large errors quadratically; smooth everywhere with a linear gradient ($-2e$), making optimisation fast and stable when outliers are absent.</td></tr>
+<tr><td><b>SSE</b><br>(Sum of Squared Errors)</td><td>$\mathrm{SSE}=\sum_{i=1}^{n}(y_i-\hat y_i)^2$</td><td>Unaveraged total squared error; useful for small fixed batches, though its scale grows with dataset size $n$, unlike MSE.</td></tr>
+<tr><td><b>MAE</b><br>(Mean Absolute Error)</td><td>$\mathrm{MAE}=\dfrac1n\sum_{i=1}^{n}\lvert y_i-\hat y_i\rvert$</td><td>Averages error magnitudes linearly; treats all errors proportionally so extreme outliers do not dominate the gradient, though its slope is constant ($\pm 1$) and non-differentiable at $e=0$.</td></tr>
+<tr><td><b>Huber Loss</b><br>(Smooth Mean Absolute Error)</td><td>$\tfrac12 e^2$ if $\lvert e\rvert\le\delta$;<br>$\delta\left(\lvert e\rvert-\tfrac\delta2\right)$ otherwise</td><td>Combines the best of MSE and MAE: quadratic and smooth near $e=0$ (allowing fine convergence) and linear for $\lvert e\rvert>\delta$ (bounding outlier gradients to $\pm\delta$). Typical $\delta = 1, 2,$ or $3$.</td></tr></table></div>
+<p>Here $n$ is the number of samples, $i$ is the sample index, $y_i$ is the actual target, $\hat y_i$ is the predicted value, and $e_i = y_i - \hat y_i$ is the residual error.</p>
+<div class="grid"><div id="lp"></div><div id="bp1"></div></div>
+<p class="note">Left: Squared, absolute, and Huber ($\delta = 1$) loss versus error. Right: Binary Cross-Entropy (BCE) versus predicted probability $p$ for $y = 1$ and $y = 0$—confident wrong predictions incur an unbounded penalty.</p>
+<h3>Numerical: effect of an outlier</h3>
+<ul><li>Actual targets $y=(3,5,2,7,4)$. Case A predicts $(2.5,5.5,2,6,4.5)$; Case B changes the last prediction from $4.5$ to $10$ (simulating a sensor spike or data-entry error).</li></ul>
+<div id="n1"></div>
+<ul><li><b>Physical significance:</b> A single corrupted reading inflates Mean Squared Error (MSE) by more than $21\times$ ($0.35 \to 7.50$), whereas Mean Absolute Error (MAE) rises by only $3.2\times$ ($0.50 \to 1.60$) and Huber loss ($1.25$) caps the outlier's slope. In physical terms, MSE forces the regression surface to bend sharply toward the single bad measurement, while MAE and Huber protect the underlying physical trend.</li><li><b>Rule of thumb:</b> Use MSE when large errors carry severe physical or financial cost and measurements are clean; use MAE or Huber when noisy sensors or outliers are expected.</li></ul>
+<h3>Cross-entropy loss</h3>
+<ul><li><b>Why cross-entropy instead of MSE for classification?</b> Pairing MSE with sigmoid or softmax creates a non-convex loss surface with flat saturation zones where gradients vanish. Cross-entropy measures the information-theoretic divergence between the true one-hot label distribution and the predicted probability distribution (using natural logarithm $\ln$ throughout).</li><li><b>Physical meaning of loss values:</b> Values near $0$ indicate confident, accurate predictions. For binary classification, a loss of $-\ln(0.5) \approx 0.693$ corresponds to pure coin-flip uncertainty ($p=0.5$), while losses above $0.693$ mean the model is actively leaning toward the wrong class.</li></ul>
+<div class="sc"><table><tr><th>Loss (Full Name)</th><th>Formula</th><th>When &amp; Why Used</th></tr>
+<tr><td><b>BCE</b><br>(Binary Cross-Entropy)</td><td>$-\left[y\ln p+(1-y)\ln(1-p)\right]$,<br>$y\in\{0,1\}$, $p=P(y=1)$</td><td>Two classes (yes/no, fault/normal) paired with a sigmoid output producing a single probability $p \in (0,1)$.</td></tr>
+<tr><td><b>CCE</b><br>(Categorical Cross-Entropy)</td><td>$-\sum_{i=1}^{C}y_i\ln p_i$,<br>one-hot $y$, softmax $p$</td><td>$C \ge 3$ mutually exclusive classes (e.g., cat/dog/horse, fault modes) paired with a softmax output where $\sum p_i = 1$.</td></tr></table></div>
+<h3>Example 1 – Binary Cross-Entropy (BCE): email spam classifier</h3>
+<details open><summary>Solution</summary><p>Spam $= 1$, not spam $= 0$.</p><div id="n2"></div></details>
+<h3>Example 2 – Categorical Cross-Entropy (CCE): image classification (cat, dog, horse)</h3>
+<details open><summary>Solution</summary><p>Because the ground-truth label is one-hot ($y_k=1$ for the true class and $0$ otherwise), only the true class term survives: $\text{Loss} = -\ln(p_{\text{true}})$.</p><div id="n3"></div></details>
+<div class="box eq"><p><b>Why pair cross-entropy with sigmoid or softmax?</b> When cross-entropy is differentiated with respect to the pre-activation logit $z$, the non-linear activation derivative cancels out, leaving the clean linear error signal $\dfrac{\partial L}{\partial z} = \hat y - y$ (predicted probability minus target). Thus, larger mistakes automatically produce proportionally stronger correction signals without saturation. Example for logits $(1.2, 0.3, -0.5)$ with true class 1:</p><div id="n4"></div></div>
+
+<h2 id="s2">2. Backpropagation algorithm</h2>
+<ul><li><b>What &amp; why:</b> Backpropagation (backward propagation of errors) is the algorithm used to compute how much every weight and bias in a multi-layer network contributed to the final loss $L$.</li><li><b>How it works:</b> Because a deep network is a nested composition of functions, backpropagation applies the calculus <b>chain rule</b> systematically from the output layer backward to the input layer, reusing intermediate derivatives so all gradients are found in a single backward pass.</li></ul>
+<h3>Five-stage training cycle</h3>
+<ol><li><b>Forward propagation:</b> Input features pass layer by layer through weights, biases, and activations to generate prediction $\hat y$.</li><li><b>Loss calculation:</b> A loss function (such as MSE or cross-entropy) quantifies the discrepancy between $\hat y$ and target $y$.</li><li><b>Backward propagation:</b> The chain rule propagates error signals ($\delta$) backward from the output to compute $\partial L/\partial w$ and $\partial L/\partial b$ for every parameter.</li><li><b>Parameter update:</b> An optimiser (such as gradient descent) steps each weight and bias opposite to its gradient to reduce $L$.</li><li><b>Iteration:</b> Steps 1–4 repeat across mini-batches and epochs until validation loss converges.</li></ol>
+<h3>Notation (one hidden layer, one output neuron)</h3>
+<div class="sc"><table><tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>$x_i$</td><td>$i$th input feature</td><td>$v_j$</td><td>Weight from hidden neuron $j$ to the output neuron</td></tr>
+<tr><td>$w_{ij}$</td><td>Weight from input $i$ to hidden neuron $j$</td><td>$b_0$</td><td>Bias of the output neuron</td></tr>
+<tr><td>$b_j$</td><td>Bias of hidden neuron $j$</td><td>$y_{in}$, $\hat y$</td><td>Net input and activated output of the output neuron</td></tr>
+<tr><td>$z_{in,j}$, $z_j$</td><td>Net input and activated output of hidden neuron $j$</td><td>$y$, $L$</td><td>Ground-truth target output and scalar loss</td></tr>
+<tr><td>$\delta_y$, $\delta_{z,j}$</td><td>Local error signals ($\partial L/\partial \text{net input}$) at output and hidden unit $j$</td><td>$\alpha$</td><td>Learning rate (step size)</td></tr></table></div>
+<h3>Chain-rule derivation</h3>
+<ul><li><b>Forward equations:</b> $z_{in,j}=\sum_{i}w_{ij}x_i+b_j$, $\ z_j=f(z_{in,j})$, $\ y_{in}=\sum_j v_jz_j+b_0$, $\ \hat y=f(y_{in})$, $\ L=\tfrac12(y-\hat y)^2$.</li>
+<li><b>Output error signal ($\delta_y$):</b> $\delta_y=\dfrac{\partial L}{\partial y_{in}}=\dfrac{\partial L}{\partial\hat y}\dfrac{\partial\hat y}{\partial y_{in}}=-(y-\hat y)f'(y_{in})$.</li>
+<li><b>Hidden error signal ($\delta_{z,j}$):</b> $\delta_{z,j}=\dfrac{\partial L}{\partial y_{in}}\dfrac{\partial y_{in}}{\partial z_j}\dfrac{\partial z_j}{\partial z_{in,j}}=\delta_y\,v_j\,f'(z_{in,j})$.</li>
+<li><b>How parameter gradients follow:</b> Because $\partial y_{in}/\partial v_j=z_j$, $\partial y_{in}/\partial b_0=1$, $\partial z_{in,j}/\partial w_{ij}=x_i$, and $\partial z_{in,j}/\partial b_j=1$, every weight gradient follows one universal pattern: <b>local error signal ($\delta$) × incoming activation signal</b>.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight</th><th>Bias</th></tr>
+<tr><td>Error signal, output neuron</td><td colspan="2">$\delta_y=-(y-\hat y)\,f'(y_{in})$</td></tr>
+<tr><td>Gradient, output layer</td><td>$\dfrac{\partial L}{\partial v_j}=\delta_y z_j$</td><td>$\dfrac{\partial L}{\partial b_0}=\delta_y$</td></tr>
+<tr><td>Update, output layer</td><td>$v_j^{new}=v_j-\alpha\,\delta_y z_j$</td><td>$b_0^{new}=b_0-\alpha\,\delta_y$</td></tr>
+<tr><td>Error signal, hidden neuron $j$</td><td colspan="2">$\delta_{z,j}=\delta_y\,v_j\,f'(z_{in,j})$</td></tr>
+<tr><td>Gradient, hidden layer</td><td>$\dfrac{\partial L}{\partial w_{ij}}=\delta_{z,j}x_i$</td><td>$\dfrac{\partial L}{\partial b_j}=\delta_{z,j}$</td></tr>
+<tr><td>Update, hidden layer</td><td>$w_{ij}^{new}=w_{ij}-\alpha\,\delta_{z,j}x_i$</td><td>$b_j^{new}=b_j-\alpha\,\delta_{z,j}$</td></tr></table></div>
+<p class="note"><b>Connecting Unit I activation derivatives:</b> For sigmoid, $f'(u)=f(u)(1-f(u))$; for $\tanh$, $f'(u)=1-f(u)^2$; for ReLU, $f'(u)=1$ if $u>0$ else $0$. Also note that when pairing cross-entropy loss with sigmoid/softmax, $\delta_y$ simplifies directly to $\hat y - y$.</p>
+<h3>Example 3 – One full training iteration (step through)</h3>
+<ul><li>Architecture: $2\text{–}2\text{–}1$, all sigmoid activations. Input $x=(0.5,\,1.0)$, target $y=1$, learning rate $\alpha=0.5$. Initial weights: $w_{11}=0.15$, $w_{21}=0.25$, $w_{12}=0.20$, $w_{22}=0.30$, $b_1=b_2=0.1$, $v_1=0.40$, $v_2=0.45$, $b_0=0.2$.</li></ul>
+<div class="box eq"><div class="ctl"><button id="bpn">Next stage</button><button id="bpr">Restart</button></div>
+<div class="stg" id="g1"></div><div class="stg" id="g2"></div><div class="stg" id="g3"></div><div class="stg" id="g4"></div><div class="stg" id="g5"></div></div>
+<div class="lc" id="bpl"></div>
+<p class="note">Loss trajectory over 40 iterations of the same update: the loss decreases monotonically because each update moves parameters along the negative gradient toward the target $y=1$.</p>
+
+<h2 id="s3">3. Gradient descent</h2>
+<ul><li><b>What &amp; why:</b> Gradient descent is an iterative first-order optimisation algorithm used to locate a minimum of a differentiable loss function $L(W,b)$.</li><li><b>How it works:</b> The gradient vector $\nabla L$ points in the direction of steepest <b>ascent</b>. Subtracting a fraction $\alpha$ (the learning rate) of the gradient moves the parameters downhill along the direction of steepest <b>descent</b> until the loss converges.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>Compute gradient</td><td>$\dfrac{\partial L}{\partial W_{i-1}}$</td><td>$\dfrac{\partial L}{\partial b_{i-1}}$</td></tr><tr><td>Parameter update</td><td>$W_i=W_{i-1}-\alpha\,\dfrac{\partial L}{\partial W_{i-1}}$</td><td>$b_i=b_{i-1}-\alpha\,\dfrac{\partial L}{\partial b_{i-1}}$</td></tr></table></div>
+<h3>Variants of gradient descent (by data batch size)</h3>
+<ul><li><b>Batch Gradient Descent:</b> Computes the exact gradient over all $N$ training samples before one update—smooth and deterministic, but slow and memory-heavy on large datasets.</li><li><b>Stochastic Gradient Descent (SGD):</b> Updates weights after every single sample ($B=1$)—very fast per step and noisy enough to escape shallow local traps, but the loss fluctuates continuously.</li><li><b>Mini-Batch Gradient Descent:</b> Averages the gradient over a small subset of $B$ samples (e.g., $B=32, 64, 128$)—balances GPU vectorisation speed with stable gradient estimates, making it the standard choice in deep learning.</li></ul>
+<div class="grid"><figure><img src="images/unit2_3.webp" alt="Paths of batch, mini-batch and stochastic GD"><figcaption>Fig 2 – Optimisation trajectories on loss contours.</figcaption></figure><figure><img src="images/unit2_4.webp" alt="Loss curves for GD, SGD and mini-batch GD"><figcaption>Fig 3 – Training loss curves across variants.</figcaption></figure></div>
+<ul><li><b>Updates per epoch:</b> With $N$ training samples and mini-batch size $B$, one full pass (epoch) performs $N/B$ parameter updates: $1$ update for Batch GD, $N$ updates for SGD, and $1000/50 = 20$ updates for $N=1000, B=50$.</li></ul>
+<h3>Interactive: the optimisation process</h3>
+<ul><li>Left: 3-D loss surface (drag to rotate). Right: 2-D contour map with the gradient descent trajectory (click anywhere on the contour map to pick a starting point).</li><li><b>Why learning rate $\alpha$ is critical:</b> Try setting $\alpha=1.1$ on the bowl $L=w_1^2+w_2^2$. Because $\nabla L=(2w_1,2w_2)$, one step yields $w_{\text{new}}=(1-2\alpha)w$. Convergence requires $\lvert 1-2\alpha\rvert < 1 \implies 0 < \alpha < 1$; at $\alpha=1.1$, each step multiplies $w$ by $-1.2$, causing oscillatory divergence.</li></ul>
+<div class="box eq"><div class="ctl">Surface <select id="os"><option value="bowl">Bowl  w₁² + w₂²</option><option value="valley">Valley  w₁² + 5w₂²</option></select> α <input id="oa" type="range" min=".02" max="1.1" step=".02" value=".1"> <b id="oav">0.10</b> <button id="op">Previous</button><button id="on">Next step</button><button id="ol">Play</button><button id="orr">Reset</button></div>
+<div class="grid"><div class="cv"><canvas id="o3" width="300" height="260"></canvas></div><div class="cv" id="o2"></div></div><div id="ot"></div></div>
+
+<h2 id="s4">4. Optimisation algorithms</h2>
+<ul><li><b>Why plain gradient descent struggles:</b> A single global learning rate $\alpha$ cannot simultaneously move fast along flat, low-curvature directions and avoid oscillating across steep, narrow valleys (ill-conditioned loss landscapes). Modern optimisers solve this by adapting step sizes per parameter, adding momentum, or combining both.</li></ul>
+<div class="sc"><table><tr><th>Category</th><th>Algorithms</th><th>Learning rate</th><th>Direction improvement</th><th>Core Idea</th></tr>
+<tr><td>Fixed learning rate</td><td>Gradient Descent (GD / SGD)</td><td>Single global $\alpha$</td><td>No</td><td>Uniform step size for every parameter</td></tr>
+<tr><td>Adaptive learning rate</td><td>AdaGrad, RMSProp, AdaDelta</td><td>Per-parameter adaptive</td><td>No</td><td>Scales down steps for steep/frequent gradients</td></tr>
+<tr><td>Momentum-based</td><td>Momentum, NAG</td><td>Single global $\alpha$</td><td>Yes (velocity)</td><td>Accumulates past gradients to damp oscillations</td></tr>
+<tr><td>Adaptive + momentum</td><td>Adam</td><td>Per-parameter adaptive</td><td>Yes (velocity)</td><td>Combines momentum with RMSProp scaling</td></tr></table></div>
+<p class="note">In every optimiser table below, the bias update follows the exact same equation as the weight update with $W$ replaced by $b$. Note also that in practice, global learning rate schedules (such as step decay or cosine annealing) are often paired with SGD/Momentum to shrink $\alpha$ near convergence.</p>
+<h3>1. AdaGrad (Adaptive Gradient Algorithm)</h3>
+<ul><li><b>How it works:</b> Accumulates the sum of squared past gradients $G_{W,i}$ for each parameter and divides $\alpha$ by $\sqrt{G_{W,i}+\delta}$. Sparse features with infrequent gradients keep a larger effective learning rate, while dense features with large gradients get damped.</li><li><b>Limitation:</b> Because $G_{W,i}$ sums positive squares forever, it grows monotonically, causing $\alpha_i \to 0$ and halting learning prematurely in deep networks.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Gradient</td><td>$\dfrac{\partial L}{\partial W_i}$</td><td>$\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>2. Accumulate squared gradients</td><td>$G_{W,i}=G_{W,i-1}+\left(\dfrac{\partial L}{\partial W_i}\right)^2$</td><td>$G_{b,i}=G_{b,i-1}+\left(\dfrac{\partial L}{\partial b_i}\right)^2$</td></tr><tr><td>3. Adaptive learning rate</td><td>$\alpha_i=\dfrac{\alpha}{\sqrt{\delta+G_{W,i}}}$</td><td>$\alpha_i=\dfrac{\alpha}{\sqrt{\delta+G_{b,i}}}$</td></tr><tr><td>4. Update</td><td>$W_i=W_{i-1}-\alpha_i\,\dfrac{\partial L}{\partial W_i}$</td><td>$b_i=b_{i-1}-\alpha_i\,\dfrac{\partial L}{\partial b_i}$</td></tr></table></div>
+<p>$\alpha$: initial learning rate; $\delta$: small numerical stability constant (typically $10^{-8}$) preventing division by zero.</p>
+<h3>2. RMSProp (Root Mean Square Propagation)</h3>
+<ul><li><b>Why &amp; how:</b> Fixes AdaGrad’s decaying learning rate by replacing the infinite sum with an exponentially weighted moving average $S_{W,i}$ (decay factor $\beta \approx 0.9$), forgetting distant gradients so learning continues steadily.</li><li><b>Limitations:</b> Still requires tuning the base learning rate $\alpha$ and decay factor $\beta$.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Gradient</td><td>$\dfrac{\partial L}{\partial W_i}$</td><td>$\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>2. Running average of squared gradients</td><td>$S_{W,i}=\beta S_{W,i-1}+(1-\beta)\left(\dfrac{\partial L}{\partial W_i}\right)^2$</td><td>$S_{b,i}=\beta S_{b,i-1}+(1-\beta)\left(\dfrac{\partial L}{\partial b_i}\right)^2$</td></tr><tr><td>3. Update</td><td>$W_i=W_{i-1}-\dfrac{\alpha}{\sqrt{S_{W,i}+\delta}}\dfrac{\partial L}{\partial W_i}$</td><td>$b_i=b_{i-1}-\dfrac{\alpha}{\sqrt{S_{b,i}+\delta}}\dfrac{\partial L}{\partial b_i}$</td></tr></table></div>
+<h3>3. AdaDelta</h3>
+<ul><li><b>Why &amp; how:</b> Eliminates the manual global learning rate $\alpha$ entirely by matching parameter units: it tracks both the running average of squared gradients $S_{W,i}$ and the running average of squared parameter updates $S_{\Delta W,i-1}$, using their root-mean-square ratio as the step size.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Gradient</td><td>$\dfrac{\partial L}{\partial W_i}$</td><td>$\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>2. Running average of squared gradients</td><td>$S_{W,i}=\beta S_{W,i-1}+(1-\beta)\left(\dfrac{\partial L}{\partial W_i}\right)^2$</td><td>$S_{b,i}=\beta S_{b,i-1}+(1-\beta)\left(\dfrac{\partial L}{\partial b_i}\right)^2$</td></tr><tr><td>3. Parameter change</td><td>$\Delta W_i=-\dfrac{\sqrt{S_{\Delta W,i-1}+\delta}}{\sqrt{S_{W,i}+\delta}}\dfrac{\partial L}{\partial W_i}$</td><td>$\Delta b_i=-\dfrac{\sqrt{S_{\Delta b,i-1}+\delta}}{\sqrt{S_{b,i}+\delta}}\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>4. Update</td><td>$W_i=W_{i-1}+\Delta W_i$</td><td>$b_i=b_{i-1}+\Delta b_i$</td></tr><tr><td>5. Running average of squared changes</td><td>$S_{\Delta W,i}=\beta S_{\Delta W,i-1}+(1-\beta)(\Delta W_i)^2$</td><td>$S_{\Delta b,i}=\beta S_{\Delta b,i-1}+(1-\beta)(\Delta b_i)^2$</td></tr></table></div>
+<h3>4. Momentum (Classical / Polyak Momentum)</h3>
+<ul><li><b>Physical analogy &amp; how it works:</b> Like a heavy ball rolling down a hill, momentum maintains a velocity vector $V_{W,i}$ that accumulates exponentially decayed past gradients ($\beta \approx 0.9$). Consistent downhill components reinforce each other and accelerate, while opposing oscillations across steep canyon walls cancel out.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Gradient</td><td>$\dfrac{\partial L}{\partial W_i}$</td><td>$\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>2. Velocity</td><td>$V_{W,i}=\beta V_{W,i-1}-\alpha\dfrac{\partial L}{\partial W_i}$</td><td>$V_{b,i}=\beta V_{b,i-1}-\alpha\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>3. Update</td><td>$W_i=W_{i-1}+V_{W,i}$</td><td>$b_i=b_{i-1}+V_{b,i}$</td></tr></table></div>
+<h3>5. Nesterov Accelerated Gradient (NAG)</h3>
+<ul><li><b>Why &amp; how:</b> Classical momentum evaluates the gradient at the current point and blindly adds the momentum jump. NAG first applies the momentum step to reach a <b>look-ahead point</b> $W_{\text{look}}$, evaluates the gradient there, and corrects the trajectory—allowing it to slow down earlier before overshooting a minimum.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Look-ahead point</td><td>$W_{\text{look}}=W_{i-1}+\beta V_{W,i-1}$</td><td>$b_{\text{look}}=b_{i-1}+\beta V_{b,i-1}$</td></tr><tr><td>2. Velocity (gradient at look-ahead)</td><td>$V_{W,i}=\beta V_{W,i-1}-\alpha\dfrac{\partial L}{\partial W_{\text{look}}}$</td><td>$V_{b,i}=\beta V_{b,i-1}-\alpha\dfrac{\partial L}{\partial b_{\text{look}}}$</td></tr><tr><td>3. Update</td><td>$W_i=W_{i-1}+V_{W,i}$</td><td>$b_i=b_{i-1}+V_{b,i}$</td></tr></table></div>
+<h3>6. Adam (Adaptive Moment Estimation)</h3>
+<ul><li><b>How it works:</b> Combines Momentum (first moment $m_{W,i}$, the running mean of gradients) and RMSProp (second moment $s_{W,i}$, the running mean of uncentred squared gradients), with bias correction for early iterations.</li><li><b>Why widely used:</b> Adapts step sizes per parameter while smoothing noisy mini-batch gradients, working reliably out of the box with default hyperparameters $\beta_1=0.9$, $\beta_2=0.999$, and $\delta=10^{-8}$.</li></ul>
+<div class="sc"><table><tr><th>Step</th><th>Weight update</th><th>Bias update</th></tr><tr><td>1. Gradient</td><td>$\dfrac{\partial L}{\partial W_i}$</td><td>$\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>2. First moment (mean)</td><td>$m_{W,i}=\beta_1 m_{W,i-1}+(1-\beta_1)\dfrac{\partial L}{\partial W_i}$</td><td>$m_{b,i}=\beta_1 m_{b,i-1}+(1-\beta_1)\dfrac{\partial L}{\partial b_i}$</td></tr><tr><td>3. Second moment (variance)</td><td>$s_{W,i}=\beta_2 s_{W,i-1}+(1-\beta_2)\left(\dfrac{\partial L}{\partial W_i}\right)^2$</td><td>$s_{b,i}=\beta_2 s_{b,i-1}+(1-\beta_2)\left(\dfrac{\partial L}{\partial b_i}\right)^2$</td></tr><tr><td>4. Bias correction</td><td>$\hat m_{W,i}=\dfrac{m_{W,i}}{1-\beta_1^{\,i}},\ \hat s_{W,i}=\dfrac{s_{W,i}}{1-\beta_2^{\,i}}$</td><td>$\hat m_{b,i}=\dfrac{m_{b,i}}{1-\beta_1^{\,i}},\ \hat s_{b,i}=\dfrac{s_{b,i}}{1-\beta_2^{\,i}}$</td></tr><tr><td>5. Update</td><td>$W_i=W_{i-1}-\dfrac{\alpha}{\sqrt{\hat s_{W,i}}+\delta}\,\hat m_{W,i}$</td><td>$b_i=b_{i-1}-\dfrac{\alpha}{\sqrt{\hat s_{b,i}}+\delta}\,\hat m_{b,i}$</td></tr></table></div>
+<div class="box"><p><b>Why is bias correction needed in Adam?</b> Because $m_0$ and $s_0$ are initialised to $0$, early moving averages are biased toward zero. At step $i=1$ with $\beta_1=0.9$, $m_1 = 0.1\,g_1$ captures only $10\%$ of the true gradient; dividing by $1-\beta_1^1 = 0.1$ restores the unbiased scale immediately.</p></div>
+<h3>Numerical: comparing all seven optimisers on $L(w)=w^2$, $w_0=2$</h3>
+<ul><li>Gradient $g = 2w$, exact minimum at $w^*=0$. Settings: GD, Momentum, NAG, RMSProp, and Adam use $\alpha=0.1$ (Momentum/NAG with $\beta=0.9$); AdaGrad uses $\alpha=0.5$; AdaDelta uses $\beta=0.9$ and $\delta=10^{-2}$ so initial steps are visible. Parameter values $w$ after each step:</li></ul>
+<div id="n5"></div><div class="lc" id="lc1"></div>
+<ul><li><b>Physical interpretation of the trajectories:</b> Plain GD decays geometrically ($w_k = 2 \times 0.8^k$) without overshooting. Momentum and NAG build up "kinetic energy," overshooting $w^*=0$ and oscillating before damping out—NAG brakes earlier because of its look-ahead gradient. Adam takes uniform initial steps of size $\alpha=0.1$ because $\hat m_1/\sqrt{\hat s_1}=\pm 1$, whereas AdaDelta starts cautiously at scale $\sqrt{\delta}=0.1$ until update history builds up.</li></ul>
+<h3>Interactive: optimiser race on a narrow valley</h3>
+<ul><li>Objective $L=\tfrac12(w_1^2+5w_2^2)$ (curvature is $5\times$ steeper along $w_2$ than along $w_1$), starting at $(-4,\,1.5)$. Drag the slider or press <b>Play</b> to compare how each algorithm handles anisotropic curvature.</li></ul>
+<div class="box eq"><div class="ctl">Iteration <input id="rs" type="range" min="0" max="40" value="0"> <b id="rsv">0</b> <button id="rp">Play</button></div><div class="cv" id="rc"></div><p class="note" id="rl"></p></div>
+
+<h2 id="s5">5. Second-order optimisation</h2>
+<ul><li><b>Why look beyond first-order gradients?</b> First-order methods see only the local slope ($\nabla L$) and must guess a step size $\alpha$. Second-order methods also measure local <b>curvature</b> via the second-derivative matrix (the Hessian $H$), allowing them to jump directly toward the bowl minimum without tuning $\alpha$.</li></ul>
+<h3>Newton’s method</h3>
+<ul><li><b>How it works:</b> Approximates $L$ locally as a quadratic bowl and sets its derivative to zero: $W_i=W_{i-1}-\dfrac{\partial L/\partial W_{i-1}}{\partial^2L/\partial W_{i-1}^2}$, or in vector form $\theta\leftarrow\theta-H^{-1}\nabla L$.</li><li><b>Trade-off:</b> Achieves rapid quadratic convergence near a minimum and is invariant to linear feature scaling, but for $n$ parameters storing $H$ takes $O(n^2)$ memory and inverting it costs $O(n^3)$ operations—prohibitive for networks with millions of weights, where first-order adaptive methods dominate.</li><li><b>Example &amp; physical meaning:</b> $L(w)=w^2-4w+5$, starting at $w_0=0$. First derivative $L'=2w-4=-4$, curvature $L''=2$, so $w_1=0-\dfrac{-4}{2}=2$—landing on the exact minimum ($L(2)=1$) in <b>1 step</b>, whereas GD with $\alpha=0.1$ reaches only $w_1=0.4$.</li></ul>
+<h3>Quasi-Newton methods (BFGS / L-BFGS)</h3>
+<ul><li><b>Why &amp; how:</b> Avoids computing and inverting the exact Hessian by estimating inverse curvature $B_i \approx H^{-1}$ iteratively from consecutive parameter changes $s_{i-1}=W_i-W_{i-1}$ and gradient changes $y_{i-1}=g_i-g_{i-1}$: in 1-D, $B_i=\dfrac{s_{i-1}}{y_{i-1}}$ and $W_{i+1}=W_i-B_i\,g_i$.</li><li>In high dimensions, <b>BFGS</b> and Limited-memory BFGS (<b>L-BFGS</b>) use this secant relation to approximate $H^{-1}$ using only gradient vectors.</li><li><b>Example &amp; physical meaning:</b> For $L(w)=w^2-4w+5$ ($g=2w-4$), taking $w_0=0$ ($g_0=-4$) and $w_1=1$ ($g_1=-2$) gives $s=1$, $y=2$, and estimated inverse curvature $B=1/2=0.5$. Then $w_2=1-0.5(-2)=2$, recovering the exact minimum without ever computing $L''$.</li></ul>
+
+<h2 id="s6">6. Regularisation</h2>
+<ul><li><b>What &amp; why:</b> High-capacity neural networks have enough parameters to memorise random noise in finite training data rather than learning the true underlying pattern (overfitting). Regularisation constrains effective model capacity—typically by adding a complexity penalty $\text{Penalty}(W)$ to the loss, $L_{\text{modified}}=L_{\text{original}}+\text{Penalty}(W)$, or by injecting structured stochasticity during training.</li></ul>
+<figure><img src="images/unit2_2.webp" alt="Underfitted, good fit, overfitted"><figcaption>Fig 4 – Underfitted (high bias, misses trend), good fit (generalises well), and overfitted (high variance, memorises noise).</figcaption></figure>
+<div class="sc"><table><tr><th>Method (Full Name)</th><th>Modified Loss</th><th>How &amp; Why It Regularises</th></tr>
+<tr><td><b>L1 Regularisation</b><br>(Lasso Penalty)</td><td>$L=L_0+\lambda\sum\lvert W\rvert$</td><td>Applies a constant shrinkage force $\lambda\,\mathrm{sign}(W)$, driving unimportant weights to <b>exact zero</b>—producing sparse networks and automatic feature selection.</td></tr>
+<tr><td><b>L2 Regularisation</b><br>(Ridge / Weight Decay)</td><td>$L=L_0+\lambda\sum W^2$</td><td>Applies a proportional force $2\lambda W$, keeping all weights small and smooth so no single input feature dominates predictions.</td></tr>
+<tr><td><b>Elastic Net</b></td><td>$L=L_0+\lambda_1\sum\lvert W\rvert+\lambda_2\sum W^2$</td><td>Blends L1 sparsity with L2 weight stability when correlated features are present.</td></tr></table></div>
+<div class="box"><p><b>Why does L1 create exact zeros while L2 does not?</b> Under L2, each step scales weights by $(1-2\alpha\lambda)$, which decays exponentially toward zero without ever reaching it in finite steps. Under L1, each step subtracts a fixed constant $\alpha\lambda$ regardless of how small $|W|$ is, pushing small weights cleanly onto zero.</p></div>
+<h3>Numerical: L1 vs L2 weight shrinkage</h3>
+<ul><li>Initial weights $W=(3,\,-0.5,\,0.1,\,0)$, regularisation strength $\lambda=0.1$, learning rate $\alpha=0.1$. Penalties: $\text{L1} = 0.1(3.6) = 0.36$; $\text{L2} = 0.1(9.26) = 0.926$. Weights after applying the penalty gradient step alone:</li></ul>
+<div id="n6"></div>
+<ul><li><b>Physical significance:</b> After 20 steps, L2 merely attenuates the weak $0.1$ connection to $0.067$ (keeping every sensor/feature active), whereas L1 prunes it completely to $0.000$ by step 10, physically disconnecting irrelevant inputs.</li></ul>
+<h3>Early stopping</h3>
+<ul><li><b>Dataset split link:</b> Training data updates weights, <b>validation data</b> monitors generalisation and tunes hyperparameters/stopping epoch, and held-out <b>test data</b> provides an unbiased final benchmark.</li><li><b>How it works:</b> Monitor validation loss after every epoch; save a checkpoint whenever validation loss reaches a new minimum, and stop training if no improvement occurs for <b>patience</b> consecutive epochs.</li><li>Press <b>Play</b> below: training loss continues dropping as the network fits noise, while validation loss bottoms out and rises once overfitting begins.</li></ul>
+<div class="box eq"><div class="ctl"><button id="ep">Play</button><button id="er">Reset</button> Patience <input id="epv" type="range" min="1" max="10" value="5"> <b id="epl">5</b></div><div class="cv" id="ec"></div><p id="et" class="note"></p></div>
+<h3>Dropout</h3>
+<ul><li><b>Why &amp; how:</b> Randomly zeros out a fraction $p$ of hidden neurons on every training step so units cannot co-adapt to fix each other’s mistakes; each step effectively trains a different thinned sub-network (ensemble effect).</li><li><b>Training steps:</b> (1) Compute weighted sum, (2) apply activation (e.g., ReLU), (3) sample a Bernoulli mask $r_k \sim \text{Bernoulli}(1-p)$ ($1=\text{keep}$, $0=\text{drop}$), (4) multiply activations by $r$, (5) apply <b>inverted dropout scaling</b> by dividing kept outputs by $1-p$, and (6) continue forward and backward passes with a fresh mask each iteration.</li><li><b>Why inverted scaling at training time?</b> Dividing by $1-p$ keeps the expected activation value $\mathbb{E}[\tilde h] = (1-p)\frac{h}{1-p} = h$ identical to test time, so inference uses all neurons untouched with zero extra scaling overhead.</li><li>Formula: $\tilde h=\dfrac{r\odot h}{1-p}$, where $r_k\sim\text{Bernoulli}(1-p)$.</li></ul>
+<figure><img src="images/unit2_5.webp" alt="Original network and thinned network with dropped neurons"><figcaption>Fig 5 – Dropout: crossed-out units are temporarily silenced during one training iteration.</figcaption></figure>
+<div class="box eq"><p><b>Example ($p=0.25$, keep probability $1-p=0.75$):</b> Hidden outputs after ReLU: $(2,\,0,\,3,\,0.5)$. Applying mask $(1,1,0,1)$ gives $(2,0,0,0.5)/0.75=(2.667,\,0,\,0,\,0.667)$.</p><div class="ctl"><button id="dm">Draw a new mask</button></div><div id="dd"></div></div>
+<h3>Batch Normalisation (BatchNorm)</h3>
+<ul><li><b>Why &amp; how (Ioffe &amp; Szegedy, 2015):</b> As earlier layers update during training, the distribution of inputs entering deeper layers shifts continuously. BatchNorm normalises pre-activation values $z_i$ across each mini-batch of size $m$ to mean $0$ and standard deviation $1$, then applies learnable scale ($\gamma$) and shift ($\beta$) parameters so the layer retains full representational freedom.</li><li><b>Formulas:</b> $\mu=\dfrac1m\sum z_i$, $\ SD=\sqrt{\dfrac1m\sum(z_i-\mu)^2}$, $\ \hat z_i=\dfrac{z_i-\mu}{SD+\varepsilon}$, $\ y_i=\gamma\hat z_i+\beta$.</li><li><b>Training vs. inference:</b> During training, $\mu$ and $SD$ come from the current mini-batch (linking batch size $B$ directly to normalisation noise: moderate batches regularise gently, whereas tiny batches like $B=2$ give noisy statistics). At inference, single samples have no batch statistics, so exponential moving averages of $\mu$ and $SD$ accumulated during training are used instead.</li></ul>
+<figure><img src="images/unit2_6.webp" alt="Network with a batch normalisation layer"><figcaption>Fig 6 – Batch normalisation inserted between linear transformation and activation.</figcaption></figure>
+<ul><li><b>Practical benefits:</b> Smooths the loss landscape, permitting higher learning rates and faster convergence; reduces sensitivity to weight initialisation; acts as a mild regulariser.</li></ul>
+<div class="box eq"><p><b>Example:</b> Mini-batch pre-activations $(2,4,6,8)$ with learnable parameters $\gamma=2$, $\beta=1$.</p><div id="n7"></div></div>
+
+<h2 id="s7">7. Challenges in training deep networks</h2>
+<h3>Saddle point problem</h3>
+<ul><li><b>What &amp; why:</b> A saddle point has zero gradient ($\nabla L = 0$) yet is a minimum along some directions and a maximum along others. In high-dimensional parameter spaces, saddle points outnumber poor local minima exponentially and can stall plain gradient descent on flat plateaus.</li><li><b>How to escape:</b> Stochastic mini-batch noise, Momentum/NAG (carrying velocity across zero-slope regions), adaptive optimisers (RMSProp/Adam rescaling tiny gradients), and properly tuned learning rates.</li></ul>
+<figure><img src="images/unit2_7.webp" alt="Loss curve with local minimum, saddle point and global minimum"><figcaption>Fig 7 – P1 local minimum, P2 saddle point (inflection plateau), and P3 global minimum.</figcaption></figure>
+<div class="box eq"><p><b>Example:</b> $f(x,y)=x^2-y^2$ has gradient $(2x,-2y)$ and Hessian $\mathrm{diag}(2,-2)$—upward curvature along $x$ and downward curvature along $y$. With $\alpha=0.1$, one GD step updates $x \leftarrow 0.8x$ and $y \leftarrow 1.2y$.</p><div id="n8"></div><p><b>Physical interpretation:</b> A trajectory starting exactly on the ridge $y=0$ slides directly into the saddle $(0,0)$ and freezes because $\nabla f = (0,0)$. With even a tiny perturbation $y_0=0.01$ (such as SGD mini-batch noise), the unstable direction grows by $1.2^{40}\approx1470\times$, escaping the saddle cleanly.</p></div>
+<h3>Greedy layer-wise pre-training</h3>
+<ul><li><b>How it worked:</b> Historically used before modern activations and normalisation: train one layer at a time unsupervised (e.g., as an autoencoder reconstructing its input), freeze it, stack and train the next layer on its representations, then attach a supervised output head and <b>fine-tune</b> end-to-end with backpropagation.</li><li><b>Why largely superseded today:</b> Modern networks achieve faster, end-to-end training using ReLU activations, variance-preserving initialisation, BatchNorm, and residual connections.</li></ul>
+<h3>Core training issues and engineering remedies</h3>
+<ul><li><b>Vanishing &amp; exploding gradients:</b> Because backpropagation multiplies Jacobian matrices across $L$ layers, gradients decay exponentially ($\partial L/\partial w_i \to 0$, freezing early layers) if layer gains are $<1$, or blow up ($\partial L/\partial w_i \gg 0$, causing `NaN` divergence) if gains are $>1$.</li>
+<li><b>Key architectural &amp; algorithmic remedies:</b>
+  <ul><li><b>ReLU-family activations:</b> Maintain unit slope ($f'=1$) for active neurons instead of sigmoid’s $\le 0.25$.</li>
+  <li><b>Xavier (Glorot) &amp; He initialisation:</b> Scale initial random weights inversely with layer fan-in ($\mathrm{Var}(W)=1/n_{\text{in}}$ for Xavier with $\tanh$/sigmoid; $2/n_{\text{in}}$ for He with ReLU) so signal variance neither dies out nor explodes across layers.</li>
+  <li><b>Batch Normalisation:</b> Keeps layer activations normalised to unit scale throughout training.</li>
+  <li><b>Residual (skip) connections:</b> Adding identity shortcuts $y = F(x) + x$ gives gradients a direct highway ($\partial y/\partial x = F'(x) + I$) back to early layers without attenuation.</li>
+  <li><b>Gradient clipping:</b> Caps the gradient norm (e.g., rescaling $\lVert g\rVert = 57.7$ down to threshold $5.0$) to stop exploding steps immediately.</li></ul>
+</li></ul>
+<div id="n9"></div>
+<ul><li><b>Physical significance of depth scaling:</b> Multiplying by $0.25$ per layer shrinks the learning signal to $9.5\times10^{-7}$ after 10 layers (early layers learn almost nothing), whereas multiplying by $1.5$ amplifies it $57.7\times$ (causing violent weight jumps unless clipped).</li>
+<li><b>Overfitting:</b> Memorising training noise (low train loss, rising validation loss). Remedies: more data or <b>data augmentation</b> (random flips, crops, rotations, or noise injections that preserve label meaning), L1/L2 regularisation, dropout, early stopping, or reducing model capacity.</li>
+<li><b>Hyperparameter tuning:</b> Learning rate, batch size, depth, width, and regularisation interact strongly; poor settings lead to slow convergence or divergence.</li>
+<li><b>Data quality issues:</b> Insufficient, noisy, or mislabelled examples directly corrupt learned decision boundaries.</li>
+<li><b>Class imbalance:</b> E.g., $990$ normal vs. $10$ fraudulent transactions—a trivial classifier predicting "normal" gets $99\%$ accuracy while missing $100\%$ of fraud. Remedies: class-weighted loss, oversampling/undersampling, and evaluating with Precision, Recall, F1-score, or PR-AUC rather than accuracy alone.</li>
+<li><b>Compute and training time:</b> Large architectures require GPUs/TPUs and long runtimes, motivating efficient optimisers, mixed precision, and transfer learning.</li></ul>
+
+<h2 id="s8">8. Application problems</h2>
+<h3>Problem 1 – Energy forecasting with meter glitches</h3>
+<p>Daily demand prediction errors of a power-grid model (in MWh): $0.5,\,-0.3,\,0.2,\,8.0$ (where $8.0\text{ MWh}$ comes from a temporary smart-meter spike). Compute SSE, MSE, MAE, and Huber loss ($\delta=1$), and recommend the best training loss.</p>
+<details><summary>Solution</summary><div id="q1"></div><ul><li><b>Physical significance:</b> The single $8.0\text{ MWh}$ meter glitch accounts for $64.00 / 64.38 \approx 99.4\%$ of the total squared error (MSE $= 16.095\text{ MWh}^2$), which would force the forecaster to distort normal daily predictions just to chase one faulty reading. Huber loss ($2.065\text{ MWh}$) treats small everyday errors ($0.2\text{–}0.5\text{ MWh}$) quadratically for smooth control while capping the glitch's pull linearly, making Huber the best choice.</li></ul></details>
+<h3>Problem 2 – Rare-disease screening (class-weighted BCE)</h3>
+<p>A screening batch contains $1$ positive patient (model predicts $p=0.3$) and $9$ healthy patients (model predicts $p=0.1$ for each). Compute the unweighted mean BCE and a class-weighted mean BCE where the rare positive class carries weight $9$.</p>
+<details><summary>Solution</summary><div id="q2"></div><ul><li><b>Physical significance:</b> Under unweighted BCE ($0.215$), the missed positive patient ($1.204$) is diluted across $10$ samples, so the model can achieve a low loss simply by predicting "healthy" for everyone. Assigning weight $9$ raises the weighted loss to $0.597$ and gives the single positive patient equal total influence to all $9$ healthy patients combined, forcing the network to prioritise disease sensitivity (recall).</li></ul></details>
+<h3>Problem 3 – Softmax probabilities, loss, and logit gradient</h3>
+<p>A 3-class fault classifier outputs raw logits $(1.2,\,0.3,\,-0.5)$ when the true fault class is Class 1. Find the softmax probabilities, Categorical Cross-Entropy (CCE) loss, and gradient with respect to the logits.</p>
+<details><summary>Solution</summary><div id="q3"></div><ul><li><b>Physical significance:</b> Class 1 has the highest probability ($0.629$), yielding a moderate loss of $0.464\text{ nats}$. The gradient vector $(-0.371,\,0.256,\,0.115)$ tells the optimiser to increase Class 1's logit (negative gradient reduces loss when subtracted) while lowering the competing Class 2 and Class 3 logits in exact proportion to their false probabilities.</li></ul></details>
+<h3>Problem 4 – Early stopping checkpoint selection</h3>
+<p>Validation loss recorded across epochs $1\text{–}10$: $0.90,\,0.62,\,0.48,\,0.41,\,0.39,\,0.38,\,0.385,\,0.40,\,0.43,\,0.47$. With $\text{patience} = 3$, determine the stopping epoch and which weights should be deployed.</p>
+<details><summary>Solution</summary><ul><li>Validation loss reaches its minimum of $0.38$ at <b>epoch 6</b>. Epochs $7$ ($0.385$), $8$ ($0.40$), and $9$ ($0.43$) fail to improve upon $0.38$, exhausting the patience counter of $3$ at <b>epoch 9</b>, where training halts.</li><li><b>Physical significance:</b> Deploy the saved checkpoint from <b>epoch 6</b> (validation loss $0.38$), not the final weights at epoch 9 ($0.43$), because after epoch 6 the network began fitting training-set noise at the expense of real-world generalisation.</li></ul></details>
+<h3>Problem 5 – Optimiser memory footprint</h3>
+<p>The $784\text{–}128\text{–}64\text{–}10$ MLP from Unit I has $109,386$ trainable parameters. Compute the parameter-related memory in `float32` ($4\text{ bytes}$ per value) required during training with plain SGD versus Adam.</p>
+<details><summary>Solution</summary><ul><li>One parameter buffer $= 109,386 \times 4 = 437,544\text{ bytes} \approx 0.42\text{ MB}$.</li><li><b>Plain SGD:</b> Stores weights + gradients ($2$ buffers) $= 875,088\text{ bytes} \approx \mathbf{0.83\text{ MB}}$.</li><li><b>Adam:</b> Stores weights + gradients + first moment $m$ + second moment $s$ ($4$ buffers) $= 1,750,176\text{ bytes} \approx \mathbf{1.67\text{ MB}}$.</li><li><b>Physical significance:</b> Adam doubles parameter-state memory compared with SGD (and quadruples inference weight memory); on billion-parameter models, this optimiser state overhead is a primary bottleneck in GPU VRAM budgeting alongside activation memory.</li></ul></details>
+<h3>Problem 6 – Diagnosing learning curves</h3>
+<p>A deep network achieves $99\%$ training accuracy but only $72\%$ validation accuracy, with validation loss rising steadily after epoch 12. Diagnose the regime and prescribe fixes.</p>
+<details><summary>Solution</summary><ul><li><b>Diagnosis:</b> A $27\%$ generalisation gap paired with rising validation loss is classic <b>overfitting</b> (high variance).</li><li><b>Remedies:</b> Restore the epoch-12 checkpoint via early stopping, apply L2 weight decay or dropout, expand training diversity via data augmentation, or reduce network width/depth. (Conversely, if both training and validation accuracies were low, the model would be <b>underfitting</b> and would need more capacity, longer training, or a better learning rate.)</li></ul></details>
+
+<h2 id="s9">9. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key Concepts, Formulas &amp; Physical Takeaway</th></tr>
+<tr><td>Loss functions</td><td>MSE, MAE, Huber (smooth + outlier-robust) for regression; BCE (sigmoid) and CCE (softmax) for classification; logit gradient simplifies to $\hat y-y$.</td></tr>
+<tr><td>Backpropagation</td><td>Chain rule backward pass: $\delta_y=-(y-\hat y)f'(y_{in})$; $\delta_{z,j}=\delta_yv_jf'(z_{in,j})$; update $= \text{param} - \alpha\cdot\delta\cdot\text{incoming signal}$.</td></tr>
+<tr><td>Optimisers</td><td>GD/SGD (global $\alpha$); AdaGrad (cumulative decay); RMSProp (EMA scale); AdaDelta (unit-matched, no $\alpha$); Momentum/NAG (velocity/look-ahead); Adam (moments + bias correction).</td></tr>
+<tr><td>Second-order</td><td>Newton uses exact Hessian $H^{-1}g$ (fast quadratic convergence, $O(n^3)$ cost); BFGS/L-BFGS approximate curvature from gradient differences.</td></tr>
+<tr><td>Regularisation</td><td>L1 produces exact zero weights (sparsity); L2 shrinks weights smoothly; early stopping tracks validation loss; dropout uses inverted scaling $1/(1-p)$; BatchNorm normalises mini-batches ($\gamma,\beta$).</td></tr>
+<tr><td>Training challenges</td><td>Saddle points (escaped via noise/momentum), vanishing/exploding gradients (ReLU, Xavier/He init, BatchNorm, skip connections, clipping), overfitting, and class imbalance.</td></tr></table></div>
+</main>
 </div>
-
-</div>
-
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="topic-heading">2.1 Loss Functions</h2>
-
-<div class="image">
-<img src="images/unit2_image1.webp"
-     alt="Loss Functions">
-</div>
-
-
-<div class="loss-animation">
-<h3>Training Loss and Testing Loss During Training</h3>
-
-<div class="loss-description">
-<p><b>Training loss</b> is the error calculated using the training data. It generally decreases as the neural network learns from the training examples.</p>
-
-<p><b>Testing loss</b> is the error calculated using data that was not used for training. It shows how well the trained model generalizes to unseen data.</p>
-
-<p>As the <b>number of epochs increases</b>, both losses generally decrease at first. After a certain point, training loss may continue to decrease while testing loss starts to increase. This indicates <b>overfitting</b>.</p>
-</div>
-
-<canvas id="lossCurveCanvas" class="loss-canvas" width="900" height="550"></canvas>
-
-<div class="loss-legend">
-<span class="training">● Training Loss</span>
-<span class="testing">● Testing Loss</span>
-</div>
-</div>
-
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Loss_Function_Regression_Numerical.html')">🧮 Numerical _ Loss Functions for Regression</button></div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Categorical_Cross_Entropy_Numerical.html')">🧮 Numerical _ Loss Functions for Classification</button></div>
-
-
-
-<!-- ========================================================= -->
-<!-- 2.5 Optimization -->
-<!-- ========================================================= -->
-
-<h2 class="topic-heading">2.2 Optimization</h2>
-
-<div class="card">
-
-
-<p>
-Optimization is the process of finding the best values of
-<b>weights</b> and <b>biases</b> that minimize the
-<b>loss function</b> during neural network training.
-The objective is to reduce the prediction error and improve the
-model's prediction accuracy.
-</p>
-
-<ul>
-
-<li>Training begins with randomly initialized weights and biases.</li>
-
-<li>The optimizer updates the weights and biases to reduce the loss.</li>
-
-<li>The process is repeated until the loss reaches a minimum or converges.</li>
-
-<li>Lower loss indicates better prediction accuracy.</li>
-
-<li>Optimization enables neural networks to learn efficiently.</li>
-
-</ul>
-
-<div class="image">
-
-<img src="images/unit2_image2.webp"
-     alt="Optimization Visualization">
-
-</div>
-
-
-<div class="gd-demo">
-<h3>Gradient Descent Demonstration</h3>
-<div class="gd-demo-row">
-
-    <div id="gd-plot3d" class="gd-plot"></div>
-
-    <div id="gd-plot2d" class="gd-plot"></div>
-
-    <div class="gd-table-container">
-        <table class="gd-table">
-            <thead>
-                <tr>
-                    <th>Epoch</th>
-                    <th>x</th>
-                    <th>y</th>
-                    <th>Loss</th>
-                </tr>
-            </thead>
-            <tbody id="gd-tb"></tbody>
-        </table>
-    </div>
-
-</div>
-
-<div class="gd-controls">
-    <button onclick="gdPrevStep()">Previous</button>
-    <button onclick="gdNextStep()">Next Iteration</button>
-    <button onclick="gdResetDemo()">Reset</button>
-</div>
-</div>
-
-<h3>Key Observations</h3>
-
-<ul>
-
-<li>The <b>3D Loss Surface</b> represents the loss function.</li>
-
-<li>The <b>arrows</b> indicate the optimization path.</li>
-
-<li>The <b>lowest point</b> represents the minimum loss.</li>
-
-<li>The <b>Contour Plot</b> provides the top view of the optimization process.</li>
-
-<li>The optimizer continuously updates the parameters to move towards the minimum loss.</li>
-
-</ul>
-
-</div>
-
-
-
-<!-- ========================================================= -->
-<!-- 2.6 Classification of Optimization Techniques -->
-<!-- ========================================================= -->
-
-
-<div class="card">
-
-<h3>Classification of Optimization Techniques</h3>
-
-<table class="opt-table">
-
-<thead>
-
-<tr>
-
-<th>Category</th>
-
-<th>Algorithms</th>
-
-<th>Learning Rate Behavior</th>
-
-<th>Direction Improvement</th>
-
-<th>Remarks</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-
-<td><b>Fixed Learning Rate Methods</b></td>
-
-<td>2.3 Gradient Descent</td>
-
-<td>Single constant α</td>
-
-<td class="no">❌ No</td>
-
-<td>Same step size for all parameters</td>
-
-</tr>
-
-<tr>
-
-<td><b>Adaptive Learning Rate Methods</b></td>
-
-<td>
-AdaGrad<br>
-RMSProp<br>
-AdaDelta
-</td>
-
-<td>Adaptive α</td>
-
-<td class="no">❌ No</td>
-
-<td>Learning rate adjusts automatically</td>
-
-</tr>
-
-<tr>
-
-<td><b>Momentum-Based Methods</b></td>
-
-<td>Nesterov Accelerated Gradient (NAG)</td>
-
-<td>Single α (global)</td>
-
-<td class="yes">✅ Yes</td>
-
-<td>Faster and smoother convergence</td>
-
-</tr>
-
-<tr>
-
-<td><b>Adaptive + Momentum Methods</b></td>
-
-<td>Adam</td>
-
-<td>Adaptive α</td>
-
-<td class="yes">✅ Yes</td>
-
-<td>Combines adaptivity and momentum</td>
-
-</tr>
-
-</tbody>
-
-</table>
-<h3>Key Observations</h3>
-
-<ul>
-
-<li><b>Gradient Descent</b> uses a fixed learning rate.</li>
-
-<li><b>AdaGrad</b>, <b>RMSProp</b> and <b>AdaDelta</b> automatically adjust the learning rate.</li>
-
-<li><b>Nesterov Accelerated Gradient (NAG)</b> improves the search direction using momentum.</li>
-
-<li><b>Adam</b> combines adaptive learning rate with momentum for faster and stable convergence.</li>
-
-<li>Adaptive optimization methods generally converge faster than fixed learning rate methods.</li>
-
-</ul>
-
-</div>
-
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.3 Gradient Descent</h2>
-
-<div class="image">
-<img src="images/unit2_image3.webp"
-     alt="Gradient Descent">
-</div>
-
-
-<div class="num-area"><button class="num-btn" onclick="openNumerical('01_Gradient_Descent_Numerical.html')">🧮 Numerical _ Gradient Descent</button></div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Three_Types_Gradient_Descent_Numerical.html')">🧮 Numerical _ Three Types of Gradient Descent</button></div>
-
-
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.4 Adaptive Gradient (AdaGrad)</h2>
-
-<div class="image">
-<img src="images/unit2_image4.webp"
-     alt="Adaptive Gradient(ADAGRAD)">
-</div>
-
-<div class="num-area"><button class="num-btn" onclick="openNumerical('02_AdaGrad_Numerical.html')">🧮 Numerical _ AdaGrad_Numerical</button></div>
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.5 Root Mean Square Propagation(RMS Prop)</h2>
-
-<div class="image">
-<img src="images/unit2_image5.webp"
-     alt="Root Mean Square Propagation(RMS Prop)">
-</div>
-
-<div class="num-area"><button class="num-btn" onclick="openNumerical('03_RMSProp_Numerical.html')">🧮 Numerical _ RMSProp_Numerical</button></div>
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.6 Adaptive Delta(Adadelta)</h2>
-
-<div class="image">
-<img src="images/unit2_image6.webp"
-     alt="Adaptive Delta(Adadelta)">
-</div>
-
-<div class="num-area"><button class="num-btn" onclick="openNumerical('04_AdaDelta_Numerical.html')">🧮 Numerical _ AdaDelta_Numerical</button></div>
-
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.7 Nesterov Accelarated Gradient(NAG)</h2>
-
-<div class="image">
-<img src="images/unit2_image7.webp"
-     alt="Nesterov Accelarated Gradient(NAG)">
-</div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('NAG_Numerical_Problem.html')">🧮 Numerical _ NAG</button></div>
-
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.8 Adaptive Moment Estimatin(ADAM)</h2>
-
-<div class="image">
-<img src="images/unit2_image8.webp"
-     alt="Adaptive Moment Estimatin(ADAM)">
-</div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('05_Adam_Numerical.html')">🧮 Numerical _ Adam_Numerical</button></div>
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.9 Regularisation Techniques</h2>
-
-<div class="image">
-<img src="images/unit2_image9.webp"
-     alt="Regularisation Techniques">
-
-
-
-<img src="images/unit2_image10.webp"
-     alt="Regularisation Techniques">
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Regularisation_L1_L2_ElasticNet.html')">🧮 Numerical _ Regularisation_L1_L2_ElasticNet</button></div>
-<img src="images/unit2_image11.webp"
-     alt="Regularisation Techniques">
-<img src="images/unit2_image12.webp"
-     alt="Regularisation Techniques">
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Dropout_Complete_Numerical.html')">🧮 Numerical _ Dropout_Complete</button></div>
-</div>
-
-
-
-
-<div class="card">
-
-<h2 class="topic-heading">2.10 Batch Normalisation</h2>
-
-<div class="image">
-<img src="images/unit2_image13.webp"
-     alt="Batch Normalisation">
-</div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Batch_Normalisation_Complete_Numerical.html')">🧮 Numerical _ Batch_Normalisation</button></div>
-
-
-
-
-<h2 class="topic-heading">2.11 Saddle Point Problem</h2>
-
-<div class="image">
-<img src="images/unit2_image14.webp"
-     alt="Saddle Point Problem">
-</div>
-
-<h2 class="topic-heading">2.12 Greedy Layer Wise Technique</h2>
-
-<div class="image">
-<img src="images/unit2_image15.webp"
-     alt="Greedy Layer Wise Technique">
-</div>
-
-<h2 class="topic-heading">2.13 Back Propagation</h2>
-
-<div class="image">
-<img src="images/unit2_image16.webp"
-     alt="Back Propagation">
-<img src="images/unit2_image17.webp"
-     alt="Back Propagation">
-</div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Backpropagation_2Hidden_1Output_Numerical.html')">🧮 Numerical _ Backpropagation_2Hidden_1Output</button></div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Backpropagation_TwoHiddenLayers_Numerical.html')">🧮 Numerical _ Backpropagation_TwoHiddenLayers</button></div>
-<div class="num-area"><button class="num-btn" onclick="openNumerical('Backpropagation_3Hidden_2Output_Numerical.html')">🧮 Numerical _ Backpropagation_3Hidden_2Output</button></div>
-
-<div class="buttons">
-
-<a class="btn" href="index.html">⬅ Back to Deep Learning</a>
-
-<a class="btn" href="unit2.html">Next Unit ➜</a>
-
-<a class="btn" href="../index.html">🏠 Home</a>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 D. Kiran Prasad
-
-</footer>
-<script>
-
-window.onscroll = function(){
-
-    let scrollTop = document.documentElement.scrollTop;
-
-    let scrollHeight = document.documentElement.scrollHeight -
-                       document.documentElement.clientHeight;
-
-    let progress = (scrollTop / scrollHeight) * 100;
-
-    document.getElementById("progress-bar").style.width = progress + "%";
-
-};
-
-
-function openNumerical(fileName){
-    const w = 1000, h = 750;
-    const left = Math.max(0, (screen.width - w) / 2);
-    const top = Math.max(0, (screen.height - h) / 2);
-    window.open(
-        fileName,
-        "numericalWindow",
-        "width="+w+",height="+h+",left="+left+",top="+top+
-        ",resizable=yes,scrollbars=yes"
-    );
-}
-
-</script>
 
 <script>
-const gdPath=[[0.9,0.8],[0.75,0.67],[0.60,0.54],[0.48,0.42],[0.38,0.33],[0.30,0.26],[0.23,0.20],[0.17,0.15],[0.12,0.10],[0.08,0.07],[0.05,0.04],[0.03,0.02],[0.01,0.01],[0,0]];
-let gdStep=0,gdCamera=null,gdX=[],gdY=[],gdZ=[];
-for(let i=-1;i<=1.001;i+=0.05){
- let zr=[],xr=[],yr=[];
- for(let j=-1;j<=1.001;j+=0.05){xr.push(j);yr.push(i);zr.push(i*i+j*j);}
- gdX.push(xr);gdY.push(yr);gdZ.push(zr);
-}
-function gdUpdateTable(){
- let tb=document.getElementById("gd-tb");tb.innerHTML="";
- for(let i=0;i<=gdStep;i++){
-  let X=gdPath[i][0],Y=gdPath[i][1];
-  tb.innerHTML+=`<tr><td>${i+1}</td><td>${X.toFixed(2)}</td><td>${Y.toFixed(2)}</td><td>${(X*X+Y*Y).toFixed(4)}</td></tr>`;
- }
-}
-function gdDraw3D(){
- let px=[],py=[],pz=[];
- for(let i=0;i<=gdStep;i++){px.push(gdPath[i][0]);py.push(gdPath[i][1]);pz.push(gdPath[i][0]**2+gdPath[i][1]**2+0.02);}
- let data=[
- {type:'surface',x:gdX,y:gdY,z:gdZ,colorscale:'Jet',showscale:false},
- {type:'scatter3d',mode:'lines+markers',x:px,y:py,z:pz,line:{color:'blue',width:8},marker:{color:'red',size:5}}
- ];
- let layout={margin:{l:0,r:0,b:0,t:0},scene:{xaxis:{title:'x'},yaxis:{title:'y'},zaxis:{title:'Loss'}}};
- if(gdCamera)layout.scene.camera=gdCamera;
- Plotly.react("gd-plot3d",data,layout,{displayModeBar:true});
-}
-function gdDraw2D(){
- let px=[],py=[];
- for(let i=0;i<=gdStep;i++){px.push(gdPath[i][0]);py.push(gdPath[i][1]);}
- let contour={z:gdZ,x:gdX[0],y:gdY.map(r=>r[0]),type:'contour',colorscale:'Greys',contours:{coloring:'lines'},showscale:false};
- let trail={type:'scatter',mode:'lines+markers',x:px,y:py,line:{color:'blue',width:3},marker:{color:'red',size:8}};
- Plotly.react("gd-plot2d",[contour,trail],{margin:{l:50,r:20,b:50,t:20},xaxis:{title:'x',range:[-1,1]},yaxis:{title:'y',range:[-1,1],scaleanchor:'x'}},{displayModeBar:false});
-}
-function gdRedraw(){gdDraw3D();gdDraw2D();gdUpdateTable();}
-function gdNextStep(){if(gdStep<gdPath.length-1){gdStep++;gdRedraw();}}
-function gdPrevStep(){if(gdStep>0){gdStep--;gdRedraw();}}
-function gdResetDemo(){gdStep=0;gdRedraw();}
-window.addEventListener("load",function(){
- Plotly.newPlot("gd-plot3d",[],{}).then(g=>{
-  g.on('plotly_relayout',e=>{if(e["scene.camera"])gdCamera=e["scene.camera"];});
-  gdRedraw();
- });
-});
-</script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav><a href="/index.html">Home</a></nav>';
+    });
 
-
-<script>
-/* ---------- Training vs Testing Loss Animation ---------- */
-(function(){
-
-const canvas=document.getElementById("lossCurveCanvas");
-if(!canvas) return;
-
-const ctx=canvas.getContext("2d");
-
-const L=85,R=850,T=45,B=490;
-const N=100,MAX=10;
-
-let trainingLoss=[];
-let testingLoss=[];
-
-for(let e=0;e<N;e++){
-
-    /* Training loss: continuously decreases */
-    let train=8.6*Math.exp(-0.045*e)+0.20;
-    trainingLoss.push(train);
-
-    /* Testing loss: starts slightly above training loss,
-       decreases initially, then rises gradually after the optimum */
-    let test=9.6*Math.exp(-0.055*e)+0.95;
-
-    if(e>55){
-        test+=0.0035*Math.pow(e-55,2);
-    }
-
-    testingLoss.push(test);
-}
-
-let optimalEpoch=0;
-for(let i=1;i<N;i++){
-    if(testingLoss[i]<testingLoss[optimalEpoch]){
-        optimalEpoch=i;
-    }
-}
-
-function xPos(epoch){
-    return L+(R-L)*(epoch/(N-1));
-}
-
-function yPos(value){
-    return B-(B-T)*(value/MAX);
-}
-
-function drawAxes(){
-
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-
-    ctx.strokeStyle="#111";
-    ctx.lineWidth=3;
-
-    ctx.beginPath();
-    ctx.moveTo(L,T);
-    ctx.lineTo(L,B);
-    ctx.lineTo(R,B);
-    ctx.stroke();
-
-    ctx.fillStyle="#000";
-    ctx.font="20px Times New Roman";
-
-    ctx.fillText("Epochs",445,530);
-
-    ctx.save();
-    ctx.translate(25,295);
-    ctx.rotate(-Math.PI/2);
-    ctx.fillText("Loss",0,0);
-    ctx.restore();
-
-    ctx.lineWidth=1;
-    ctx.strokeStyle="#dddddd";
-
-    for(let i=1;i<=5;i++){
-        let y=B-(B-T)*i/5;
-        ctx.beginPath();
-        ctx.moveTo(L,y);
-        ctx.lineTo(R,y);
-        ctx.stroke();
-    }
-
-    for(let i=1;i<=5;i++){
-        let x=L+(R-L)*i/5;
-        ctx.beginPath();
-        ctx.moveTo(x,T);
-        ctx.lineTo(x,B);
-        ctx.stroke();
-    }
-}
-
-function drawCurve(data,color,visibleEpoch){
-
-    ctx.strokeStyle=color;
-    ctx.lineWidth=4;
-    ctx.beginPath();
-
-    for(let i=0;i<visibleEpoch;i++){
-        let x=xPos(i);
-        let y=yPos(data[i]);
-
-        if(i===0) ctx.moveTo(x,y);
-        else ctx.lineTo(x,y);
-    }
-
-    ctx.stroke();
-}
-
-function drawOptimalLine(){
-
-    let x=xPos(optimalEpoch);
-
-    ctx.strokeStyle="#555";
-    ctx.lineWidth=2;
-    ctx.setLineDash([9,7]);
-
-    ctx.beginPath();
-    ctx.moveTo(x,T+70);
-    ctx.lineTo(x,B);
-    ctx.stroke();
-
-    ctx.setLineDash([]);
-
-    ctx.fillStyle="#000";
-    ctx.font="bold 17px Arial";
-    ctx.textAlign="center";
-
-    ctx.fillText("Optimal",x,T+25);
-    ctx.fillText("training",x,T+47);
-    ctx.fillText("point",x,T+69);
-
-    ctx.textAlign="left";
-}
-
-function drawCurveLabels(){
-
-    ctx.font="bold 17px Arial";
-
-    /* Testing loss label */
-    ctx.fillStyle="#1565C0";
-    let tx=xPos(84);
-    let ty=yPos(testingLoss[84]);
-
-    ctx.save();
-    ctx.translate(tx-5,ty-12);
-    ctx.rotate(-0.25);
-    ctx.fillText("Testing loss",0,0);
-    ctx.restore();
-
-    /* Training loss label above the curve */
-    ctx.fillStyle="#D32F2F";
-    let rx=xPos(72);
-    let ry=yPos(trainingLoss[72]);
-    ctx.fillText("Training loss",rx,ry-12);
-}
-
-let visibleEpoch=1;
-
-function animateLoss(){
-
-    drawAxes();
-
-    drawCurve(testingLoss,"#1565C0",visibleEpoch);
-    drawCurve(trainingLoss,"#D32F2F",visibleEpoch);
-
-    if(visibleEpoch>optimalEpoch+8){
-        drawOptimalLine();
-        drawCurveLabels();
-    }
-
-    if(visibleEpoch<N){
-        visibleEpoch++;
-        setTimeout(function(){
-            requestAnimationFrame(animateLoss);
-        },45);
-    }
-}
-
-animateLoss();
-
-})();
-</script>
-
-</body>
-
-</html>
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+const Hb=e=>Math.abs(e)<=1?.5*e*e:Math.abs(e)-.5;
+G('lp',[-3,3],[0,6],'Loss vs error',P=>P(e=>e*e,'c1')+P(e=>Math.abs(e),'c2')+P(Hb,'c3'));
+G('bp1',[.01,.99],[0,4.6],'BCE vs p  (y=1 solid, y=0 dashed)',P=>P(p=>-Math.log(p),'c1')+P(p=>-Math.log(1-p),'c2'));
+(()=>{const y=[3,5,2,7,4],st=p=>{const e=y.map((v,i)=>v-p[i]),S=e.reduce((a,b)=>a+b*b,0);return[e.join(', '),f(S),f(S/5),f(e.reduce((a,b)=>a+Math.abs(b),0)/5),f(e.reduce((a,b)=>a+Hb(b),0)/5)]};
+$('n1').innerHTML=T(['Case','Errors y − ŷ','SSE','MSE','MAE','Huber (δ=1)'],[['A: normal',[2.5,5.5,2,6,4.5]],['B: last prediction = 10',[2.5,5.5,2,6,10]]].map(([n,p])=>({d:[n,...st(p)]})))})();
+(()=>{const D=[[1,.9],[0,.2],[1,.6],[0,.05],[1,.3]],l=D.map(([y,p])=>-Math.log(y?p:1-p)),S=l.reduce((a,b)=>a+b);
+$('n2').innerHTML=T(['Email','Actual y','p(y=1)','Loss'],D.map((d,i)=>({d:['E'+(i+1),d[0],d[1],f(l[i])]})).concat([{d:['Sum','','',f(S)]}]))+`<p class="res">Mean Binary Cross-Entropy (BCE) = ${f(S)} / 5 = ${f(S/5)} (well below 0.693 random guessing, though E5 at p = 0.30 contributes the largest single error).</p>`;
+const C=[['Cat',[.7,.2,.1],0],['Dog',[.1,.8,.1],1],['Horse',[.1,.2,.7],2],['Dog',[.3,.4,.3],1],['Cat',[.6,.25,.15],0]],c=C.map(r=>-Math.log(r[1][r[2]])),S2=c.reduce((a,b)=>a+b);
+$('n3').innerHTML=T(['Image','Actual','Softmax (cat, dog, horse)','Correct-class p','Loss = −ln p'],C.map((r,i)=>({d:['I'+(i+1),r[0],r[1].join(', '),r[1][r[2]],f(c[i])]})).concat([{d:['Sum','','','',f(S2)]}]))+`<p class="res">Mean Categorical Cross-Entropy (CCE) = ${f(S2)} / 5 = ${f(S2/5)} (I4 has the lowest confidence p = 0.40 and therefore drives the largest gradient update).</p>`;
+const z=[1.2,.3,-.5],e=z.map(Math.exp),Z=e.reduce((a,b)=>a+b),p=e.map(v=>v/Z);
+$('n4').innerHTML=T(['Class','Score z','Softmax p','Target y','Gradient p − y'],p.map((v,i)=>({d:[i+1,z[i],f(v),i?0:1,f(v-(i?0:1))]})))+`<p>Loss $=-\\ln ${f(p[0])}=${f(-Math.log(p[0]))}$.</p>`;
+$('q3').innerHTML=$('n4').innerHTML.replace('Loss $=-\\ln','Loss = −ln').replace(/\$/g,'');
+const q=[[.5,-.3,.2,8]];$('q1').innerHTML=T(['Metric','SSE','MSE','MAE','Huber (δ=1)'],[{d:['Values',f(q[0].reduce((a,b)=>a+b*b,0)),f(q[0].reduce((a,b)=>a+b*b,0)/4),f(q[0].reduce((a,b)=>a+Math.abs(b),0)/4),f(q[0].reduce((a,b)=>a+Hb(b),0)/4)]}]);
+const bw=-Math.log(.3),bn=-Math.log(.9),un=(bw+9*bn)/10,wt=(9*bw+9*bn)/18;
+$('q2').innerHTML=T(['Version','Computation','Mean BCE'],[{d:['Unweighted',`(${f(bw)} + 9×${f(bn)}) / 10`,f(un)]},{d:['Weighted (positive ×9)',`(9×${f(bw)} + 9×${f(bn)}) / 18`,f(wt)]}])})();
+// backprop
+const sgm=z=>1/(1+Math.exp(-z)),X0=[.5,1],TT=1,AL=.5;
+const fw=S=>{const zi=[0,1].map(j=>X0[0]*S.W[0][j]+X0[1]*S.W[1][j]+S.b[j]),z=zi.map(sgm),yi=S.v[0]*z[0]+S.v[1]*z[1]+S.b0,y=sgm(yi);return{zi,z,yi,y,L:.5*(TT-y)**2}};
+const bk=(S,r)=>{const dy=-(TT-r.y)*r.y*(1-r.y),dz=[0,1].map(j=>dy*S.v[j]*r.z[j]*(1-r.z[j]));return{dy,dz,N:{v:S.v.map((q,j)=>q-AL*dy*r.z[j]),b0:S.b0-AL*dy,W:S.W.map((row,i)=>row.map((q,j)=>q-AL*dz[j]*X0[i])),b:S.b.map((q,j)=>q-AL*dz[j])}}};
+(()=>{const S0={W:[[.15,.2],[.25,.3]],b:[.1,.1],v:[.4,.45],b0:.2},r=fw(S0),g=bk(S0,r),r2=fw(g.N),N=g.N;
+$('g1').innerHTML=`<h3>Stage 1 – Forward pass</h3><ul><li>$z_{in,1}=0.5(0.15)+1(0.25)+0.1=${f(r.zi[0])}$, $z_1=\\sigma=${f(r.z[0])}$</li><li>$z_{in,2}=0.5(0.20)+1(0.30)+0.1=${f(r.zi[1])}$, $z_2=\\sigma=${f(r.z[1])}$</li><li>$y_{in}=0.40(${f(r.z[0])})+0.45(${f(r.z[1])})+0.2=${f(r.yi)}$, $\\hat y=\\sigma=${f(r.y)}$</li></ul>`;
+$('g2').innerHTML=`<h3>Stage 2 – Loss</h3><ul><li>$L=\\tfrac12(1-${f(r.y)})^2=${f(r.L)}$</li></ul>`;
+$('g3').innerHTML=`<h3>Stage 3 – Error signals (sigmoid: $f'=f(1-f)$)</h3><ul><li>$\\delta_y=-(1-${f(r.y)})(${f(r.y)})(1-${f(r.y)})=${f(g.dy)}$</li><li>$\\delta_{z,1}=\\delta_y v_1 z_1(1-z_1)=${f(g.dz[0])}$, $\\ \\delta_{z,2}=\\delta_y v_2 z_2(1-z_2)=${f(g.dz[1])}$</li></ul>`;
+$('g4').innerHTML=`<h3>Stage 4 – Parameter updates ($\\alpha=0.5$)</h3>`+T(['Parameter group','Weight update','Bias update'],[{d:['Output neuron',`v₁ = 0.40 − 0.5(${f(g.dy)})(${f(r.z[0])}) = ${f(N.v[0])}<br>v₂ = 0.45 − 0.5(${f(g.dy)})(${f(r.z[1])}) = ${f(N.v[1])}`,`b₀ = 0.2 − 0.5(${f(g.dy)}) = ${f(N.b0)}`]},{d:['Hidden neuron 1',`w₁₁ = 0.15 − 0.5(${f(g.dz[0])})(0.5) = ${f(N.W[0][0])}<br>w₂₁ = 0.25 − 0.5(${f(g.dz[0])})(1) = ${f(N.W[1][0])}`,`b₁ = 0.1 − 0.5(${f(g.dz[0])}) = ${f(N.b[0])}`]},{d:['Hidden neuron 2',`w₁₂ = 0.20 − 0.5(${f(g.dz[1])})(0.5) = ${f(N.W[0][1])}<br>w₂₂ = 0.30 − 0.5(${f(g.dz[1])})(1) = ${f(N.W[1][1])}`,`b₂ = 0.1 − 0.5(${f(g.dz[1])}) = ${f(N.b[1])}`]}]);
+$('g5').innerHTML=`<h3>Stage 5 – Forward pass after update (physical verification)</h3><ul><li>Prediction $\\hat y$ rises from ${f(r.y)} to <b>${f(r2.y)}</b> (closer to target $y=1$), and loss $L$ drops from ${f(r.L)} to <b>${f(r2.L)}</b>, confirming the backward gradient step reduced error.</li></ul>`;
+let S=S0,ls=[r.L];for(let i=0;i<40;i++){S=bk(S,fw(S)).N;ls.push(fw(S).L)}LC('bpl',[ls],['loss L'],'iteration',ls[0]);
+let k=0;const sh=()=>{for(let i=1;i<=5;i++)$('g'+i).classList.toggle('on',i<=k);if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise()};
+$('bpn').onclick=()=>{k=Math.min(5,k+1);sh()};$('bpr').onclick=()=>{k=1;sh()};k=1;sh();window.addEventListener('load',()=>setTimeout(sh,600))})();
+// optimisers
+const OP={gd:(s,g,x,i)=>x-.1*g,mom:(s,g,x,i)=>{s.V[i]=.9*s.V[i]-.1*g;return x+s.V[i]},nag:(s,g,x,i)=>{s.V[i]=.9*s.V[i]-.1*g;return x+s.V[i]},
+ada:(s,g,x,i)=>{s.S[i]+=g*g;return x-.5*g/Math.sqrt(s.S[i]+1e-8)},rms:(s,g,x,i)=>{s.S[i]=.9*s.S[i]+.1*g*g;return x-.1*g/Math.sqrt(s.S[i]+1e-8)},
+adl:(s,g,x,i)=>{s.S[i]=.9*s.S[i]+.1*g*g;const d=-Math.sqrt(s.D[i]+1e-2)/Math.sqrt(s.S[i]+1e-2)*g;s.D[i]=.9*s.D[i]+.1*d*d;return x+d},
+adam:(s,g,x,i)=>{s.M[i]=.9*s.M[i]+.1*g;s.S[i]=.999*s.S[i]+.001*g*g;return x-.1*(s.M[i]/(1-.9**s.t))/(Math.sqrt(s.S[i]/(1-.999**s.t))+1e-8)}};
+function run(k,w0,gf,n){const s={V:[0,0],S:[0,0],D:[0,0],M:[0,0],t:0};let w=[...w0],P=[w];for(let j=0;j<n;j++){s.t++;const q=k=='nag'?w.map((x,i)=>x+.9*s.V[i]):w,g=gf(q);w=w.map((x,i)=>OP[k](s,g[i],x,i));P.push(w)}return P}
+const KS=['gd','mom','nag','ada','rms','adl','adam'],KN=['GD','Momentum','NAG','AdaGrad','RMSProp','AdaDelta','Adam'];
+(()=>{const R=KS.map(k=>run(k,[2],w=>[2*w[0]],25));
+$('n5').innerHTML=T(['Step',...KN],[0,1,2,3,4,5,8,12].map(j=>({d:[j,...R.map(P=>f(P[j][0],3))]})));
+LC('lc1',R.map(P=>P.map(w=>w[0]**2)),KN,'iteration (loss = w²)',4)})();
+(()=>{const gf=w=>[w[0],5*w[1]],R=KS.map(k=>run(k,[-4,1.5],gf,40)),W=520,H=300,mx=40,X=v=>mx+(v+5)/10*(W-mx-10),Y=v=>H-30-(v+3)/6*(H-50);
+let b=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${X(-5)}" x2="${X(5)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(-3)}" y2="${Y(3)}"/>`;
+[1,2,3,4,5].forEach(a=>{b+=`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${X(a)-X(0)}" ry="${Y(0)-Y(a/Math.sqrt(5))}" fill="none" stroke="var(--bd)"/>`});
+const dr=t=>{let s=b;R.forEach((P,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${P.slice(0,t+1).map((w,i)=>(i?'L':'M')+X(w[0]).toFixed(1)+' '+Y(w[1]).toFixed(1)).join('')}"/><circle cx="${X(P[t][0])}" cy="${Y(P[t][1])}" r="4" fill="${PAL[k]}"/>`});$('rc').innerHTML=s+'</svg>';$('rsv').textContent=t;
+$('rl').innerHTML=KN.map((n,k)=>`<b style="color:${PAL[k]}">■</b> ${n} (loss ${f(.5*(R[k][t][0]**2+5*R[k][t][1]**2),3)})`).join(' &nbsp; ')};
+let tm=null;$('rs').oninput=e=>dr(+e.target.value);$('rp').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('rp').textContent='Play';return}if(+$('rs').value>=40)$('rs').value=0;$('rp').textContent='Pause';tm=setInterval(()=>{const v=+$('rs').value+1;$('rs').value=v;dr(v);if(v>=40){clearInterval(tm);tm=null;$('rp').textContent='Play'}},150)};dr(0)})();
+// optimisation process
+const SF={bowl:(a,b)=>a*a+b*b,valley:(a,b)=>a*a+5*b*b},GR={bowl:(a,b)=>[2*a,2*b],valley:(a,b)=>[2*a,10*b]};
+let OS={p:[[-7,7]],yaw:.8,pit:1,tm:null};
+function ordraw(){const sf=SF[$('os').value],P=OS.p,S=300,X=v=>10+(v+10)/20*(S-20),Y=v=>S-10-(v+10)/20*(S-20);
+let s=`<svg viewBox="0 0 ${S} ${S}" id="osv"><rect x="${X(-10)}" y="${Y(10)}" width="${X(10)-X(-10)}" height="${Y(-10)-Y(10)}" fill="none" class="ax"/><line class="ax" x1="${X(-10)}" x2="${X(10)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(-10)}" y2="${Y(10)}"/>`;
+const bowl=$('os').value=='bowl';[10,30,60,100,160,230].forEach((c,i)=>{const a=Math.sqrt(c),b=bowl?a:Math.sqrt(c/5);s+=`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="${X(a)-X(0)}" ry="${Y(0)-Y(b)}" fill="none" stroke="${PAL[i%2?0:1]}" opacity=".45"/>`});
+const cl=P.filter(q=>Math.abs(q[0])<1e3&&Math.abs(q[1])<1e3);s+=`<path class="c1" d="${cl.map((q,i)=>(i?'L':'M')+X(Math.max(-12,Math.min(12,q[0]))).toFixed(1)+' '+Y(Math.max(-12,Math.min(12,q[1]))).toFixed(1)).join('')}"/>`+cl.map(q=>`<circle cx="${X(Math.max(-12,Math.min(12,q[0])))}" cy="${Y(Math.max(-12,Math.min(12,q[1])))}" r="3.5" fill="var(--wa)"/>`).join('')+`<text x="${S/2}" y="12" class="tt">Contour view (click to set start)</text></svg>`;
+$('o2').innerHTML=s;$('osv').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*S,py=(e.clientY-r.top)/r.height*S;OS.p=[[Math.round(((px-10)/(S-20)*20-10)*10)/10,Math.round(((S-10-py)/(S-20)*20-10)*10)/10]];ordraw()};
+const c=$('o3'),g=c.getContext('2d'),css=getComputedStyle(document.body),col=css.getPropertyValue('--ac').trim(),col2=css.getPropertyValue('--wa').trim(),mut=css.getPropertyValue('--bd').trim();g.clearRect(0,0,300,260);
+const pr=(x,y,z)=>{const a=x*Math.cos(OS.yaw)-y*Math.sin(OS.yaw),b=x*Math.sin(OS.yaw)+y*Math.cos(OS.yaw);return[150+a*7.5,150+b*Math.sin(OS.pit)*7.5-z*Math.cos(OS.pit)*7.5]},zz=(x,y)=>Math.min(sf(x,y),400)/400*14;
+g.lineWidth=1;g.strokeStyle=mut;for(let k=-10;k<=10;k+=2){g.beginPath();for(let t=-10;t<=10;t+=1){const q=pr(k,t,zz(k,t));t==-10?g.moveTo(...q):g.lineTo(...q)}g.stroke();g.beginPath();for(let t=-10;t<=10;t+=1){const q=pr(t,k,zz(t,k));t==-10?g.moveTo(...q):g.lineTo(...q)}g.stroke()}
+g.strokeStyle=col;g.lineWidth=2;g.beginPath();cl.forEach((q,i)=>{const x=Math.max(-10,Math.min(10,q[0])),y=Math.max(-10,Math.min(10,q[1])),p=pr(x,y,zz(x,y)+.2);i?g.lineTo(...p):g.moveTo(...p)});g.stroke();g.fillStyle=col2;cl.forEach(q=>{const x=Math.max(-10,Math.min(10,q[0])),y=Math.max(-10,Math.min(10,q[1])),p=pr(x,y,zz(x,y)+.2);g.beginPath();g.arc(p[0],p[1],3,0,7);g.fill()});
+const rows=P.map((q,i)=>({d:[i,f(q[0],3),f(q[1],3),f(sf(q[0],q[1]),3)]})).slice(-8);$('ot').innerHTML=T(['Step','w₁','w₂','Loss'],rows)}
+const ostep=()=>{const q=OS.p[OS.p.length-1],gr=GR[$('os').value](q[0],q[1]),a=+$('oa').value;OS.p.push([q[0]-a*gr[0],q[1]-a*gr[1]]);ordraw()};
+$('on').onclick=ostep;$('op').onclick=()=>{if(OS.p.length>1)OS.p.pop();ordraw()};$('orr').onclick=()=>{clearInterval(OS.tm);OS.tm=null;$('ol').textContent='Play';OS.p=[OS.p[0]];ordraw()};
+$('ol').onclick=()=>{if(OS.tm){clearInterval(OS.tm);OS.tm=null;$('ol').textContent='Play';return}$('ol').textContent='Pause';OS.tm=setInterval(()=>{ostep();if(OS.p.length>60){clearInterval(OS.tm);OS.tm=null;$('ol').textContent='Play'}},350)};
+$('oa').oninput=()=>{$('oav').textContent=(+$('oa').value).toFixed(2)};$('os').onchange=()=>{OS.p=[OS.p[0]];ordraw()};
+let dg=null;$('o3').onpointerdown=e=>{dg=[e.clientX,e.clientY,OS.yaw,OS.pit];e.target.setPointerCapture(e.pointerId)};$('o3').onpointermove=e=>{if(dg){OS.yaw=dg[2]+(e.clientX-dg[0])/80;OS.pit=Math.max(.3,Math.min(1.5,dg[3]+(e.clientY-dg[1])/80));ordraw()}};$('o3').onpointerup=()=>dg=null;ordraw();
+// Regularisation numerics
+(()=>{const w=[3,-.5,.1,0],a=.1,l=.1,l2=(w,n)=>w.map(x=>x*(1-2*a*l)**n),l1=(w,n)=>{let v=[...w];for(let i=0;i<n;i++)v=v.map(x=>Math.sign(x)*Math.max(Math.abs(x)-a*l,0));return v},fm=v=>'('+v.map(x=>f(x,3)).join(', ')+')';
+$('n6').innerHTML=T(['After','L2: w ← w(1 − 2αλ)','L1: w ← w − αλ·sign(w)'],[1,20,100].map(n=>({d:[n+(n==1?' step':' steps'),fm(l2(w,n)),fm(l1(w,n))]})))})();
+(()=>{const E=e=>.1+1.45*Math.exp(-e/12),V=e=>.25+1.3*Math.exp(-e/10)+.00035*e*e;let be=0;for(let e=0;e<=50;e++)if(V(e)<V(be))be=e;
+const W=520,H=270,m=36,X=e=>m+e/50*(W-m-10),Y=v=>H-m-(v-.1)/1.5*(H-m-14);let t=0,tm=null;
+const dr=()=>{const p=+$('epv').value,st=be+p;let s=`<svg viewBox="0 0 ${W} ${H}"><rect x="${X(0)}" y="14" width="${X(be)-X(0)}" height="${H-m-14}" fill="var(--hl)"/><rect x="${X(be)}" y="14" width="${X(50)-X(be)}" height="${H-m-14}" fill="var(--bad)" opacity=".6"/><text x="${X(be/2)}" y="30" class="tt">underfitting</text><text x="${X(be+(50-be)/2)}" y="30" class="tt">overfitting</text><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+const pa=(F,c)=>{let d='';for(let e=0;e<=t;e++)d+=(e?'L':'M')+X(e).toFixed(1)+' '+Y(F(e)).toFixed(1);return`<path class="ln" stroke="${c}" d="${d}"/>`};
+s+=pa(E,'#be123c')+pa(V,'#4338ca');if(t>=be)s+=`<line x1="${X(be)}" x2="${X(be)}" y1="14" y2="${H-m}" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X(be)}" y="${H-m+14}" class="tt">best epoch ${be}</text>`;if(t>=st)s+=`<line x1="${X(st)}" x2="${X(st)}" y1="14" y2="${H-m}" stroke="var(--wa)" stroke-width="2"/><text x="${X(st)}" y="${H-m+26}" class="tt">stop ${st}</text>`;
+$('ec').innerHTML=s+`<text x="${W/2}" y="${H-2}" class="tt">epochs</text></svg>`;$('epl').textContent=p;
+$('et').innerHTML=`<b style="color:#be123c">■</b> training loss &nbsp; <b style="color:#4338ca">■</b> validation loss &nbsp; Epoch ${t}: train ${f(E(t),3)}, validation ${f(V(t),3)}. `+(t>=st?`Validation loss has not beaten epoch ${be} for ${p} epochs: <b>stop and restore the epoch-${be} weights</b> (validation ${f(V(be),3)}).`:t>=be?`Validation loss is rising; counting patience (${t-be}/${p}).`:'Both losses are still falling.')};
+$('ep').onclick=()=>{if(tm){clearInterval(tm);tm=null;$('ep').textContent='Play';return}if(t>=50)t=0;$('ep').textContent='Pause';tm=setInterval(()=>{t++;dr();if(t>=50){clearInterval(tm);tm=null;$('ep').textContent='Play'}},120)};
+$('er').onclick=()=>{clearInterval(tm);tm=null;$('ep').textContent='Play';t=0;dr()};$('epv').oninput=dr;dr()})();
+(()=>{const h=[2,0,3,.5],p=.25,k=1-p,dr=m=>{$('dd').innerHTML='<p>'+h.map((v,i)=>`<span class="chip${m[i]?'':' off'}">${f(m[i]?v/k:0,3)}</span>`).join('')+'</p>'};
+const av=()=>{const s=[0,0,0,0];for(let n=0;n<10000;n++)h.forEach((v,i)=>{if(Math.random()<k)s[i]+=v/k});return s.map(x=>f(x/10000,2)).join(', ')};
+const go=()=>{const m=h.map(()=>Math.random()<k?1:0);dr(m);$('dd').insertAdjacentHTML('beforeend',`<p class="note">Greyed values were dropped. Average of the scaled outputs over 10,000 masks: (${av()}) – close to the original (2, 0, 3, 0.5), confirming expected signal energy is preserved for inference.</p>`)};
+$('dm').onclick=go;dr([1,1,0,1])})();
+(()=>{const z=[2,4,6,8],mu=5,sd=Math.sqrt(5),zh=z.map(v=>(v-mu)/(sd+1e-5)),y=zh.map(v=>2*v+1);
+$('n7').innerHTML=T(['z','z − μ','ẑ = (z − μ)/(SD + ε)','y = 2ẑ + 1'],z.map((v,i)=>({d:[v,v-mu,f(zh[i],3),f(y[i],3)]})))+`<p><b>Physical interpretation:</b> Raw pre-activations have $\\mu=5$ and $SD=\\sqrt5\\approx${f(sd,3)}$. Standardisation centres them at mean $0$ with unit spread ($SD=1$), and the learnable affine transform ($\\gamma=2, \\beta=1$) rescales them to mean $1$ and $SD=2$ so downstream activations operate in their optimal non-saturated zone.</p>`})();
+(()=>{const r=[];let x=1,y=0,x2=1,y2=.01;const rows=[];for(let n=0;n<=40;n++){if(n%10==0)rows.push({d:[n,f(x,3),f(y,3),f(x2,3),f(y2,3)]});x*=.8;x2*=.8;y2*=1.2}
+$('n8').innerHTML=T(['Step','x (y₀=0)','y','x (y₀=0.01)','y'],rows)})();
+$('n9').innerHTML=T(['Layers n','Sigmoid, best case 0.25ⁿ','Exploding 1.5ⁿ'],[1,2,3,4,5,6,8,10].map(n=>({d:[n,(.25**n).toExponential(2),f(1.5**n,2)]})));
+</script></body></html>
