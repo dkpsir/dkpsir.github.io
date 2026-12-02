@@ -1,10 +1,138 @@
-<nav>
+<style>
+.common-nav {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  z-index: 200;
+}
+
+.common-nav > a,
+.nav-dd-btn {
+  color: #fff;
+  background: transparent;
+  border: none;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  font-family: inherit;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.common-nav > a:hover,
+.common-nav > a:focus-visible,
+.nav-dd:hover > .nav-dd-btn,
+.nav-dd:focus-within > .nav-dd-btn,
+.nav-dd.open > .nav-dd-btn {
+  background: #ffd166;
+  color: #062a63;
+  text-decoration: none;
+}
+
+.nav-dd {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-dd-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 230px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 22px rgba(6, 42, 99, 0.22);
+  border: 1px solid #d5e0ea;
+  padding: 6px;
+  z-index: 300;
+}
+
+.nav-dd:hover .nav-dd-menu,
+.nav-dd:focus-within .nav-dd-menu,
+.nav-dd.open .nav-dd-menu {
+  display: block;
+}
+
+.nav-dd-menu a {
+  display: block;
+  color: #0b3d91;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-dd-menu a:hover,
+.nav-dd-menu a:focus-visible {
+  background: #0f6ab4;
+  color: #ffffff;
+}
+
+.nav-caret {
+  font-size: 11px;
+  line-height: 1;
+}
+</style>
+
+<nav class="common-nav" aria-label="Primary navigation">
   <a href="/index.html">Home</a>
-  <a href="/deeplearning/index.html">Deep Learning</a>
-  <a href="/python/index.html">Python Programming</a>
+
+  <div class="nav-dd">
+    <button type="button" class="nav-dd-btn" aria-expanded="false">
+      Courses <span class="nav-caret">▾</span>
+    </button>
+    <div class="nav-dd-menu">
+      <a href="/mos/index.html">Mechanics of Solids</a>
+      <a href="/deeplearning/index.html">Deep Learning</a>
+      <a href="/python/index.html">Python Programming</a>
+    </div>
+  </div>
+
   <a href="/projects/index.html">Projects</a>
-  <a href="/mos/index.html">Mechanics of Solids</a>
-  <a href="/gate/index.html">GATE Previous Questions</a>
-   <a href="/ese/index.html">ESE Previous Questions</a>
+
+  <div class="nav-dd">
+    <button type="button" class="nav-dd-btn" aria-expanded="false">
+      Competitive Exams <span class="nav-caret">▾</span>
+    </button>
+    <div class="nav-dd-menu">
+      <a href="/gate/index.html">GATE Previous Questions</a>
+      <a href="/ese/index.html">ESE Previous Questions</a>
+    </div>
+  </div>
+
   <a href="/contact/contact.html">Contact</a>
 </nav>
+
+<script>
+(function () {
+  if (window.__commonNavInit) return;
+  window.__commonNavInit = true;
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".nav-dd-btn");
+    const insideDd = e.target.closest(".nav-dd");
+
+    document.querySelectorAll(".nav-dd").forEach(function (dd) {
+      if (btn && dd.contains(btn)) {
+        const isOpen = dd.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      } else if (!insideDd) {
+        dd.classList.remove("open");
+        const b = dd.querySelector(".nav-dd-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+})();
+</script>
