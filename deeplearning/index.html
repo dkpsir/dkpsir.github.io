@@ -101,6 +101,10 @@ font-size:15.5px;
 /* Unit-wise Learning Materials Section */
 .units-section{
 margin-top:28px;
+background:white;
+border-radius:12px;
+padding:25px 28px;
+box-shadow:0 5px 15px rgba(0,0,0,.12);
 }
 
 .units-section > h2{
@@ -109,50 +113,62 @@ margin-top:0;
 margin-bottom:18px;
 }
 
-.units-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-gap:20px;
+.table-wrap{
+width:100%;
+overflow-x:auto;
 }
 
-.unit-card{
-background:white;
-border-radius:10px;
-padding:22px;
-box-shadow:0 5px 15px rgba(0,0,0,.1);
-border-top:4px solid #0066cc;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
+.materials-table{
+width:100%;
+border-collapse:collapse;
+font-size:15.5px;
 }
 
-.unit-card h3{
+.materials-table th,
+.materials-table td{
+border:1px solid #d5e0ea;
+padding:14px 16px;
+text-align:left;
+vertical-align:middle;
+}
+
+.materials-table thead th{
+background:#003366;
+color:#ffffff;
+font-weight:700;
+}
+
+.materials-table tbody tr:nth-child(even){
+background:#f8fbff;
+}
+
+.materials-table tbody tr:hover{
+background:#eef5fc;
+}
+
+.materials-table td.unit-col{
+font-weight:700;
 color:#003366;
-margin:0 0 8px;
-font-size:19px;
 }
 
-.unit-card ul{
-margin:0;
-padding-left:18px;
-color:#333;
-line-height:1.6;
-font-size:15px;
+.materials-table td.action-col{
+text-align:center;
+white-space:nowrap;
 }
 
-.button{
+.click-link{
 display:inline-block;
-margin-top:16px;
-padding:10px 20px;
+padding:7px 14px;
 background:#0066cc;
-color:white;
+color:#ffffff;
 text-decoration:none;
 border-radius:6px;
-font-weight:bold;
-align-self:flex-start;
+font-weight:600;
+font-size:14px;
+transition:background-color 0.2s ease;
 }
 
-.button:hover{
+.click-link:hover{
 background:#004999;
 }
 
@@ -215,68 +231,43 @@ This Deep Learning course builds a structured foundation from single-neuron logi
 <section id="unit-wise-materials" class="units-section">
     <h2>Learning Material</h2>
 
-    <div class="units-grid">
-
-        <div class="unit-card">
-            <div>
-                <h3>Unit I – Basics of Neural Networks</h3>
-                <ul>
-                    <li>Biological &amp; Artificial Neurons</li>
-                    <li>McCulloch–Pitts &amp; Perceptron</li>
-                    <li>MLP &amp; Activation Functions</li>
-                </ul>
-            </div>
-            <a href="Units/index_unit1.html" class="button">Open Unit 1</a>
-        </div>
-
-        <div class="unit-card">
-            <div>
-                <h3>Unit II – Better Training of Neural Networks</h3>
-                <ul>
-                    <li>Loss Functions &amp; Backpropagation</li>
-                    <li>Gradient Descent &amp; Optimisers</li>
-                    <li>Regularisation, Dropout &amp; BatchNorm</li>
-                </ul>
-            </div>
-            <a href="Units/index_unit2.html" class="button">Open Unit 2</a>
-        </div>
-
-        <div class="unit-card">
-            <div>
-                <h3>Unit III – Convolutional Neural Networks</h3>
-                <ul>
-                    <li>Convolution, Kernels &amp; Pooling</li>
-                    <li>AlexNet, VGG16, GoogLeNet, ResNet &amp; U-Net</li>
-                    <li>Object Detection (YOLO)</li>
-                </ul>
-            </div>
-            <a href="Units/index_unit3.html" class="button">Open Unit 3</a>
-        </div>
-
-        <div class="unit-card">
-            <div>
-                <h3>Unit IV – Recurrent Neural Networks</h3>
-                <ul>
-                    <li>Sequential Data &amp; Basic RNN</li>
-                    <li>LSTM &amp; GRU Networks</li>
-                    <li>Bidirectional RNN</li>
-                </ul>
-            </div>
-            <a href="Units/index_unit4.html" class="button">Open Unit 4</a>
-        </div>
-
-        <div class="unit-card">
-            <div>
-                <h3>Unit V – Recent Trends in Deep Learning</h3>
-                <ul>
-                    <li>Autoencoders &amp; Transformers</li>
-                    <li>Attention, Energy-Based &amp; Boltzmann Models</li>
-                    <li>Recent Deep Learning Applications</li>
-                </ul>
-            </div>
-            <a href="Units/index_unit5.html" class="button">Open Unit 5</a>
-        </div>
-
+    <div class="table-wrap">
+        <table class="materials-table">
+            <thead>
+                <tr>
+                    <th>Unit</th>
+                    <th>SRGEC (R23)</th>
+                    <th>Infographics (Detailed)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="unit-col">Unit 1 – Basics of Neural Networks</td>
+                    <td class="action-col"><a href="Units/index_unit1.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="Infographics/bnn.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 2 – Better Training of Neural Networks</td>
+                    <td class="action-col"><a href="Units/index_unit2.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="Infographics/btnn.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 3 – Convolutional Neural Networks</td>
+                    <td class="action-col"><a href="Units/index_unit3.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="Infographics/cnn.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 4 – Recurrent Neural Networks</td>
+                    <td class="action-col"><a href="Units/index_unit4.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="Infographics/rnn.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 5 – Recent Trends in Deep Learning</td>
+                    <td class="action-col"><a href="Units/index_unit5.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="Infographics/rtdl.html" class="click-link">Click Here</a></td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
@@ -300,7 +291,7 @@ This Deep Learning course builds a structured foundation from single-neuron logi
         })
         .catch(() => {
             document.getElementById('nav-placeholder').innerHTML =
-                '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+                '<nav class="common-nav"><a href="/index.html">H
         });
 </script>
 
