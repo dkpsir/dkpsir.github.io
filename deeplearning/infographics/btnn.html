@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f7a">
+<title>Better Training of Neural Networks | Upeed Gurukul</title>
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+/* Reading progress */
+#progress-container{position:sticky;top:0;left:0;width:100%;height:5px;background:#d9dfe7;z-index:900}
+#progress-bar{width:0%;height:100%;background:#d21f1f;transition:width 0.15s linear}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:5px;align-self:flex-start;height:calc(100vh - 5px);overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}
+.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}
+.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h2:first-of-type{margin-top:1.2em}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}
+main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}
+.box>:last-child{margin-bottom:0}
+
+figure{margin:1em 0 1.8em;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+
+.sc{overflow-x:auto}
+table.opt-table, table.gd-table{width:100%;border-collapse:collapse;font:clamp(12px,1.5vw,14px)/1.45 system-ui,sans-serif;margin:.8em 0;background:var(--card)}
+table.opt-table th, table.opt-table td, table.gd-table th, table.gd-table td{border:1px solid var(--bd);padding:8px 10px;text-align:left;vertical-align:middle}
+table.opt-table th, table.gd-table th{background:var(--th);color:#fff;text-align:center}
+table.opt-table tr:nth-child(even) td, table.gd-table tr:nth-child(even) td{background:var(--zb)}
+.yes{color:#0f766e;font-weight:700;text-align:center}
+.no{color:#d21f1f;font-weight:700;text-align:center}
+
+.num-area{margin:12px 0}
+.num-btn{display:inline-block;margin:6px 6px 4px 0;padding:9px 16px;background:var(--ac);color:#fff;text-decoration:none;border-radius:6px;font:700 14px system-ui,sans-serif;cursor:pointer;border:0}
+.num-btn:hover{filter:brightness(1.08)}
+
+.gd-demo,.loss-animation{margin:24px 0 30px;padding:18px;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.gd-demo h3,.loss-animation h3{margin-top:0;text-align:center}
+.gd-demo-row{display:flex;gap:14px;align-items:stretch}
+.gd-plot{flex:1;min-width:0;height:360px}
+.gd-table-container{flex:0 0 230px;max-height:360px;overflow-y:auto}
+.gd-controls{text-align:center;margin:12px 0 0}
+.gd-controls button{padding:8px 14px;margin:4px;border:0;border-radius:6px;background:var(--ac);color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer}
+.gd-controls button:hover{filter:brightness(1.08)}
+
+.loss-canvas{display:block;width:100%;max-width:820px;height:auto;margin:14px auto 8px;border:1px solid var(--bd);border-radius:6px;background:#fff}
+.loss-legend{text-align:center;font:700 14px system-ui,sans-serif;margin:8px 0 2px}
+.loss-legend .training{color:#d32f2f;margin-right:22px}
+.loss-legend .testing{color:#1565c0}
+
+/* Common portal footer */
+.ug-page-footer{width:100%;background:#0d3f87;color:#fff;text-align:center;padding:18px 15px;font-family:"Nunito Sans",Arial,sans-serif;font-size:14px;line-height:1.6}
+.ug-page-footer .developer{font-weight:700}
+.ug-page-footer .copyright{margin-left:18px}
+
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){
+  .workspace{display:block}
+  .unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}
+  main{padding:16px 16px 60px}
+  .gd-demo-row{flex-direction:column}
+  .gd-table-container{flex:none;width:100%;max-height:240px}
+}
+@media(max-width:480px){
+  .ug-page-footer{font-size:12px;padding:15px 10px}
+  .ug-page-footer .developer,.ug-page-footer .copyright{display:block;margin:2px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<!-- Common Upeed Gurukul header/navigation -->
+<div id="common-header"></div>
+
+<!-- Reading progress -->
+<div id="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit II infographics sections">
+    <b>Deep Learning · Unit II (Infographics)</b>
+    <a href="#s2-1">2.1 Training Process</a>
+    <a href="#s2-2">2.2 Loss Functions</a>
+    <a href="#s2-3">2.3 Optimization</a>
+    <a href="#s2-4">2.4 Gradient Descent</a>
+    <a href="#s2-5">2.5 AdaGrad</a>
+    <a href="#s2-6">2.6 RMSProp</a>
+    <a href="#s2-7">2.7 AdaDelta</a>
+    <a href="#s2-8">2.8 NAG</a>
+    <a href="#s2-9">2.9 Adam</a>
+    <a href="#s2-10">2.10 Regularisation</a>
+    <a href="#s2-11">2.11 Batch Normalisation</a>
+    <a href="#s2-12">2.12 Saddle Point Problem</a>
+    <a href="#s2-13">2.13 Greedy Layer Wise</a>
+    <a href="#s2-14">2.14 Back Propagation</a>
+</nav>
+
+<main>
+    <h1 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Better Training of Neural Networks – Detailed Infographics</h1>
+    <ul>
+        <li>Detailed visual infographics, interactive demonstrations, and numerical tools covering training dynamics, loss functions, optimizers, regularisation, normalisation, and backpropagation for Unit II.</li>
+        <li>Use the left navigation bar to jump directly to any topic or optimizer section.</li>
+    </ul>
+
+    <h2 id="s2-1">2.1 Neural Network Training Process</h2>
+    <figure>
+        <img src="images/unit2_image1a.webp" alt="Neural Network Training Process">
+        <figcaption>Fig 2.1a – Neural Network Training Process.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit2_image1b.webp" alt="Neural Network Training Process">
+        <figcaption>Fig 2.1b – Iterative Training Workflow.</figcaption>
+    </figure>
+
+    <h2 id="s2-2">2.2 Loss Functions</h2>
+    <figure>
+        <img src="images/unit2_image1.webp" alt="Loss Functions">
+        <figcaption>Fig 2.2 – Loss Functions.</figcaption>
+    </figure>
+
+    <div class="loss-animation">
+        <h3>Training Loss and Testing Loss During Training</h3>
+        <p><b>Training loss</b> is the error calculated using the training data. It generally decreases as the neural network learns from the training examples.</p>
+        <p><b>Testing loss</b> is the error calculated using data that was not used for training. It shows how well the trained model generalizes to unseen data.</p>
+        <p>As the <b>number of epochs increases</b>, both losses generally decrease at first. After a certain point, training loss may continue to decrease while testing loss starts to increase. This indicates <b>overfitting</b>.</p>
+        <canvas id="lossCurveCanvas" class="loss-canvas" width="900" height="550"></canvas>
+        <div class="loss-legend">
+            <span class="training">● Training Loss</span>
+            <span class="testing">● Testing Loss</span>
+        </div>
+    </div>
+
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('Loss_Function_Regression_Numerical.html')">🧮 Numerical _ Loss Functions for Regression</button>
+        <button type="button" class="num-btn" onclick="openNumerical('Categorical_Cross_Entropy_Numerical.html')">🧮 Numerical _ Loss Functions for Classification</button>
+    </div>
+
+    <h2 id="s2-3">2.3 Optimization</h2>
+    <p>
+        Optimization is the process of finding the best values of <b>weights</b> and <b>biases</b> that minimize the <b>loss function</b> during neural network training.
+        The objective is to reduce the prediction error and improve the model's prediction accuracy.
+    </p>
+    <ul>
+        <li>Training begins with randomly initialized weights and biases.</li>
+        <li>The optimizer updates the weights and biases to reduce the loss.</li>
+        <li>The process is repeated until the loss reaches a minimum or converges.</li>
+        <li>Lower loss indicates better prediction accuracy.</li>
+        <li>Optimization enables neural networks to learn efficiently.</li>
+    </ul>
+
+    <figure>
+        <img src="images/unit2_image2.webp" alt="Optimization Visualization">
+        <figcaption>Fig 2.3 – Optimization Visualization.</figcaption>
+    </figure>
+
+    <div class="gd-demo">
+        <h3>Gradient Descent Demonstration</h3>
+        <div class="gd-demo-row">
+            <div id="gd-plot3d" class="gd-plot"></div>
+            <div id="gd-plot2d" class="gd-plot"></div>
+            <div class="gd-table-container">
+                <table class="gd-table">
+                    <thead>
+                        <tr>
+                            <th>Epoch</th>
+                            <th>x</th>
+                            <th>y</th>
+                            <th>Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody id="gd-tb"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="gd-controls">
+            <button type="button" onclick="gdPrevStep()">Previous</button>
+            <button type="button" onclick="gdNextStep()">Next Iteration</button>
+            <button type="button" onclick="gdResetDemo()">Reset</button>
+        </div>
+    </div>
+
+    <div class="box eq">
+        <h3 style="margin-top:0">Key Observations</h3>
+        <ul>
+            <li>The <b>3D Loss Surface</b> represents the loss function.</li>
+            <li>The <b>arrows</b> indicate the optimization path.</li>
+            <li>The <b>lowest point</b> represents the minimum loss.</li>
+            <li>The <b>Contour Plot</b> provides the top view of the optimization process.</li>
+            <li>The optimizer continuously updates the parameters to move towards the minimum loss.</li>
+        </ul>
+    </div>
+
+    <h3>Classification of Optimization Techniques</h3>
+    <div class="sc">
+        <table class="opt-table">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Algorithms</th>
+                    <th>Learning Rate Behavior</th>
+                    <th>Direction Improvement</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Fixed Learning Rate Methods</b></td>
+                    <td>2.4 Gradient Descent</td>
+                    <td>Single constant α</td>
+                    <td class="no">❌ No</td>
+                    <td>Same step size for all parameters</td>
+                </tr>
+                <tr>
+                    <td><b>Adaptive Learning Rate Methods</b></td>
+                    <td>AdaGrad<br>RMSProp<br>AdaDelta</td>
+                    <td>Adaptive α</td>
+                    <td class="no">❌ No</td>
+                    <td>Learning rate adjusts automatically</td>
+                </tr>
+                <tr>
+                    <td><b>Momentum-Based Methods</b></td>
+                    <td>Nesterov Accelerated Gradient (NAG)</td>
+                    <td>Single α (global)</td>
+                    <td class="yes">✅ Yes</td>
+                    <td>Faster and smoother convergence</td>
+                </tr>
+                <tr>
+                    <td><b>Adaptive + Momentum Methods</b></td>
+                    <td>Adam</td>
+                    <td>Adaptive α</td>
+                    <td class="yes">✅ Yes</td>
+                    <td>Combines adaptivity and momentum</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="box">
+        <h3 style="margin-top:0">Key Observations on Optimizers</h3>
+        <ul>
+            <li><b>Gradient Descent</b> uses a fixed learning rate.</li>
+            <li><b>AdaGrad</b>, <b>RMSProp</b> and <b>AdaDelta</b> automatically adjust the learning rate.</li>
+            <li><b>Nesterov Accelerated Gradient (NAG)</b> improves the search direction using momentum.</li>
+            <li><b>Adam</b> combines adaptive learning rate with momentum for faster and stable convergence.</li>
+            <li>Adaptive optimization methods generally converge faster than fixed learning rate methods.</li>
+        </ul>
+    </div>
+
+    <h2 id="s2-4">2.4 Gradient Descent</h2>
+    <figure>
+        <img src="images/unit2_image3.webp" alt="Gradient Descent">
+        <figcaption>Fig 2.4 – Gradient Descent.</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('01_Gradient_Descent_Numerical.html')">🧮 Numerical _ Gradient Descent</button>
+        <button type="button" class="num-btn" onclick="openNumerical('Three_Types_Gradient_Descent_Numerical.html')">🧮 Numerical _ Three Types of Gradient Descent</button>
+    </div>
+
+    <h2 id="s2-5">2.5 Adaptive Gradient (AdaGrad)</h2>
+    <figure>
+        <img src="images/unit2_image4.webp" alt="Adaptive Gradient(ADAGRAD)">
+        <figcaption>Fig 2.5 – Adaptive Gradient (AdaGrad).</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('02_AdaGrad_Numerical.html')">🧮 Numerical _ AdaGrad_Numerical</button>
+    </div>
+
+    <h2 id="s2-6">2.6 Root Mean Square Propagation (RMSProp)</h2>
+    <figure>
+        <img src="images/unit2_image5.webp" alt="Root Mean Square Propagation(RMS Prop)">
+        <figcaption>Fig 2.6 – Root Mean Square Propagation (RMSProp).</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('03_RMSProp_Numerical.html')">🧮 Numerical _ RMSProp_Numerical</button>
+    </div>
+
+    <h2 id="s2-7">2.7 Adaptive Delta (AdaDelta)</h2>
+    <figure>
+        <img src="images/unit2_image6.webp" alt="Adaptive Delta(Adadelta)">
+        <figcaption>Fig 2.7 – Adaptive Delta (AdaDelta).</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('04_AdaDelta_Numerical.html')">🧮 Numerical _ AdaDelta_Numerical</button>
+    </div>
+
+    <h2 id="s2-8">2.8 Nesterov Accelerated Gradient (NAG)</h2>
+    <figure>
+        <img src="images/unit2_image7.webp" alt="Nesterov Accelarated Gradient(NAG)">
+        <figcaption>Fig 2.8 – Nesterov Accelerated Gradient (NAG).</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('NAG_Numerical_Problem.html')">🧮 Numerical _ NAG</button>
+    </div>
+
+    <h2 id="s2-9">2.9 Adaptive Moment Estimation (Adam)</h2>
+    <figure>
+        <img src="images/unit2_image8.webp" alt="Adaptive Moment Estimatin(ADAM)">
+        <figcaption>Fig 2.9 – Adaptive Moment Estimation (Adam).</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('05_Adam_Numerical.html')">🧮 Numerical _ Adam_Numerical</button>
+    </div>
+
+    <h2 id="s2-10">2.10 Regularisation Techniques</h2>
+    <figure>
+        <img src="images/unit2_image9.webp" alt="Regularisation Techniques">
+        <figcaption>Fig 2.10a – Regularisation Techniques.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit2_image10.webp" alt="Regularisation Techniques">
+        <figcaption>Fig 2.10b – L1 and L2 Regularisation.</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('Regularisation_L1_L2_ElasticNet.html')">🧮 Numerical _ Regularisation_L1_L2_ElasticNet</button>
+    </div>
+    <figure>
+        <img src="images/unit2_image11.webp" alt="Regularisation Techniques">
+        <figcaption>Fig 2.10c – ElasticNet and Weight Decay.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit2_image12.webp" alt="Regularisation Techniques">
+        <figcaption>Fig 2.10d – Dropout Regularisation.</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('Dropout_Complete_Numerical.html')">🧮 Numerical _ Dropout_Complete</button>
+    </div>
+
+    <h2 id="s2-11">2.11 Batch Normalisation</h2>
+    <figure>
+        <img src="images/unit2_image13.webp" alt="Batch Normalisation">
+        <figcaption>Fig 2.11 – Batch Normalisation.</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('Batch_Normalisation_Complete_Numerical.html')">🧮 Numerical _ Batch_Normalisation</button>
+    </div>
+
+    <h2 id="s2-12">2.12 Saddle Point Problem</h2>
+    <figure>
+        <img src="images/unit2_image14.webp" alt="Saddle Point Problem">
+        <figcaption>Fig 2.12 – Saddle Point Problem.</figcaption>
+    </figure>
+
+    <h2 id="s2-13">2.13 Greedy Layer Wise Technique</h2>
+    <figure>
+        <img src="images/unit2_image15.webp" alt="Greedy Layer Wise Technique">
+        <figcaption>Fig 2.13 – Greedy Layer Wise Technique.</figcaption>
+    </figure>
+
+    <h2 id="s2-14">2.14 Back Propagation</h2>
+    <figure>
+        <img src="images/unit2_image16.webp" alt="Back Propagation">
+        <figcaption>Fig 2.14a – Back Propagation.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit2_image17.webp" alt="Back Propagation">
+        <figcaption>Fig 2.14b – Back Propagation Computations.</figcaption>
+    </figure>
+    <div class="num-area">
+        <button type="button" class="num-btn" onclick="openNumerical('Backpropagation_2Hidden_1Output_Numerical.html')">🧮 Numerical _ Backpropagation_2Hidden_1Output</button>
+        <button type="button" class="num-btn" onclick="openNumerical('Backpropagation_TwoHiddenLayers_Numerical.html')">🧮 Numerical _ Backpropagation_TwoHiddenLayers</button>
+        <button type="button" class="num-btn" onclick="openNumerical('Backpropagation_3Hidden_2Output_Numerical.html')">🧮 Numerical _ Backpropagation_3Hidden_2Output</button>
+    </div>
+</main>
+</div>
+
+<!-- Common portal footer -->
+<footer class="ug-page-footer">
+    <span class="developer">Developed by D.KIRAN PRASAD</span>
+    <span class="copyright">| &nbsp;© Upeed Gurukul 2026</span>
+</footer>
+
+<!-- Common header loader -->
+<script src="../../common/header.js?v=3"></script>
+
+<script>
+// Load dynamic navbar from root folder if placeholder is present
+(function () {
+    const navPlaceholder = document.getElementById('nav-placeholder');
+    if (navPlaceholder) {
+        fetch('/navbar.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Navbar fetch failed');
+                return response.text();
+            })
+            .then(data => {
+                navPlaceholder.innerHTML = data;
+            })
+            .catch(() => {
+                navPlaceholder.innerHTML =
+                    '<nav><a href="/index.html">Home</a></nav>';
+            });
+    }
+})();
+
+function updateReadingProgress() {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("progress-bar").style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
+window.addEventListener("load", updateReadingProgress);
+
+function openNumerical(fileName){
+    const w = 1000, h = 750;
+    const left = Math.max(0, (screen.width - w) / 2);
+    const top = Math.max(0, (screen.height - h) / 2);
+    window.open(
+        fileName,
+        "numericalWindow",
+        "width="+w+",height="+h+",left="+left+",top="+top+
+        ",resizable=yes,scrollbars=yes"
+    );
+}
+</script>
+
+<script>
+const gdPath=[[0.9,0.8],[0.75,0.67],[0.60,0.54],[0.48,0.42],[0.38,0.33],[0.30,0.26],[0.23,0.20],[0.17,0.15],[0.12,0.10],[0.08,0.07],[0.05,0.04],[0.03,0.02],[0.01,0.01],[0,0]];
+let gdStep=0,gdCamera=null,gdX=[],gdY=[],gdZ=[];
+for(let i=-1;i<=1.001;i+=0.05){
+ let zr=[],xr=[],yr=[];
+ for(let j=-1;j<=1.001;j+=0.05){xr.push(j);yr.push(i);zr.push(i*i+j*j);}
+ gdX.push(xr);gdY.push(yr);gdZ.push(zr);
+}
+function gdUpdateTable(){
+ let tb=document.getElementById("gd-tb");
+ if(!tb) return;
+ tb.innerHTML="";
+ for(let i=0;i<=gdStep;i++){
+  let X=gdPath[i][0],Y=gdPath[i][1];
+  tb.innerHTML+=`<tr><td>${i+1}</td><td>${X.toFixed(2)}</td><td>${Y.toFixed(2)}</td><td>${(X*X+Y*Y).toFixed(4)}</td></tr>`;
+ }
+}
+function gdDraw3D(){
+ if(typeof Plotly === "undefined" || !document.getElementById("gd-plot3d")) return;
+ let px=[],py=[],pz=[];
+ for(let i=0;i<=gdStep;i++){px.push(gdPath[i][0]);py.push(gdPath[i][1]);pz.push(gdPath[i][0]**2+gdPath[i][1]**2+0.02);}
+ let data=[
+ {type:'surface',x:gdX,y:gdY,z:gdZ,colorscale:'Jet',showscale:false},
+ {type:'scatter3d',mode:'lines+markers',x:px,y:py,z:pz,line:{color:'blue',width:8},marker:{color:'red',size:5}}
+ ];
+ let layout={margin:{l:0,r:0,b:0,t:0},scene:{xaxis:{title:'x'},yaxis:{title:'y'},zaxis:{title:'Loss'}}};
+ if(gdCamera)layout.scene.camera=gdCamera;
+ Plotly.react("gd-plot3d",data,layout,{displayModeBar:true});
+}
+function gdDraw2D(){
+ if(typeof Plotly === "undefined" || !document.getElementById("gd-plot2d")) return;
+ let px=[],py=[];
+ for(let i=0;i<=gdStep;i++){px.push(gdPath[i][0]);py.push(gdPath[i][1]);}
+ let contour={z:gdZ,x:gdX[0],y:gdY.map(r=>r[0]),type:'contour',colorscale:'Greys',contours:{coloring:'lines'},showscale:false};
+ let trail={type:'scatter',mode:'lines+markers',x:px,y:py,line:{color:'blue',width:3},marker:{color:'red',size:8}};
+ Plotly.react("gd-plot2d",[contour,trail],{margin:{l:50,r:20,b:50,t:20},xaxis:{title:'x',range:[-1,1]},yaxis:{title:'y',range:[-1,1],scaleanchor:'x'}},{displayModeBar:false});
+}
+function gdRedraw(){gdDraw3D();gdDraw2D();gdUpdateTable();}
+function gdNextStep(){if(gdStep<gdPath.length-1){gdStep++;gdRedraw();}}
+function gdPrevStep(){if(gdStep>0){gdStep--;gdRedraw();}}
+function gdResetDemo(){gdStep=0;gdRedraw();}
+window.addEventListener("load",function(){
+ if(typeof Plotly !== "undefined" && document.getElementById("gd-plot3d")){
+  Plotly.newPlot("gd-plot3d",[],{}).then(g=>{
+   g.on('plotly_relayout',e=>{if(e["scene.camera"])gdCamera=e["scene.camera"];});
+   gdRedraw();
+  });
+ }
+});
+</script>
+
+<script>
+/* ---------- Training vs Testing Loss Animation ---------- */
+(function(){
+const canvas=document.getElementById("lossCurveCanvas");
+if(!canvas) return;
+
+const ctx=canvas.getContext("2d");
+
+const L=85,R=850,T=45,B=490;
+const N=100,MAX=10;
+
+let trainingLoss=[];
+let testingLoss=[];
+
+for(let e=0;e<N;e++){
+    let train=8.6*Math.exp(-0.045*e)+0.20;
+    trainingLoss.push(train);
+
+    let test=9.6*Math.exp(-0.055*e)+0.95;
+    if(e>55){
+        test+=0.0035*Math.pow(e-55,2);
+    }
+    testingLoss.push(test);
+}
+
+let optimalEpoch=0;
+for(let i=1;i<N;i++){
+    if(testingLoss[i]<testingLoss[optimalEpoch]){
+        optimalEpoch=i;
+    }
+}
+
+function xPos(epoch){
+    return L+(R-L)*(epoch/(N-1));
+}
+
+function yPos(value){
+    return B-(B-T)*(value/MAX);
+}
+
+function drawAxes(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.strokeStyle="#111";
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+    ctx.moveTo(L,T);
+    ctx.lineTo(L,B);
+    ctx.lineTo(R,B);
+    ctx.stroke();
+
+    ctx.fillStyle="#000";
+    ctx.font="20px Times New Roman";
+
+    ctx.fillText("Epochs",445,530);
+
+    ctx.save();
+    ctx.translate(25,295);
+    ctx.rotate(-Math.PI/2);
+    ctx.fillText("Loss",0,0);
+    ctx.restore();
+
+    ctx.lineWidth=1;
+    ctx.strokeStyle="#dddddd";
+
+    for(let i=1;i<=5;i++){
+        let y=B-(B-T)*i/5;
+        ctx.beginPath();
+        ctx.moveTo(L,y);
+        ctx.lineTo(R,y);
+        ctx.stroke();
+    }
+
+    for(let i=1;i<=5;i++){
+        let x=L+(R-L)*i/5;
+        ctx.beginPath();
+        ctx.moveTo(x,T);
+        ctx.lineTo(x,B);
+        ctx.stroke();
+    }
+}
+
+function drawCurve(data,color,visibleEpoch){
+    ctx.strokeStyle=color;
+    ctx.lineWidth=4;
+    ctx.beginPath();
+
+    for(let i=0;i<visibleEpoch;i++){
+        let x=xPos(i);
+        let y=yPos(data[i]);
+
+        if(i===0) ctx.moveTo(x,y);
+        else ctx.lineTo(x,y);
+    }
+
+    ctx.stroke();
+}
+
+function drawOptimalLine(){
+    let x=xPos(optimalEpoch);
+
+    ctx.strokeStyle="#555";
+    ctx.lineWidth=2;
+    ctx.setLineDash([9,7]);
+
+    ctx.beginPath();
+    ctx.moveTo(x,T+70);
+    ctx.lineTo(x,B);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle="#000";
+    ctx.font="bold 17px Arial";
+    ctx.textAlign="center";
+
+    ctx.fillText("Optimal",x,T+25);
+    ctx.fillText("training",x,T+47);
+    ctx.fillText("point",x,T+69);
+
+    ctx.textAlign="left";
+}
+
+function drawCurveLabels(){
+    ctx.font="bold 17px Arial";
+
+    ctx.fillStyle="#1565C0";
+    let tx=xPos(84);
+    let ty=yPos(testingLoss[84]);
+
+    ctx.save();
+    ctx.translate(tx-5,ty-12);
+    ctx.rotate(-0.25);
+    ctx.fillText("Testing loss",0,0);
+    ctx.restore();
+
+    ctx.fillStyle="#D32F2F";
+    let rx=xPos(72);
+    let ry=yPos(trainingLoss[72]);
+    ctx.fillText("Training loss",rx,ry-12);
+}
+
+let visibleEpoch=1;
+
+function animateLoss(){
+    drawAxes();
+
+    drawCurve(testingLoss,"#1565C0",visibleEpoch);
+    drawCurve(trainingLoss,"#D32F2F",visibleEpoch);
+
+    if(visibleEpoch>optimalEpoch+8){
+        drawOptimalLine();
+        drawCurveLabels();
+    }
+
+    if(visibleEpoch<N){
+        visibleEpoch++;
+        setTimeout(function(){
+            requestAnimationFrame(animateLoss);
+        },45);
+    }
+}
+
+animateLoss();
+})();
+</script>
+
+</body>
+</html>
+```[cite: 8, 12, 13]
+
+Would you like `cnn.html` next?
