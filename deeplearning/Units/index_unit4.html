@@ -1,439 +1,439 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Unit 4 - Deep Learning</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f7a">
+<title>Deep Learning – Unit IV | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
 <style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
 
-body{
-    margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#f4f7fc;
-    color:#333;
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+/* Reading progress */
+#progress-container{position:sticky;top:0;left:0;width:100%;height:5px;background:#d9dfe7;z-index:900}
+#progress-bar{width:0%;height:100%;background:#d21f1f;transition:width 0.15s linear}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:5px;align-self:flex-start;height:calc(100vh - 5px);overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+
+/* Common portal footer */
+.ug-page-footer{width:100%;background:#0d3f87;color:#fff;text-align:center;padding:18px 15px;font-family:"Nunito Sans",Arial,sans-serif;font-size:14px;line-height:1.6}
+.ug-page-footer .developer{font-weight:700}
+.ug-page-footer .copyright{margin-left:18px}
+@media(max-width:480px){
+  .ug-page-footer{font-size:12px;padding:15px 10px}
+  .ug-page-footer .developer,.ug-page-footer .copyright{display:block;margin:2px 0}
 }
-
-header{
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
-header h1{
-    margin:0;
-    font-size:38px;
-}
-
-header p{
-    margin-top:8px;
-    font-size:20px;
-}
-
-.container{
-    width:92%;
-    max-width:1200px;
-    margin:30px auto;
-}
-
-.card{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.12);
-}
-
-/* ---------- Topic Heading ---------- */
-
-.topic-heading{
-
-    color:#cc0000;
-    font-size:34px;
-    font-weight:bold;
-    text-align:left;
-    margin-top:40px;
-    margin-bottom:20px;
-    border-left:8px solid #cc0000;
-    padding-left:15px;
-
-}
-
-
-
-/* ================= Fixed Navigation Bar ================= */
-
-.top-navbar{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100px;
-
-    background:#003366;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:0 25px;
-
-    box-sizing:border-box;
-
-    z-index:9999;
-
-    box-shadow:0 3px 10px rgba(0,0,0,0.25);
-
-}
-
-.nav-left{
-
-    flex:1;
-
-}
-
-.nav-center{
-
-    flex:2;
-
-    text-align:center;
-
-    font-size:28px;
-
-    font-weight:bold;
-
-}
-
-.nav-right{
-
-    flex:1;
-
-    text-align:right;
-
-}
-
-.top-navbar a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-}
-
-.top-navbar a:hover{
-
-    color:#ffcc00;
-
-}
-
-/* Leave space for the fixed bar */
-
-body{
-
-    padding-top:104px;
-
-}
-/* ---------- Image ---------- */
-
-.image{
-
-    text-align:center;
-    margin-bottom:50px;
-
-}
-
-.image img{
-
-    width:100%;
-    max-width:1100px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-.two-column{
-
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-    margin-bottom:30px;
-
-}
-
-.left-column{
-
-    flex:2;
-
-}
-
-.right-column{
-
-    flex:1;
-    text-align:center;
-
-}
-
-.right-column img{
-
-    width:100%;
-    max-width:380px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-h3{
-
-    color:#003366;
-    font-size:26px;
-    margin-top:25px;
-
-}
-
-p,li{
-
-    font-size:20px;
-    line-height:1.8;
-
-}
-
-.formula-box{
-
-    background:#f8f9fa;
-    border-left:6px solid #0066cc;
-    padding:15px 20px;
-    margin:20px 0;
-    font-size:24px;
-    font-family:"Cambria Math","Times New Roman",serif;
-
-}
-
-hr{
-
-    margin:35px 0;
-
-}
-
-/* ---------- Buttons ---------- */
-
-.buttons{
-
-    text-align:center;
-    margin-top:30px;
-
-}
-
-.btn{
-
-    display:inline-block;
-    text-decoration:none;
-    background:#0066cc;
-    color:white;
-    padding:12px 22px;
-    margin:8px;
-    border-radius:6px;
-    font-weight:bold;
-
-}
-
-.btn:hover{
-
-    background:#004c99;
-
-}
-
-footer{
-
-    margin-top:40px;
-    background:#003366;
-    color:white;
-    text-align:center;
-    padding:18px;
-
-}
-/* ================= Reading Progress Bar ================= */
-
-#progress-container{
-
-    position:fixed;
-
-    top:100px;          /* Same as navbar height */
-
-    left:0;
-
-    width:100%;
-
-    height:6px;
-
-    background:#d0d0d0;
-
-    z-index:9999;
-
-}
-
-#progress-bar{
-
-    width:0%;
-
-    height:100%;
-
-    background:#d32f2f;;     /* Bright Red */
-
-    transition:width 0.15s linear;
-
-}
-</style>
-
-</head>
-
-<body>
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<!-- Reading progress -->
 <div id="progress-container">
-
     <div id="progress-bar"></div>
-
-</div>
-<div class="top-navbar">
-
-    <div class="nav-left">
-        <a href="../index.html">Deep Learning Home</a>
-    </div>
-
-    <div class="nav-center">
-        UNIT 4 : Recurrent Neural Networks
-    </div>
-
-    <div class="nav-right">
-        <a href="index_learning_material.html">Learning Material Home ➜</a>
 </div>
 
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit IV sections"><b>Deep Learning · Unit IV</b><a href="#s1">1 Sequential data</a><a href="#s2">2 Recurrent neural network</a><a href="#s3">3 Types of RNN</a><a href="#s4">4 Vanishing and exploding gradients</a><a href="#s5">5 Backpropagation through time</a><a href="#s6">6 LSTM</a><a href="#s7">7 GRU</a><a href="#s8">8 RNN vs LSTM vs GRU</a><a href="#s9">9 Bidirectional RNN</a><a href="#s10">10 Seq2seq and attention</a><a href="#s11">11 Applications and challenges</a><a href="#s12">12 Application problems</a><a href="#s13">13 Quick revision</a></nav>
+<main>
+<h1 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit IV: Recurrent Neural Networks</h1>
+<ul><li>Covers sequence data, RNN architectures and variants, vanishing and exploding gradients, BPTT, LSTM, GRU, bidirectional RNNs, and an introduction to sequence-to-sequence models and attention.</li><li>Every number in the worked examples is computed live by the page; open any <b>Solution</b> block to inspect the steps, and use the interactive controls to test different parameter values.</li><li>Section 12 provides application problems with full step-by-step solutions.</li></ul>
+
+<h2 id="s1">1. Sequential data</h2>
+<ul><li>In sequence data, the arrangement and position of elements are crucial to meaning, and each element depends on those that come before and after it.</li><li><b>Temporal order:</b> Observations arrive in order over time (such as daily stock prices or sensor readings).</li><li><b>Contextual dependency:</b> A word’s meaning depends on its surrounding context.</li><li><b>Variable length:</b> Sentences, audio recordings, and time series vary in length.</li></ul>
+<h3>Why ordinary networks (ANN) fail</h3>
+<ul><li>Standard feed-forward networks expect a fixed-size input, ignore element ordering, and maintain no memory of earlier inputs, making them unsuitable when order and context matter.</li></ul>
+<div class="sc"><table><tr><th>Architecture</th><th>Core idea</th></tr><tr><td>RNN</td><td>Recurrent connections pass hidden state from one time step to the next, acting as working memory.</td></tr><tr><td>LSTM</td><td>Three gates (forget, input, output) and a separate cell state regulate long-term dependencies.</td></tr><tr><td>GRU</td><td>A streamlined, faster gated unit using two gates (update and reset) without a separate cell state.</td></tr><tr><td>Transformer</td><td>Attention processes the entire sequence in parallel and weighs relevant positions directly (introduced in Section 10).</td></tr></table></div>
+
+<h2 id="s2">2. Recurrent neural network (RNN)</h2>
+<ul><li>An RNN is designed for sequential data such as text, speech, and time series. Its feedback loop lets information persist across steps, unlike a feed-forward network that processes each input independently.</li><li>The <b>hidden state</b> acts as memory, summarising earlier inputs to inform the current prediction.</li><li>The <b>same weights</b> are shared across every time step, enabling the network to process sequences of arbitrary length and generalise across positions in time.</li></ul>
+<div class="sc"><table><tr><th>Symbol</th><th>Meaning</th><th>Symbol</th><th>Meaning</th></tr><tr><td>$x_t$</td><td>Input at time $t$</td><td>$W$</td><td>Input-to-hidden weight matrix (often denoted $W_{xh}$)</td></tr><tr><td>$h_t$</td><td>Hidden state (memory) at time $t$</td><td>$U$</td><td>Hidden-to-hidden recurrent weight matrix (often denoted $W_{hh}$)</td></tr><tr><td>$y_t$</td><td>Output prediction at time $t$</td><td>$V$</td><td>Hidden-to-output weight matrix (often denoted $W_{hy}$)</td></tr></table></div>
+<div class="box eq"><p>$h_t=\phi(Wx_t+Uh_{t-1}+b_h),\qquad y_t=g(Vh_t+b_y)$</p><p>$\phi$ is typically $\tanh$; $g$ is softmax for classification (or identity for regression). The initial state is usually set to $h_0=0$.</p></div>
+<figure><img src="images/rnn_folded_unfolded.webp" alt="Folded and unfolded RNN"><figcaption>Fig 1 – Folded (left) and unfolded (right) RNN.</figcaption></figure>
+<ul><li><b>Folded:</b> One recurrent cell with a self-loop on $h_t$. <b>Unfolded:</b> The same cell unrolled across time steps, passing $h_t$ forward from step $t$ to $t+1$.</li><li><b>Key features:</b> Internal memory, step-by-step sequential processing, contextual awareness, and dynamic state updates as new inputs arrive.</li></ul>
+<h3>Input representation and loss</h3>
+<ul><li><b>Inputs:</b> Words or characters are encoded as one-hot vectors (a single $1$ at the token index) or as dense learned <b>embeddings</b>.</li><li><b>Output &amp; loss:</b> Softmax over the vocabulary (or target classes), trained with cross-entropy summed across steps: $L=\sum_{t=1}^{T}L_t$, where $L_t=-\ln p_t(\text{correct})$.</li><li><b>Perplexity</b> $=e^{\text{mean loss}}$ measures the effective branching factor—how many equally likely choices the model is uncertain between on average.</li></ul>
+<h3>Applications</h3>
+<ul><li>Machine translation, speech recognition, sentiment analysis, named entity recognition (NER), and time-series forecasting.</li></ul>
+<h3>Example 1 – Forward pass over three steps</h3>
+<ul><li>2-D input and hidden state: $W=\begin{bmatrix}0.5&0.1\\-0.3&0.8\end{bmatrix}$, $U=\begin{bmatrix}0.2&-0.4\\0.6&0.1\end{bmatrix}$, $b_h=(0,0.1)$, $V=\begin{bmatrix}1&-1\\-0.5&0.5\end{bmatrix}$, $b_y=0$, inputs $(1,0),(0,1),(1,1)$, and $h_0=0$.</li></ul>
+<details open><summary>Solution</summary><div id="r1"></div><ul><li>Many-to-one (such as sentiment classification): use only $y_3$, produced after reading the full sequence. Many-to-many (such as token tagging): use $y_1,y_2,y_3$.</li></ul></details>
+<h3>Example 2 – Next-character prediction on “hello”</h3>
+<ul><li>Vocabulary (h, e, l, o) represented as one-hot inputs, 2 hidden units, and synthetic untrained weights for demonstration. Input sequence “hell”, target sequence “ello”.</li></ul>
+<details open><summary>Solution</summary><div id="r2"></div></details>
+<h3>Example 3 – Why order matters</h3>
+<ul><li>Scalar RNN $h_t=\tanh(wx_t+uh_{t-1})$ with $w=1$ and $u=0.5$. Let “good” $=+1$ and “not” $=-1$. A bag-of-words ANN sees the same sum $0$ for both word orders.</li></ul>
+<details open><summary>Solution</summary><div id="r3"></div></details>
+<h3>Example 4 – Turning a time series into training data</h3>
+<ul><li>Daily temperatures $10,12,13,15,16,18$. Use a sliding window of 3 steps to predict the next value; normalise with min–max scaling $x'=(x-10)/8$, then run one forward pass with $w=0.8$, $u=0.5$, $v=1.2$ and compute MSE.</li></ul>
+<details open><summary>Solution</summary><div id="r4"></div></details>
+<h3>Example 5 – Variable length: padding and masking</h3>
+<ul><li>A batch of three sentences of lengths 5, 3, and 4 is padded to length 5 with a <code>PAD</code> token; a binary mask ($1$ = real token, $0$ = padding) ensures the loss ignores padded positions.</li></ul>
+<div class="sc"><table><tr><th>Sentence</th><th>Tokens</th><th>Mask</th></tr><tr><td>1</td><td>w w w w w</td><td>1 1 1 1 1</td></tr><tr><td>2</td><td>w w w PAD PAD</td><td>1 1 1 0 0</td></tr><tr><td>3</td><td>w w w w PAD</td><td>1 1 1 1 0</td></tr></table></div>
+<ul><li>All 15 positions are processed in tensor form, but only 12 are real tokens; masking prevents the 3 padded positions from corrupting the loss and gradients.</li></ul>
+<h3>Interactive: unfold an RNN</h3>
+<ul><li>Scalar RNN $h_t=\tanh(wx_t+uh_{t-1}+b)$. Adjust the weights and observe how earlier inputs persist or fade in the hidden state.</li></ul>
+<div class="box eq" id="ux"></div>
+
+<h2 id="s3">3. Types of RNN</h2>
+<h3>1. Many-to-one</h3>
+<ul><li>The entire sequence is read before producing a single output from the final hidden state; used when one label summarises the whole sequence.</li><li>Examples: sentiment analysis, email spam detection.</li></ul>
+<figure><img src="images/rnn_many_to_one.webp" alt="Many-to-one RNN"><figcaption>Fig 2 – Many-to-one.</figcaption></figure>
+<h3>2. One-to-many</h3>
+<ul><li>A single input generates a sequence of outputs, with each generated token fed back as the next input. Examples: image captioning, music generation from a starting note.</li></ul>
+<figure><img src="images/rnn_one_to_many.webp" alt="One-to-many RNN"><figcaption>Fig 3 – One-to-many.</figcaption></figure>
+<h3>3. Many-to-many, same length</h3>
+<ul><li>Produces an output at every time step, where $y_t$ depends on $x_t$ and the recurrent state $h_{t-1}$. Examples: part-of-speech (POS) tagging, named entity recognition (NER).</li></ul>
+<figure><img src="images/rnn_many_to_many_same.webp" alt="Many-to-many RNN, same length"><figcaption>Fig 4 – Many-to-many (same length).</figcaption></figure>
+<h3>4. Many-to-many, different length (encoder–decoder)</h3>
+<ul><li>An encoder reads the variable-length input sequence into a context representation, and a decoder generates an output sequence of potentially different length. Examples: machine translation (English → French), text summarisation.</li></ul>
+<figure><img src="images/rnn_encoder_decoder.webp" alt="Encoder-decoder RNN"><figcaption>Fig 5 – Encoder–decoder.</figcaption></figure>
+<div class="sc"><table><tr><th>Task</th><th>Type</th><th>Output</th></tr><tr><td>Sentiment of a review</td><td>Many-to-one</td><td>1 label</td></tr><tr><td>Image captioning</td><td>One-to-many</td><td>Word sequence</td></tr><tr><td>POS tagging</td><td>Many-to-many (same)</td><td>1 tag per word</td></tr><tr><td>Translation</td><td>Many-to-many (different)</td><td>Sentence of different length</td></tr><tr><td>Video classification</td><td>Many-to-one</td><td>1 label</td></tr></table></div>
+
+<h2 id="s4">4. Vanishing and exploding gradients</h2>
+<ul><li>During BPTT, gradients are multiplied repeatedly across time steps: $\dfrac{\partial h_t}{\partial h_{t-k}}=\prod_{j=t-k+1}^{t}\mathrm{diag}\big(\phi'(a_j)\big)\,U$, where $a_j=Wx_j+Uh_{j-1}+b_h$.</li><li>For $\tanh$, $\phi'(a_j)=1-\tanh^2(a_j)\le 1$ (reaching $1$ at $a_j=0$ and approaching $0$ when saturated). When the repeated factors have magnitude below $1$, gradients decay exponentially (<b>vanishing</b>); when above $1$, they grow exponentially (<b>exploding</b>).</li></ul>
+<figure><img src="images/rnn_gradient_sketch.webp" alt="Exploding and vanishing gradient sketch"><figcaption>Fig 6 – Gradient magnitude across layers or time steps.</figcaption></figure>
+<h3>Vanishing gradient</h3>
+<ul><li>Early time steps receive almost no gradient signal, so a plain RNN learns short-term patterns while forgetting distant context; it struggles with long-range dependencies, such as when a word depends on context much earlier in a sentence.</li><li>This limitation motivated gated architectures such as LSTM and GRU to preserve long-range information.</li></ul>
+<h3>Exploding gradient</h3>
+<ul><li>Large recurrent weights cause gradients to grow exponentially, leading to oversized weight updates, unstable oscillations, divergence, and <code>NaN</code> losses.</li><li><b>Gradient clipping</b> rescales the gradient vector whenever its norm exceeds a threshold $\tau$: if $\lVert g\rVert>\tau$, set $g\leftarrow g\,\dfrac{\tau}{\lVert g\rVert}$. This preserves the update direction while bounding its step size.</li></ul>
+<h3>Numerical: gradient factor $(\,|U|\,\phi')^k$</h3>
+<div id="v1"></div>
+<ul><li>With $|U|\phi'=0.5$, the gradient signal from 20 steps back shrinks to roughly one-millionth of its strength; with $1.5$, it grows more than 3,300-fold. Sustaining long-range memory requires an effective factor close to $1$, which the LSTM cell state provides.</li></ul>
+<h3>Example 6 – Gradient clipping</h3>
+<ul><li>Given gradient $g=(30,-40)$ and threshold $\tau=5$: $\lVert g\rVert=\sqrt{900+1600}=50>5$, so $g\leftarrow g\cdot(5/50)=(3,-4)$, which has norm exactly $5$. A smaller gradient $(1,2)$ (norm $2.24\le 5$) remains unchanged.</li></ul>
+<h3>Interactive: gradient flow</h3>
+<div class="box eq" id="gx"></div><div class="lc" id="gout"></div><p class="note">Blue: scalar recurrence factor $U^k$ (with $\phi'=1$, capped at 10 for display). Green: the same factor clipped at threshold 5 when “clip” = 1.</p>
+
+<h2 id="s5">5. Backpropagation through time (BPTT)</h2>
+<ul><li>BPTT trains an RNN by unfolding it across time and propagating error gradients backward through all steps. Because weights are shared across time, each parameter’s total gradient is the <b>sum</b> of its gradients over every time step.</li><li><b>Forward:</b> $a_t=Wx_t+Uh_{t-1}+b_h$, $h_t=\phi(a_t)$, $y_t=g(Vh_t+b_y)$, $L=\sum_{t=1}^{T}L_t$.</li><li><b>Backward:</b> $\dfrac{\partial L}{\partial h_t}=\dfrac{\partial L_t}{\partial h_t}+U^{\top}\delta_{t+1}$, where $\delta_t=\dfrac{\partial L}{\partial a_t}=\dfrac{\partial L}{\partial h_t}\odot\phi'(a_t)$. In a many-to-one task where loss is computed only at the final step $T$, $\dfrac{\partial L_t}{\partial h_t}=0$ for all $t&lt;T$.</li></ul>
+<div class="sc"><table><tr><th>Parameter</th><th>Gradient</th><th>Update ($\eta$ = learning rate)</th></tr>
+<tr><td>$V$</td><td>$\dfrac{\partial L}{\partial V}=\sum_t\dfrac{\partial L_t}{\partial y_t}\,h_t^{\top}$</td><td>$V\leftarrow V-\eta\,\dfrac{\partial L}{\partial V}$</td></tr>
+<tr><td>$b_y$</td><td>$\dfrac{\partial L}{\partial b_y}=\sum_t\dfrac{\partial L_t}{\partial y_t}$</td><td>$b_y\leftarrow b_y-\eta\,\dfrac{\partial L}{\partial b_y}$</td></tr>
+<tr><td>$W$</td><td>$\dfrac{\partial L}{\partial W}=\sum_t\delta_t\,x_t^{\top}$</td><td>$W\leftarrow W-\eta\,\dfrac{\partial L}{\partial W}$</td></tr>
+<tr><td>$U$</td><td>$\dfrac{\partial L}{\partial U}=\sum_t\delta_t\,h_{t-1}^{\top}$</td><td>$U\leftarrow U-\eta\,\dfrac{\partial L}{\partial U}$</td></tr>
+<tr><td>$b_h$</td><td>$\dfrac{\partial L}{\partial b_h}=\sum_t\delta_t$</td><td>$b_h\leftarrow b_h-\eta\,\dfrac{\partial L}{\partial b_h}$</td></tr></table></div>
+<ul><li><b>Truncated BPTT:</b> For very long sequences, backpropagation is restricted to a fixed window of the last $k$ steps (e.g., $k=100$) to reduce memory usage and computation per update.</li></ul>
+<h3>Example 7 – BPTT by hand</h3>
+<ul><li>Scalar many-to-one RNN: $h_t=\tanh(wx_t+uh_{t-1})$, $\hat y=vh_3$, $L=\tfrac12(\hat y-t)^2$, with $x=(1,0.5,-1)$, $w=0.6$, $u=0.4$, $v=1.5$, target $t=0.8$, $h_0=0$, and $\eta=0.1$.</li></ul>
+<details open><summary>Solution</summary><div id="b1"></div></details>
+
+<h2 id="s6">6. Long short-term memory (LSTM)</h2>
+<ul><li>In “Deep learning is the subject which explains many concepts, and it is very interesting”, the pronoun “it” refers back to “Deep learning” many words earlier. A plain RNN can lose such long-range links due to vanishing gradients.</li><li>An LSTM introduces a dedicated <b>cell state</b> $C_t$ for long-term memory, regulated by three sigmoid gates (values in $(0,1)$): the <b>forget</b>, <b>input</b>, and <b>output</b> gates.</li></ul>
+<svg viewBox="0 0 520 120" style="max-width:520px;width:100%;display:block;margin:8px auto" role="img" aria-label="RNN has one working memory; LSTM adds a long-term cell state"><rect x="30" y="35" width="90" height="50" rx="8" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/><text x="75" y="65" class="tt" style="font-size:13px">RNN</text><text x="75" y="105" class="tt">working memory only</text><rect x="290" y="35" width="90" height="50" rx="8" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/><text x="335" y="65" class="tt" style="font-size:13px">LSTM</text><path d="M290 30 H380" stroke="var(--ac2)" stroke-width="3" fill="none"/><text x="335" y="20" class="tt">long-term cell state C</text><text x="335" y="105" class="tt">C + working memory h</text></svg>
+<div class="box eq"><p>$f_t=\sigma(W_fx_t+U_fh_{t-1}+b_f)$ (forget) $\quad i_t=\sigma(W_ix_t+U_ih_{t-1}+b_i)$ (input)</p><p>$\tilde C_t=\tanh(W_cx_t+U_ch_{t-1}+b_c)$ (candidate) $\quad o_t=\sigma(W_ox_t+U_oh_{t-1}+b_o)$ (output)</p><p>$C_t=f_t\odot C_{t-1}+i_t\odot\tilde C_t,\qquad h_t=o_t\odot\tanh(C_t)$</p></div>
+<div class="sc"><table><tr><th>Component</th><th>Role</th><th>Range</th></tr><tr><td>Forget gate $f_t$</td><td>Controls how much of $C_{t-1}$ is retained ($0$ = forget, $1$ = keep)</td><td>$(0, 1)$</td></tr><tr><td>Input gate $i_t$ &amp; candidate $\tilde C_t$</td><td>Controls how much new candidate information is written to memory</td><td>$(0, 1)$ and $(-1, 1)$</td></tr><tr><td>Cell state $C_t$</td><td>Long-term memory highway updated additively</td><td>Unbounded</td></tr><tr><td>Output gate $o_t$</td><td>Controls how much of $\tanh(C_t)$ is exposed as hidden state $h_t$</td><td>$(0, 1)$</td></tr></table></div>
+<ul><li><b>Step by step:</b> Given $x_t$, $h_{t-1}$, and $C_{t-1}$: (1) the forget gate filters $C_{t-1}$; (2) the input gate scales the candidate $\tilde C_t$; (3) both combine additively into $C_t$; (4) the output gate filters $\tanh(C_t)$ to produce $h_t$.</li></ul>
+<div class="grid"><figure><img src="images/lstm_block.webp" alt="LSTM block"><figcaption>Fig 7 – LSTM block.</figcaption></figure><figure><img src="images/lstm_gates.webp" alt="LSTM gates"><figcaption>Fig 8 – Forget, input and output gates.</figcaption></figure></div>
+<div class="box"><p><b>Why it mitigates vanishing gradients:</b> Because the cell state updates additively, $\dfrac{\partial C_t}{\partial C_{t-1}}=f_t$ (plus indirect gate terms). Across $k$ steps, the direct gradient path multiplies $f_t$ values rather than repeated weight matrices and saturating $\tanh'$ derivatives—so when $f_t \approx 1$, gradients flow cleanly over long spans. Initialising the forget-gate bias $b_f$ to $1$ helps preserve memory early in training.</p></div>
+<ul><li><b>Advantages:</b> Captures long-term dependencies effectively; well suited to language modelling, speech recognition, and time series. <b>Disadvantages:</b> Higher parameter count and compute cost, slower training, and greater tuning requirements.</li></ul>
+<h3>Example 8 – Two LSTM steps</h3>
+<ul><li>Scalar weights $(W,U,b)$: forget $(0.6,0.4,0.5)$, input $(0.7,0.3,0)$, candidate $(0.8,0.2,0)$, output $(0.5,0.4,0.1)$, with $h_0=0.5$, $C_0=0.3$, $x_1=1$, and $x_2=-0.5$.</li></ul>
+<details open><summary>Solution</summary><div id="l1"></div></details>
+<h3>Example 9 – How long does the memory last?</h3>
+<ul><li>When no new information is written ($i_t=0$), the cell state decays as $C_k=f^kC_0$:</li></ul>
+<div id="l2"></div>
+<ul><li>A forget gate of $0.99$ retains $82\%$ of the signal after 20 steps, whereas $0.5$ erases it almost completely. Training teaches the network when to hold and when to clear its memory.</li></ul>
+<h3>Interactive: LSTM gate explorer</h3>
+<ul><li>Uses the weights from Example 8. Move the sliders for $x_t$, $h_{t-1}$, and $C_{t-1}$ to see how each gate responds.</li></ul>
+<div class="box eq" id="lx"></div>
+
+<h2 id="s7">7. Gated recurrent unit (GRU)</h2>
+<ul><li>A streamlined gated unit with two gates—the <b>reset</b> gate $r_t$ and the <b>update</b> gate $z_t$—and <b>no separate cell state</b>, reducing parameter count and training time.</li></ul>
+<div class="box eq"><p>$r_t=\sigma(W_rx_t+U_rh_{t-1}+b_r)$ (reset) $\quad z_t=\sigma(W_zx_t+U_zh_{t-1}+b_z)$ (update)</p><p>$\tilde h_t=\tanh\big(Wx_t+U(r_t\odot h_{t-1})+b\big),\qquad h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t$</p></div>
+<ul><li><b>Reset gate $r_t$:</b> Controls how much of the previous state $h_{t-1}$ is used when computing the candidate state $\tilde h_t$. <b>Update gate $z_t$:</b> Balances keeping the old state ($1-z_t$) versus adopting the new candidate ($z_t$); note that some references swap the positions of $z_t$ and $1-z_t$.</li><li>When $z_t\approx 0$, the previous hidden state is copied forward unchanged, preserving long-range information similarly to $f_t\approx 1$ in an LSTM.</li><li><b>Advantages:</b> Simpler architecture, faster training, fewer parameters, and strong performance. <b>Disadvantages:</b> Slightly less expressive than LSTM because a single state vector serves both short- and long-term roles.</li></ul>
+<h3>Example 10 – One GRU step</h3>
+<ul><li>Scalar weights $(W,U)$: reset $(0.5,0.4)$, update $(0.6,0.3)$, candidate $(0.8,0.5)$, biases $0$, with $h_0=0.5$ and $x_1=1$.</li></ul>
+<details open><summary>Solution</summary><div id="g1"></div></details>
+<h3>Interactive: GRU explorer</h3>
+<div class="box eq" id="gr"></div>
+
+<h2 id="s8">8. RNN vs LSTM vs GRU</h2>
+<div class="sc"><table><tr><th>Aspect</th><th>RNN</th><th>LSTM</th><th>GRU</th></tr>
+<tr><td>Full form</td><td>Recurrent Neural Network</td><td>Long Short-Term Memory</td><td>Gated Recurrent Unit</td></tr>
+<tr><td>Memory</td><td>Short-term</td><td>Long-term (separate cell state)</td><td>Moderate (single hidden state)</td></tr>
+<tr><td>Gates</td><td>None</td><td>3 (forget, input, output)</td><td>2 (reset, update)</td></tr>
+<tr><td>Complexity</td><td>Simple</td><td>High</td><td>Moderate</td></tr>
+<tr><td>Training speed</td><td>Fast</td><td>Slowest</td><td>Faster than LSTM</td></tr>
+<tr><td>Vanishing gradient</td><td>Major issue</td><td>Strongly mitigated</td><td>Mitigated</td></tr>
+<tr><td>Parameters</td><td>Fewest ($1\times$)</td><td>Most ($4\times$)</td><td>Intermediate ($3\times$)</td></tr>
+<tr><td>Performance</td><td>Weak on long sequences</td><td>Very strong on long dependencies</td><td>Strong, often comparable to LSTM</td></tr>
+<tr><td>Typical usage</td><td>Short, simple sequences</td><td>Complex, long-range tasks</td><td>Efficient sequence modelling</td></tr></table></div>
+<h3>Parameter counts</h3>
+<ul><li>For $n_x$ inputs and $n_h$ hidden units (assuming one bias vector per gate/layer): a plain RNN has $n_h(n_x+n_h)+n_h$ parameters; a GRU has $3\times$ that (three gate/candidate blocks); an LSTM has $4\times$ that (four gate/candidate blocks). A bidirectional layer doubles the count, and in stacked layers the input size to layer $\ell&gt;1$ is the output width of layer $\ell-1$. (Note: frameworks like PyTorch store two separate bias vectors per gate, adding an extra $n_h$ per block.)</li></ul>
+<h3>Example 11 – $n_x=100$, $n_h=128$</h3>
+<details open><summary>Solution</summary><div id="p1"></div></details>
+<div class="box eq"><div class="ctl">$n_x$ <input id="pnx" type="number" value="100"> $n_h$ <input id="pnh" type="number" value="128"> layers <input id="pnl" type="number" value="1" min="1"> <label><input id="pnb" type="checkbox"> bidirectional</label></div><div id="p2"></div></div>
+<h3>Interactive: memory race</h3>
+<ul><li>How strongly does the <b>first</b> input still influence step $t$? Plain RNN: $(|U|\cdot 0.8)^t$ (assuming an average derivative $\phi'=0.8$). LSTM: $f^t$ along the direct cell-state path.</li></ul>
+<div class="box eq" id="mx"></div><div class="lc" id="mout"></div>
+
+<h2 id="s9">9. Bidirectional RNN</h2>
+<ul><li>Reads a sequence in both directions so every position combines past and future context. In “He works at Apple”, “Apple” could refer to a fruit or a technology company; reading forward (He → works → at → Apple) and backward (Apple → at → works → He) resolves the ambiguity using surrounding words.</li><li>Two independent RNNs process the sequence: one left-to-right ($\overrightarrow h_t$) and one right-to-left ($\overleftarrow h_t$).</li></ul>
+<div class="box eq"><p>$\overrightarrow h_t=\phi(\overrightarrow Wx_t+\overrightarrow U\,\overrightarrow h_{t-1}+\overrightarrow b),\qquad\overleftarrow h_t=\phi(\overleftarrow Wx_t+\overleftarrow U\,\overleftarrow h_{t+1}+\overleftarrow b)$</p><p>$h_t=[\overrightarrow h_t;\overleftarrow h_t],\qquad y_t=g(Vh_t+b_y)$</p></div>
+<figure><img src="images/birnn_architecture.webp" alt="Bidirectional RNN"><figcaption>Fig 9 – Forward RNN (top) and backward RNN (bottom); their states are concatenated at each step.</figcaption></figure>
+<ul><li>Each output depends on both past and future inputs. <b>Limitation:</b> Because the backward pass requires the end of the sequence first, a bidirectional RNN cannot be used for causal real-time/online prediction, and it doubles memory and compute cost.</li></ul>
+<h3>Example 12 – The future reaches the present</h3>
+<ul><li>Scalar inputs for “He, works, at, Apple” $=0.2,\,0.5,\,-0.3,\,0.9$, with $w=1$ and $u=0.5$ in both directions. Change “Apple” to $-0.9$ and observe how the state at “works” changes.</li></ul>
+<details open><summary>Solution</summary><div id="bi1"></div></details>
+<h3>Interactive: what does each position see?</h3>
+<div class="box eq"><div class="ctl">Click a word: <span id="bw"></span></div><div id="bo"></div></div>
+
+<h2 id="s10">10. Sequence-to-sequence and attention</h2>
+<ul><li>In a basic encoder–decoder model, the entire source sequence is compressed into a single fixed-length vector (the encoder’s final hidden state), creating an information bottleneck for long inputs.</li><li><b>Attention</b> allows the decoder to attend to all encoder hidden states $h_j$ at every decoding step: alignment scores $e_{t,j}=s_t\cdot h_j$ (dot-product attention; additive/Bahdanau and scaled dot-product variants are also widely used), attention weights $\alpha_{t,j}=\mathrm{softmax}_j(e_{t,j})$, and context vector $c_t=\sum_j\alpha_{t,j}h_j$. <b>Transformers</b> build entire architectures around self-attention and process all positions in parallel.</li><li><b>Teacher forcing:</b> During training, the decoder receives the ground-truth previous token; at inference time, it feeds back its own previous predicted token.</li></ul>
+<h3>Example 13 – Greedy decoding (toy translation “I like tea” → “j’aime le thé”)</h3>
+<ul><li>At each decoding step, the decoder outputs a softmax distribution over a 5-word vocabulary; greedy decoding selects the highest-probability token. Press <b>Next step</b> to advance.</li></ul>
+<div class="box eq"><div class="ctl"><button id="dn">Next step</button><button id="dr">Restart</button></div><div id="do"></div></div>
+<h3>Example 14 – Loss and perplexity</h3>
+<details open><summary>Solution</summary><div id="pp"></div></details>
+<h3>Example 15 – Attention over three encoder states</h3>
+<ul><li>Encoder states $h_1=(1,0)$, $h_2=(0,1)$, $h_3=(1,1)$, and decoder state $s=(1,0.5)$.</li></ul>
+<details open><summary>Solution</summary><div id="at"></div></details>
+
+<h2 id="s11">11. Applications and challenges</h2>
+<div class="sc"><table><tr><th>Model</th><th>Application</th><th>Description</th></tr>
+<tr><td rowspan="4">LSTM</td><td>Language translation</td><td>Captures long-term dependencies across long sentences</td></tr><tr><td>Speech recognition</td><td>Models long audio sequences with strong memory retention</td></tr><tr><td>Time-series forecasting</td><td>Learns multi-step temporal patterns for accurate forecasts</td></tr><tr><td>Text generation</td><td>Maintains extended context for coherent generation</td></tr>
+<tr><td rowspan="4">GRU</td><td>Real-time speech processing</td><td>Lower computational overhead suits low-latency processing</td></tr><tr><td>Chatbots</td><td>Maintains conversational context with fewer parameters</td></tr><tr><td>Sentiment analysis</td><td>Captures sequential sentiment cues efficiently</td></tr><tr><td>Time-series prediction</td><td>Faster training with competitive accuracy</td></tr>
+<tr><td rowspan="4">Bidirectional RNN</td><td>Named entity recognition</td><td>Leverages both preceding and following words</td></tr><tr><td>Part-of-speech tagging</td><td>Resolves grammatical ambiguity using two-sided context</td></tr><tr><td>Machine translation (encoder)</td><td>Encodes full source-sentence context before decoding</td></tr><tr><td>Speech recognition</td><td>Uses past and future acoustic frames</td></tr></table></div>
+<div class="sc"><table><tr><th>Model</th><th>Challenge</th><th>Description</th></tr>
+<tr><td rowspan="3">LSTM</td><td>High computational cost</td><td>Four gate/candidate transformations increase per-step compute</td></tr><tr><td>More parameters</td><td>Higher memory footprint ($4\times$ plain RNN)</td></tr><tr><td>Slower training</td><td>Sequential steps and extra gates slow down training</td></tr>
+<tr><td rowspan="3">GRU</td><td>Slightly lower expressiveness</td><td>Fewer gates can be less flexible on intricate patterns</td></tr><tr><td>Capacity trade-off</td><td>Can trail LSTM on tasks requiring separate memory control</td></tr><tr><td>Gradient decay on extreme lengths</td><td>Gradients can still vanish over very long sequences</td></tr>
+<tr><td rowspan="3">Bidirectional RNN</td><td>Not suitable for real time</td><td>Requires future inputs before computing earlier outputs</td></tr><tr><td>Double computation cost</td><td>Runs two separate recurrent passes per sequence</td></tr><tr><td>Higher memory usage</td><td>Must store both forward and backward hidden states</td></tr></table></div>
+
+<h2 id="s12">12. Application problems</h2>
+<h3>Problem 1 – Choose the model</h3>
+<p>For each task, select the sequence mapping type and best unit: (a) live subtitles for a lecture, (b) tagging named entities in a news article, (c) classifying a 10-minute ECG recording, (d) an on-device phone chatbot, (e) generating an image caption, (f) translating a long legal paragraph.</p>
+<details><summary>Solution</summary><div class="sc"><table><tr><th>Task</th><th>Type</th><th>Choice and reason</th></tr><tr><td>(a)</td><td>Many-to-many</td><td>Unidirectional GRU/LSTM: future audio is unavailable in live streaming, ruling out bidirectional layers.</td></tr><tr><td>(b)</td><td>Many-to-many (same)</td><td>Bidirectional LSTM: the complete article is available, and both left and right context aid entity tagging.</td></tr><tr><td>(c)</td><td>Many-to-one</td><td>LSTM (long sequence); classify from the final summary state.</td></tr><tr><td>(d)</td><td>Many-to-many (different)</td><td>GRU: fewer parameters and lower latency fit mobile hardware constraints.</td></tr><tr><td>(e)</td><td>One-to-many</td><td>CNN image features initialise an LSTM decoder that generates the caption word by word.</td></tr><tr><td>(f)</td><td>Many-to-many (different)</td><td>Bidirectional LSTM encoder + LSTM decoder with attention to avoid the single-vector bottleneck.</td></tr></table></div></details>
+<h3>Problem 2 – LSTM or GRU under a parameter budget</h3>
+<p>An edge device allows at most 100,000 recurrent parameters with input dimension $n_x=64$. What is the largest hidden size $n_h$ for an LSTM and for a GRU?</p>
+<details><summary>Solution</summary><div id="q2"></div></details>
+<h3>Problem 3 – Training suddenly produces NaN</h3>
+<p>A language model trains smoothly for 2 epochs, then the loss spikes and becomes <code>NaN</code>. Diagnose the cause and list fixes.</p>
+<details><summary>Solution</summary><ul><li>A sudden loss spike followed by <code>NaN</code> indicates <b>exploding gradients</b>: a large gradient caused an extreme parameter update and numerical overflow.</li><li>Apply gradient norm clipping (e.g., $\tau=1$ to $5$), reduce the learning rate, inspect the dataset for corrupted/outlier sequences, and use an LSTM or GRU instead of a plain RNN.</li></ul></details>
+<h3>Problem 4 – Activation memory for BPTT</h3>
+<p>An LSTM with $n_h=256$ processes sequences of $T=1000$ steps with batch size $32$. During training, roughly 6 vectors of size $n_h$ are stored per step ($h_t$, $C_t$, and four gate pre-activations/activations) in <code>float32</code> ($4$ bytes). Estimate the activation memory for full BPTT and for truncated BPTT ($k=100$).</p>
+<details><summary>Solution</summary><div id="q4"></div></details>
+<h3>Problem 5 – ECG anomaly detector</h3>
+<p>Design a sequence model—input representation, windowing, network architecture, output activation, loss function, and imbalance handling—for an ECG signal sampled at 250 Hz where anomalies are rare.</p>
+<details><summary>Solution</summary><ul><li><b>Input &amp; windowing:</b> 1-second windows (250 samples), normalised per patient, using a stride of 125 samples ($50\%$ overlap).</li><li><b>Network:</b> Many-to-one LSTM or GRU (bidirectional if analysed offline; unidirectional if used for real-time monitoring).</li><li><b>Output, loss &amp; metrics:</b> Single sigmoid output unit (anomaly probability) trained with class-weighted binary cross-entropy or focal loss to handle class imbalance; evaluate with precision, recall, and PR-AUC rather than raw accuracy.</li></ul></details>
+<h3>Problem 6 – Text generation temperature</h3>
+<p>Given next-token logits $(2,1,0.1)$ for three candidate words, compute the softmax probabilities at temperatures $T=0.5,1,2$ and state which setting suits creative writing.</p>
+<details><summary>Solution</summary><div id="q6"></div><ul><li>Lower $T$ sharpens the distribution toward the highest-scoring token (safer, more repetitive); higher $T$ flattens probabilities (more diverse, higher risk of errors). Creative writing typically uses higher $T$, whereas factual tasks favour lower $T$.</li></ul></details>
+
+<h2 id="s13">13. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key points</th></tr>
+<tr><td>RNN</td><td>$h_t=\phi(Wx_t+Uh_{t-1}+b_h)$, $y_t=g(Vh_t+b_y)$; weights shared across time; four sequence mapping types.</td></tr>
+<tr><td>Gradients</td><td>Product of Jacobians across time: vanishes if factors $&lt;1$, explodes if $&gt;1$; clip with $g\leftarrow g\tau/\lVert g\rVert$.</td></tr>
+<tr><td>BPTT</td><td>Unfold across time and sum gradients; $\delta_t=(\partial L/\partial h_t)\odot\phi'(a_t)$; truncate to $k$ steps for long sequences.</td></tr>
+<tr><td>LSTM</td><td>$C_t=f_t\odot C_{t-1}+i_t\odot\tilde C_t$, $h_t=o_t\odot\tanh(C_t)$; additive cell path mitigates vanishing gradients; $4\times$ RNN parameters.</td></tr>
+<tr><td>GRU</td><td>$h_t=(1-z_t)\odot h_{t-1}+z_t\odot\tilde h_t$; 2 gates (reset, update); no separate cell state; $3\times$ RNN parameters.</td></tr>
+<tr><td>BiRNN</td><td>Concatenates forward and backward hidden states $[\overrightarrow h_t;\overleftarrow h_t]$; requires full sequence (offline only).</td></tr>
+<tr><td>Seq2seq</td><td>Encoder–decoder architecture; fixed-vector bottleneck overcome by attention; trained with teacher forcing.</td></tr></table></div>
+</main>
 </div>
 
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="topic-heading">4.1 Need for RNN</h2>
-
-<div class="image">
-<img src="images/unit4_1.webp"
-     alt="Need for RNN">
-</div>
-
-<h2 class="topic-heading">4.2 Recurrent Neural Networks</h2>
-
-<div class="image">
-<img src="images/unit4_2.webp"
-     alt="4.2 Recurrent Neural Networks">
-</div>
-<h2 class="topic-heading">4.3 Applications of RNN</h2>
-
-<div class="image">
-<img src="images/unit4_3.webp"
-     alt="Applications of RNN">
-</div>
-
-
-<h2 class="topic-heading">4.4 Types of RNN</h2>
-
-<div class="image">
-<img src="images/unit4_4.webp"
-     alt="4.4 Types of RNN">
-<img src="images/unit4_5.webp"
-     alt="4.5 Types of RNN">
-</div>
-
-<h2 class="topic-heading">4.5 Back Propagation Through Time</h2>
-
-<div class="image">
-<img src="images/unit4_6.webp"
-     alt="4.5 Back Propagation Through Time">
-</div>
-
-<h2 class="topic-heading">4.6 Long Short Term Memory Network(LSTM)</h2>
-
-<div class="image">
-<img src="images/unit4_7.webp"
-     alt="4.6 Long Short Term Memory Network">
-<img src="images/unit4_8.webp"
-     alt="4.6 Long Short Term Memory Network">
-</div>
-
-
-<h2 class="topic-heading">4.7 Gated Recurrent Unit(GRU)</h2>
-
-<div class="image">
-<img src="images/unit4_9.webp"
-     alt="4.7 Gated Recurrent Unit(GRU)">
-
-</div>
-   
-<h2 class="topic-heading">4.18 Bidirectional RNN</h2>
-
-<div class="image">
-<img src="images/unit4_10.webp"
-     alt="4.8 Bidirectional RNN">
-
-</div>
-<h2 class="topic-heading">4.9 Comparision of LSTM , GRU and BRNN</h2>
-
-<div class="image">
-<img src="images/unit4_11.webp"
-     alt="4.9 Comparision of LSTM , GRU and BRNN">
-
-</div>
-
-
-</div>
-
-<div class="buttons">
-
-<a class="btn" href="index.html">⬅ Back to Deep Learning</a>
-
-<a class="btn" href="index_unit2.html">Next Unit ➜</a>
-
-<a class="btn" href="../index.html">🏠 Home</a>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 D. Kiran Prasad
-
+<!-- Common portal footer -->
+<footer class="ug-page-footer">
+    <span class="developer">Developed by D.KIRAN PRASAD</span>
+    <span class="copyright">| &nbsp;© Upeed Gurukul 2026</span>
 </footer>
+
 <script>
+// Load dynamic navbar from root folder
+(function () {
+    if (!window.__commonNavInit) {
+        window.__commonNavInit = true;
 
-window.onscroll = function(){
+        function closeAllDropdowns(exceptDd) {
+            document.querySelectorAll("#nav-placeholder .nav-dd").forEach(function (dd) {
+                if (dd !== exceptDd) {
+                    dd.classList.remove("open");
+                    var btn = dd.querySelector(".nav-dd-btn");
+                    if (btn) btn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
 
-    let scrollTop = document.documentElement.scrollTop;
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest("#nav-placeholder .nav-dd-btn");
+            var insideDd = e.target.closest("#nav-placeholder .nav-dd");
 
-    let scrollHeight = document.documentElement.scrollHeight -
-                       document.documentElement.clientHeight;
+            if (btn) {
+                var parentDd = btn.closest(".nav-dd");
+                var willOpen = !parentDd.classList.contains("open");
+                closeAllDropdowns(willOpen ? parentDd : null);
+                parentDd.classList.toggle("open", willOpen);
+                btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                return;
+            }
 
-    let progress = (scrollTop / scrollHeight) * 100;
+            if (!insideDd) {
+                closeAllDropdowns(null);
+            }
+        });
 
-    document.getElementById("progress-bar").style.width = progress + "%";
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeAllDropdowns(null);
+            }
+        });
+    }
 
-};
+    fetch('/navbar.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Navbar fetch failed');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('nav-placeholder').innerHTML = data;
+        })
+        .catch(() => {
+            document.getElementById('nav-placeholder').innerHTML =
+                '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+        });
+})();
 
-</script>
-</body>
+function updateReadingProgress() {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
 
-</html>
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("progress-bar").style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
+window.addEventListener("load", updateReadingProgress);
+
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+
+const th=Math.tanh,mv=(M,v)=>M.map(r=>r.reduce((s,m,j)=>s+m*v[j],0)),ad=(a,b)=>a.map((x,i)=>x+b[i]),fv=v=>'('+v.map(x=>f(x,3)).join(', ')+')',sm=z=>{const e=z.map(Math.exp),S=e.reduce((a,b)=>a+b);return e.map(v=>v/S)};
+function ctl(id,spec,cb){const c=$(id);c.innerHTML='<div class="ctl">'+spec.map(([n,a,b,v,s])=>`${n} <input type="range" min="${a}" max="${b}" step="${s||.05}" value="${v}" data-n="${n}"> <b>${v}</b>`).join(' &nbsp; ')+'</div><div class="out"></div>';
+const run=()=>{const v={};c.querySelectorAll('input').forEach(e=>{v[e.dataset.n]=+e.value;e.nextElementSibling.textContent=e.value});c.querySelector('.out').innerHTML=cb(v)};c.querySelectorAll('input').forEach(e=>e.oninput=run);run()}
+const chips=o=>'<p>'+Object.entries(o).map(([k,v])=>`<span class="chip">${k} = <b>${f(v,3)}</b></span>`).join('')+'</p>';
+// RNN examples
+(()=>{const W=[[.5,.1],[-.3,.8]],U=[[.2,-.4],[.6,.1]],bh=[0,.1],V=[[1,-1],[-.5,.5]],X=[[1,0],[0,1],[1,1]];let h=[0,0],r=[];
+X.forEach((x,t)=>{h=mv(W,x).map((v,i)=>th(v+mv(U,h)[i]+bh[i]));r.push({d:[t+1,fv(x),fv(h),fv(sm(mv(V,h)))]})});
+$('r1').innerHTML=T(['t','x<sub>t</sub>','h<sub>t</sub> = tanh(Wx<sub>t</sub> + Uh<sub>t−1</sub> + b<sub>h</sub>)','y<sub>t</sub> = softmax(Vh<sub>t</sub>)'],r)})();
+(()=>{const C=['h','e','l','o'],W=[0,1].map(i=>C.map((_,j)=>Math.sin(3*i+j+1)*.9)),U=[[.3,-.2],[.1,.4]],Vo=C.map((_,i)=>[0,1].map(j=>Math.cos(2*i+j+1)*.9)),tg='ello';let h=[0,0],tot=0,r=[];
+[...'hell'].forEach((c,t)=>{const x=C.map(q=>q==c?1:0);h=mv(W,x).map((v,i)=>th(v+mv(U,h)[i]));const p=sm(mv(Vo,h)),k=C.indexOf(tg[t]);tot+=-Math.log(p[k]);r.push({d:[t+1,c,tg[t],fv(h),p.map(v=>f(v,2)).join(', '),f(p[k],3)]})});
+$('r2').innerHTML=T(['t','input','target','h<sub>t</sub>','P(h, e, l, o)','P(target)'],r)+`<p>Loss = ${f(tot)} (mean ${f(tot/4)}). The network is untrained, so the probabilities are near-random; training raises P(target) at every step.</p>`})();
+(()=>{const r=o=>{let h=0;return o.map(x=>h=th(x+.5*h))},a=r([1,-1]),b=r([-1,1]);
+$('r3').innerHTML=T(['Order','h₁','h₂ (final)','Sum of inputs (bag of words)'],[{d:['good, not',f(a[0]),f(a[1]),0]},{d:['not, good',f(b[0]),f(b[1]),0]}])+'<p>The RNN gives opposite final states (the last word dominates, while the earlier word still shifts it), whereas the bag-of-words sum cannot tell the orders apart.</p>'})();
+(()=>{const s=[10,12,13,15,16,18],sc=s.map(v=>(v-10)/8),r=[];for(let i=0;i<3;i++)r.push({d:[`[${s.slice(i,i+3)}] → ${s[i+3]}`,fv(sc.slice(i,i+3)),f(sc[i+3])]});
+let h=0;sc.slice(0,3).forEach(x=>h=th(.8*x+.5*h));const y=1.2*h,e=y-sc[3];
+$('r4').innerHTML=T(['Window → target','Scaled window','Scaled target'],r)+`<p>First window: h₁ = tanh(0.8·${f(sc[0])}) … h₃ = ${f(h)}; ŷ = 1.2·h₃ = ${f(y)}; target ${f(sc[3])}; error ${f(e)}; MSE = ${f(e*e)}.</p>`})();
+ctl('ux',[['w',-2,2,1,.1],['u',-1.5,1.5,.8,.1],['b',-1,1,0,.1]],v=>{let h=0,r=[];[1,.5,-1,.8,.2].forEach((x,t)=>{h=th(v.w*x+v.u*h+v.b);r.push({d:[t+1,x,f(h),`<div class="bar"><i style="width:${Math.abs(h)*100}%"></i></div>`]})});return T(['t','x<sub>t</sub>','h<sub>t</sub>','|h<sub>t</sub>|'],r)});
+// gradients
+$('v1').innerHTML=T(['k (steps back)','0.5<sup>k</sup>','1<sup>k</sup>','1.5<sup>k</sup>'],[1,2,5,10,20].map(k=>({d:[k,(.5**k).toExponential(2),1,f(1.5**k,1)]})));
+ctl('gx',[['U',.3,1.8,1.2,.05],['steps',5,30,20,1],['clip',0,1,0,1]],v=>{const n=v.steps,a=[],b=[];for(let k=0;k<=n;k++){a.push(v.U**k);b.push(v.clip?Math.min(v.U**k,5):v.U**k)}LC('gout',[a,b],['U^k','with clipping at 5'],'steps back',10);return `<p>After ${n} steps the factor is <b>${(v.U**n).toExponential(2)}</b> ${v.U<1?'(vanishing)':v.U>1?'(exploding)':'(stable)'}.</p>`});
+// BPTT
+(()=>{const x=[1,.5,-1],t=.8,fw=(w,u,v)=>{let h=[0];x.forEach((xx,i)=>h.push(th(w*xx+u*h[i])));return{h,y:v*h[3],L:.5*(v*h[3]-t)**2}},w=.6,u=.4,v=1.5,r=fw(w,u,v),d=r.y-t;
+let dh=d*v,gw=0,gu=0,rows=[];for(let k=3;k>=1;k--){const dp=dh*(1-r.h[k]**2);gw+=dp*x[k-1];gu+=dp*r.h[k-1];rows.push({d:[k,f(r.h[k]),f(dh),f(dp),f(dp*x[k-1]),f(dp*r.h[k-1])]});dh=dp*u}
+const gv=d*r.h[3],e=1e-5,ng=[(fw(w+e,u,v).L-fw(w-e,u,v).L)/2/e,(fw(w,u+e,v).L-fw(w,u-e,v).L)/2/e,(fw(w,u,v+e).L-fw(w,u,v-e).L)/2/e],r2=fw(w-.1*gw,u-.1*gu,v-.1*gv);
+$('b1').innerHTML=`<p><b>Forward:</b> h₁ = ${f(r.h[1])}, h₂ = ${f(r.h[2])}, h₃ = ${f(r.h[3])}; ŷ = ${f(r.y)}; L = ${f(r.L)}.</p><p><b>Backward</b> (∂L/∂h₃ = (ŷ − t)v; each step multiplies by tanh′ = 1 − h² and by u to step backward):</p>`+T(['k','h<sub>k</sub>','∂L/∂h<sub>k</sub>','δ<sub>k</sub> = ∂L/∂a<sub>k</sub>','contribution to ∂L/∂w = δ<sub>k</sub>x<sub>k</sub>','contribution to ∂L/∂u = δ<sub>k</sub>h<sub>k−1</sub>'],rows)+T(['Gradient','BPTT (sum over time)','Numerical check'],[{d:['∂L/∂w',f(gw,5),f(ng[0],5)]},{d:['∂L/∂u',f(gu,5),f(ng[1],5)]},{d:['∂L/∂v',f(gv,5),f(ng[2],5)]}])+`<p>The sums match the numerical gradients. Updating with η = 0.1 gives w = ${f(w-.1*gw)}, u = ${f(u-.1*gu)}, v = ${f(v-.1*gv)}; the loss drops from ${f(r.L)} to <b>${f(r2.L)}</b>.</p>`})();
+// LSTM / GRU
+const LS={f:[.6,.4,.5],i:[.7,.3,0],c:[.8,.2,0],o:[.5,.4,.1]};
+function lstm(x,h,c){const g=k=>LS[k][0]*x+LS[k][1]*h+LS[k][2],ft=sg(g('f')),it=sg(g('i')),ct=th(g('c')),C=ft*c+it*ct,ot=sg(g('o'));return{f:ft,i:it,'C̃':ct,C,o:ot,h:ot*th(C)}}
+(()=>{let h=.5,c=.3,r=[];[1,-.5].forEach((x,t)=>{const o=lstm(x,h,c);r.push({d:[t+1,x,f(h),f(c),f(o.f),f(o.i),f(o['C̃']),f(o.C),f(o.o),f(o.h)]});h=o.h;c=o.C});
+$('l1').innerHTML=T(['t','x','h<sub>t−1</sub>','C<sub>t−1</sub>','f','i','C̃','C<sub>t</sub> = fC + iC̃','o','h<sub>t</sub> = o·tanh C'],r)})();
+$('l2').innerHTML=T(['Forget gate f','k = 5','k = 10','k = 20','k = 50'],[.99,.9,.5].map(q=>({d:[q,...[5,10,20,50].map(k=>(q**k).toExponential(2))]})));
+ctl('lx',[['x',-2,2,1],['h',-1,1,.5],['C',-2,2,.3]],v=>{const o=lstm(v.x,v.h,v.C);return chips(o)+`<p class="note">C<sub>t</sub> = f·C<sub>t−1</sub> + i·C̃ = ${f(o.f)}·${v.C} + ${f(o.i)}·${f(o['C̃'])} = <b>${f(o.C,3)}</b>; h<sub>t</sub> = o·tanh(C<sub>t</sub>) = <b>${f(o.h,3)}</b>.</p>`});
+const GR={r:[.5,.4],z:[.6,.3],h:[.8,.5]};
+function gru(x,h,zf){const r=sg(GR.r[0]*x+GR.r[1]*h),z=zf==null?sg(GR.z[0]*x+GR.z[1]*h):zf,ht=th(GR.h[0]*x+GR.h[1]*r*h);return{r,z,'h̃':ht,h:(1-z)*h+z*ht}}
+(()=>{const o=gru(1,.5),a=gru(1,.5,0),b=gru(1,.5,1);$('g1').innerHTML=chips(o)+`<p>h₁ = (1 − z)h₀ + z·h̃ = (1 − ${f(o.z)})(0.5) + ${f(o.z)}(${f(o['h̃'])}) = <b>${f(o.h)}</b>.</p><p>Forcing z = 0 gives h₁ = ${f(a.h)} (exact copy of h₀); forcing z = 1 gives h₁ = ${f(b.h)} (= candidate, old state discarded).</p>`})();
+ctl('gr',[['x',-2,2,1],['h',-1,1,.5]],v=>{const o=gru(v.x,v.h);return chips(o)});
+// parameters
+const pc=(nx,nh)=>nh*(nx+nh)+nh;
+$('p1').innerHTML=T(['Model','Formula','Parameters'],[['RNN','128·(100+128)+128',pc(100,128)],['GRU','3 × RNN',3*pc(100,128)],['LSTM','4 × RNN',4*pc(100,128)],['Bidirectional LSTM','2 × 4 × RNN',8*pc(100,128)]].map(r=>({d:r})));
+(()=>{const g=()=>{const nx=+$('pnx').value,nh=+$('pnh').value,L=+$('pnl').value,m=$('pnb').checked?2:1;let rows=[['RNN',1],['GRU',3],['LSTM',4]].map(([n,k])=>{let t=0;for(let i=0;i<L;i++)t+=k*m*pc(i?nh*m:nx,nh);return{d:[n,t.toLocaleString()]}});$('p2').innerHTML=T(['Model','Recurrent parameters'],rows)};['pnx','pnh','pnl','pnb'].forEach(i=>$(i).oninput=g);g()})();
+ctl('mx',[['U',.3,1.8,1.0,.05],['f',.5,1,.95,.01]],v=>{const a=[],b=[];for(let t=0;t<=30;t++){a.push((v.U*.8)**t);b.push(v.f**t)}LC('mout',[a,b],['RNN (|U|·0.8)^t','LSTM f^t'],'time steps since the first input',1);return `<p>After 30 steps: RNN ${((v.U*.8)**30).toExponential(2)}, LSTM ${(v.f**30).toExponential(2)}.</p>`});
+// BiRNN
+(()=>{const x=[.2,.5,-.3,.9],fwd=x=>{let h=0;return x.map(v=>h=th(v+.5*h))},bwd=x=>fwd([...x].reverse()).reverse(),A=fwd(x),B=bwd(x),x2=[.2,.5,-.3,-.9],A2=fwd(x2),B2=bwd(x2),W=['He','works','at','Apple'];
+$('bi1').innerHTML=T(['Word','x','h→ (past)','h← (future)','h = [h→; h←]'],W.map((w,i)=>({d:[w,x[i],f(A[i]),f(B[i]),fv([A[i],B[i]])]})))+`<p>Change “Apple” to −0.9: at “works”, the forward state remains ${f(A2[1])} (it only sees He, works), whereas the backward state shifts from ${f(B[1])} to <b>${f(B2[1])}</b>, so the combined state—and resulting prediction—now depends on the word that follows.</p>`})();
+(()=>{const W=['He','works','at','Apple'],sel=i=>{$('bw').innerHTML=W.map((w,k)=>`<button data-k="${k}" style="${k==i?'':'opacity:.6'}">${w}</button>`).join(' ');$('bo').innerHTML='<p>Forward states used: '+W.map((w,k)=>`<span class="chip${k<=i?'':' off'}">${w}</span>`).join('')+'</p><p>Backward states used: '+W.map((w,k)=>`<span class="chip${k>=i?'':' off'}">${w}</span>`).join('')+`</p><p class="note">The output at “${W[i]}” combines both directions, so it sees the entire sentence; a unidirectional RNN would see only the first row.</p>`;document.querySelectorAll('#bw button').forEach(b=>b.onclick=()=>sel(+b.dataset.k))};sel(3)})();
+// seq2seq
+(()=>{const V=['<eos>',"j’aime",'le','thé','café'],D=[[.02,.80,.05,.08,.05],[.03,.05,.70,.12,.10],[.02,.04,.05,.80,.09],[.85,.02,.03,.05,.05]];let k=0;
+const dr=()=>{const r=[];let prev='<start>';for(let i=0;i<k;i++){const m=D[i].indexOf(Math.max(...D[i]));r.push({d:[i+1,prev,D[i].map(v=>f(v,2)).join(', '),V[m]]});prev=V[m]}$('do').innerHTML=`<p class="note">Vocabulary order: ${V.join(', ')}</p>`+(k?T(['Step','Fed in','Softmax over vocabulary','Chosen (greedy)'],r):'')+(k==4?'<p class="res">Output: j’aime le thé</p>':'')};
+$('dn').onclick=()=>{k=Math.min(4,k+1);dr()};$('dr').onclick=()=>{k=0;dr()};dr()})();
+(()=>{const p=[.5,.2,.4,.1],l=p.map(q=>-Math.log(q)),m=l.reduce((a,b)=>a+b)/4;$('pp').innerHTML=T(['Token','P(correct)','−ln p'],p.map((q,i)=>({d:[i+1,q,f(l[i])]})))+`<p>Mean loss = ${f(m)}; perplexity = e<sup>${f(m)}</sup> = <b>${f(Math.exp(m),2)}</b>: the model is as uncertain as choosing uniformly among roughly 4 equally likely words.</p>`})();
+(()=>{const H=[[1,0],[0,1],[1,1]],s=[1,.5],e=H.map(h=>h[0]*s[0]+h[1]*s[1]),a=sm(e),c=[0,1].map(j=>a.reduce((t,w,i)=>t+w*H[i][j],0));$('at').innerHTML=T(['j','h<sub>j</sub>','score s·h<sub>j</sub>','α<sub>j</sub> = softmax'],H.map((h,i)=>({d:[i+1,fv(h),f(e[i],2),f(a[i])]})))+`<p class="res">Context c = Σ α<sub>j</sub>h<sub>j</sub> = ${fv(c)}</p><p>The decoder attends most strongly to h₃ (largest score), blending all three encoder states rather than relying solely on the final state.</p>`})();
+// problems
+(()=>{const b=100000,nx=64,mx=k=>{let n=1;while(k*(n*(nx+n)+n)<=b)n++;return n-1};$('q2').innerHTML=`<ul><li>LSTM: 4·(n(64+n)+n) ≤ 100,000 → largest n = <b>${mx(4)}</b> (uses ${(4*pc(nx,mx(4))).toLocaleString()} parameters).</li><li>GRU: 3·(n(64+n)+n) ≤ 100,000 → largest n = <b>${mx(3)}</b> (uses ${(3*pc(nx,mx(3))).toLocaleString()} parameters).</li><li>Within the same parameter budget, GRU accommodates a wider hidden state; compare both on validation data to see whether extra width or LSTM’s separate cell state performs better.</li></ul>`})();
+(()=>{const m=T=>T*32*256*6*4;$('q4').innerHTML=`<ul><li>Full BPTT: 1000 × 32 × 256 × 6 × 4 bytes = ${m(1000).toLocaleString()} bytes ≈ <b>${f(m(1000)/1048576,1)} MB</b>.</li><li>Truncated at 100 steps: ${m(100).toLocaleString()} bytes ≈ <b>${f(m(100)/1048576,1)} MB</b>—a tenfold reduction.</li></ul>`})();
+(()=>{const z=[2,1,.1];$('q6').innerHTML=T(['T','p₁','p₂','p₃'],[.5,1,2].map(t=>({d:[t,...sm(z.map(v=>v/t)).map(v=>f(v,3))]})))})();
+</script></body></html>
