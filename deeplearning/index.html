@@ -249,22 +249,22 @@ This Deep Learning course builds a structured foundation from single-neuron logi
                 <tr>
                     <td class="unit-col">Unit 2 – Better Training of Neural Networks</td>
                     <td class="action-col"><a href="Units/index_unit2.html" class="click-link">Click Here</a></td>
-                    <td class="action-col"><a href="Infographics/btnn.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="infographics/btnn.html" class="click-link">Click Here</a></td>
                 </tr>
                 <tr>
                     <td class="unit-col">Unit 3 – Convolutional Neural Networks</td>
                     <td class="action-col"><a href="Units/index_unit3.html" class="click-link">Click Here</a></td>
-                    <td class="action-col"><a href="Infographics/cnn.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="infographics/cnn.html" class="click-link">Click Here</a></td>
                 </tr>
                 <tr>
                     <td class="unit-col">Unit 4 – Recurrent Neural Networks</td>
                     <td class="action-col"><a href="Units/index_unit4.html" class="click-link">Click Here</a></td>
-                    <td class="action-col"><a href="Infographics/rnn.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="infographics/rnn.html" class="click-link">Click Here</a></td>
                 </tr>
                 <tr>
                     <td class="unit-col">Unit 5 – Recent Trends in Deep Learning</td>
                     <td class="action-col"><a href="Units/index_unit5.html" class="click-link">Click Here</a></td>
-                    <td class="action-col"><a href="Infographics/rtdl.html" class="click-link">Click Here</a></td>
+                    <td class="action-col"><a href="infographics/rtdl.html" class="click-link">Click Here</a></td>
                 </tr>
             </tbody>
         </table>
@@ -280,19 +280,61 @@ This Deep Learning course builds a structured foundation from single-neuron logi
 </footer>
 
 <script>
-    // Load dynamic navbar from root folder
+(function () {
+    if (!window.__commonNavInit) {
+        window.__commonNavInit = true;
+
+        function closeAllDropdowns(exceptDd) {
+            document.querySelectorAll("#nav-placeholder .nav-dd").forEach(function (dd) {
+                if (dd !== exceptDd) {
+                    dd.classList.remove("open");
+                    var btn = dd.querySelector(".nav-dd-btn");
+                    if (btn) btn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest("#nav-placeholder .nav-dd-btn");
+            var insideDd = e.target.closest("#nav-placeholder .nav-dd");
+
+            if (btn) {
+                var parentDd = btn.closest(".nav-dd");
+                var willOpen = !parentDd.classList.contains("open");
+                closeAllDropdowns(willOpen ? parentDd : null);
+                parentDd.classList.toggle("open", willOpen);
+                btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                return;
+            }
+
+            if (!insideDd) {
+                closeAllDropdowns(null);
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeAllDropdowns(null);
+            }
+        });
+    }
+
     fetch('/navbar.html')
-        .then(response => {
+        .then(function (response) {
             if (!response.ok) throw new Error('Navbar fetch failed');
             return response.text();
         })
-        .then(data => {
-            document.getElementById('nav-placeholder').innerHTML = data;
+        .then(function (data) {
+            var target = document.getElementById('nav-placeholder');
+            if (target) target.innerHTML = data;
         })
-        .catch(() => {
-            document.getElementById('nav-placeholder').innerHTML =
-                '<nav class="common-nav"><a href="/index.html">H
+        .catch(function () {
+            var target = document.getElementById('nav-placeholder');
+            if (target) {
+                target.innerHTML = '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+            }
         });
+})();
 </script>
 
 </body>
