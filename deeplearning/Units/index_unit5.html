@@ -1,430 +1,460 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Unit 5 - Deep Learning</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f7a">
+<title>Deep Learning – Unit V | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
 <style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
 
-body{
-    margin:0;
-    font-family:Segoe UI,Arial,sans-serif;
-    background:#f4f7fc;
-    color:#333;
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+/* Reading progress */
+#progress-container{position:sticky;top:0;left:0;width:100%;height:5px;background:#d9dfe7;z-index:900}
+#progress-bar{width:0%;height:100%;background:#d21f1f;transition:width 0.15s linear}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:5px;align-self:flex-start;height:calc(100vh - 5px);overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+
+/* Common portal footer */
+.ug-page-footer{width:100%;background:#0d3f87;color:#fff;text-align:center;padding:18px 15px;font-family:"Nunito Sans",Arial,sans-serif;font-size:14px;line-height:1.6}
+.ug-page-footer .developer{font-weight:700}
+.ug-page-footer .copyright{margin-left:18px}
+@media(max-width:480px){
+  .ug-page-footer{font-size:12px;padding:15px 10px}
+  .ug-page-footer .developer,.ug-page-footer .copyright{display:block;margin:2px 0}
 }
-
-header{
-    background:linear-gradient(135deg,#003366,#0066cc);
-    color:white;
-    text-align:center;
-    padding:30px;
-}
-
-header h1{
-    margin:0;
-    font-size:38px;
-}
-
-header p{
-    margin-top:8px;
-    font-size:20px;
-}
-
-.container{
-    width:92%;
-    max-width:1200px;
-    margin:30px auto;
-}
-
-.card{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.12);
-}
-
-/* ---------- Topic Heading ---------- */
-
-.topic-heading{
-
-    color:#cc0000;
-    font-size:34px;
-    font-weight:bold;
-    text-align:left;
-    margin-top:40px;
-    margin-bottom:20px;
-    border-left:8px solid #cc0000;
-    padding-left:15px;
-
-}
-
-
-
-/* ================= Fixed Navigation Bar ================= */
-
-.top-navbar{
-
-    position:fixed;
-
-    top:0;
-
-    left:0;
-
-    width:100%;
-
-    height:100px;
-
-    background:#003366;
-
-    color:white;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    padding:0 25px;
-
-    box-sizing:border-box;
-
-    z-index:9999;
-
-    box-shadow:0 3px 10px rgba(0,0,0,0.25);
-
-}
-
-.nav-left{
-
-    flex:1;
-
-}
-
-.nav-center{
-
-    flex:2;
-
-    text-align:center;
-
-    font-size:28px;
-
-    font-weight:bold;
-
-}
-
-.nav-right{
-
-    flex:1;
-
-    text-align:right;
-
-}
-
-.top-navbar a{
-
-    color:white;
-
-    text-decoration:none;
-
-    font-size:18px;
-
-    font-weight:bold;
-
-}
-
-.top-navbar a:hover{
-
-    color:#ffcc00;
-
-}
-
-/* Leave space for the fixed bar */
-
-body{
-
-    padding-top:104px;
-
-}
-/* ---------- Image ---------- */
-
-.image{
-
-    text-align:center;
-    margin-bottom:50px;
-
-}
-
-.image img{
-
-    width:100%;
-    max-width:1100px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-.two-column{
-
-    display:flex;
-    gap:30px;
-    align-items:flex-start;
-    margin-bottom:30px;
-
-}
-
-.left-column{
-
-    flex:2;
-
-}
-
-.right-column{
-
-    flex:1;
-    text-align:center;
-
-}
-
-.right-column img{
-
-    width:100%;
-    max-width:380px;
-    border-radius:8px;
-    box-shadow:0 4px 12px rgba(0,0,0,0.18);
-
-}
-
-h3{
-
-    color:#003366;
-    font-size:26px;
-    margin-top:25px;
-
-}
-
-p,li{
-
-    font-size:20px;
-    line-height:1.8;
-
-}
-
-.formula-box{
-
-    background:#f8f9fa;
-    border-left:6px solid #0066cc;
-    padding:15px 20px;
-    margin:20px 0;
-    font-size:24px;
-    font-family:"Cambria Math","Times New Roman",serif;
-
-}
-
-hr{
-
-    margin:35px 0;
-
-}
-
-/* ---------- Buttons ---------- */
-
-.buttons{
-
-    text-align:center;
-    margin-top:30px;
-
-}
-
-.btn{
-
-    display:inline-block;
-    text-decoration:none;
-    background:#0066cc;
-    color:white;
-    padding:12px 22px;
-    margin:8px;
-    border-radius:6px;
-    font-weight:bold;
-
-}
-
-.btn:hover{
-
-    background:#004c99;
-
-}
-
-footer{
-
-    margin-top:40px;
-    background:#003366;
-    color:white;
-    text-align:center;
-    padding:18px;
-
-}
-/* ================= Reading Progress Bar ================= */
-
-#progress-container{
-
-    position:fixed;
-
-    top:100px;          /* Same as navbar height */
-
-    left:0;
-
-    width:100%;
-
-    height:6px;
-
-    background:#d0d0d0;
-
-    z-index:9999;
-
-}
-
-#progress-bar{
-
-    width:0%;
-
-    height:100%;
-
-    background:#d32f2f;;     /* Bright Red */
-
-    transition:width 0.15s linear;
-
-}
-</style>
-
-</head>
-
-<body>
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<!-- Reading progress -->
 <div id="progress-container">
-
     <div id="progress-bar"></div>
-
-</div>
-<div class="top-navbar">
-
-    <div class="nav-left">
-        <a href="../index.html">Deep Learning Home</a>
-    </div>
-
-    <div class="nav-center">
-        UNIT 5 : Recent Trends in Deep Learning
-    </div>
-
-    <div class="nav-right">
-        <a href="index_learning_material.html">Learning Material Home ➜</a>
 </div>
 
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit V sections"><b>Deep Learning · Unit V</b><a href="#s1">1 Autoencoders</a><a href="#s2">2 Transformers</a><a href="#s3">3 Energy-based models</a><a href="#s4">4 MCMC and Gibbs sampling</a><a href="#s5">5 Generative adversarial networks</a><a href="#s6">6 Application problems</a><a href="#s7">7 Quick revision</a></nav>
+<main>
+<h1 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Deep Learning – Unit V: Recent Trends</h1>
+<ul><li>Covers autoencoders, Transformers and self-attention, energy-based models (Boltzmann machines), MCMC and Gibbs sampling, plus a concise overview of GANs.</li><li>Every number in the worked examples is computed live by the page; open any <b>Solution</b> block to inspect the steps, and use the interactive controls to test different values.</li><li>Section 6 provides application problems with full step-by-step solutions.</li></ul>
+
+<h2 id="s1">1. Autoencoders</h2>
+<ul><li>An autoencoder (AE) uses an <b>encoder–decoder</b> architecture: the encoder $g_\phi$ compresses the input $x$ into a lower-dimensional latent vector $z$ (the <b>bottleneck</b>), and the decoder $f_\theta$ reconstructs $x'$ from $z$.</li><li>The bottleneck forces the network to retain only the most salient features. Training drives $x'\approx x$ by minimising a reconstruction loss such as mean squared error $L=\lVert x-x'\rVert^2$, or binary cross-entropy when inputs are normalised to $[0,1]$.</li><li>A deterministic autoencoder learns a compressed representation; it is <b>not</b> a generative model. Probabilistic generation is introduced by the variational autoencoder (VAE).</li><li><b>Applications:</b> Dimensionality reduction, feature extraction, compression, denoising, and anomaly detection.</li></ul>
+<figure><img src="images/ae_overview.webp" alt="Autoencoder: input, encoder, bottleneck, decoder, reconstruction"><figcaption>Fig 1 – Autoencoder: $x\to g_\phi\to z\to f_\theta\to x'$.</figcaption></figure>
+<h3>Example 1 – A 4-pixel autoencoder</h3>
+<ul><li>Input $x=(1,0,1,0.5)$. Encoder: $z=\tanh(W_ex)$ with $W_e=\begin{bmatrix}0.5&-0.3&0.4&0.1\\0.2&0.6&-0.5&0.3\end{bmatrix}$. Linear decoder: $x'=W_dz$ with $W_d=\begin{bmatrix}0.6&0.1\\-0.2&0.5\\0.5&-0.4\\0.3&0.2\end{bmatrix}$ (in practice, a sigmoid output activation is often added when targets lie in $[0,1]$).</li></ul>
+<details open><summary>Solution</summary><div id="a1"></div></details>
+<h3>Types of autoencoders</h3>
+<div class="sc"><table><tr><th>Type</th><th>Constraint</th><th>Loss</th><th>Primary use</th></tr>
+<tr><td>Undercomplete</td><td>$\dim z&lt;\dim x$</td><td>$\lVert x-x'\rVert^2$</td><td>Compression, feature extraction</td></tr>
+<tr><td>Sparse</td><td>Overcomplete hidden layer, most units inactive</td><td>$\lVert x-x'\rVert^2+\lambda\,\Omega(h)$</td><td>Interpretable, disentangled features</td></tr>
+<tr><td>Denoising</td><td>Corrupted input $\tilde x$ fed to encoder</td><td>$\lVert x-x'\rVert^2$ against the <b>clean</b> $x$</td><td>Signal/image restoration, robust features</td></tr>
+<tr><td>Variational</td><td>$z$ sampled from a learned Gaussian distribution</td><td>Reconstruction $+$ KL divergence</td><td>Probabilistic data generation</td></tr></table></div>
+<h3>1. Undercomplete autoencoder</h3>
+<ul><li>The latent bottleneck has fewer neurons than the input ($\dim z&lt;\dim x$), preventing the network from simply copying the input and forcing it to capture dominant structure.</li><li>With linear layers and MSE loss, an undercomplete autoencoder spans the same subspace as Principal Component Analysis (PCA). With non-linear activations, it learns curved manifolds that PCA cannot capture.</li><li>If the latent layer is as wide as or wider than the input without regularisation, the network can learn the trivial identity mapping without extracting useful features.</li></ul>
+<figure><img src="images/ae_undercomplete.webp" alt="Undercomplete autoencoder"><figcaption>Fig 2 – Undercomplete autoencoder: the encoded representation is smaller than the input.</figcaption></figure>
+<ul><li>Parameter count example: $784 \to 128 \to 32 \to 128 \to 784$ has $(784\cdot128+128)+(128\cdot32+32)+(32\cdot128+128)+(128\cdot784+784)=209{,}968$ trainable parameters and compresses $784$ values down to $32$ (a $24.5\times$ compression ratio).</li></ul>
+<h3>Interactive: a linear autoencoder is PCA</h3>
+<ul><li>Adjust the angle of a 1-D latent axis. The reconstruction projects each point onto that line; rotate the axis until the mean squared error is minimised.</li></ul>
+<div class="box eq" id="pca"></div>
+<h3>2. Sparse autoencoder (SAE)</h3>
+<ul><li>Learns sparse, interpretable representations by encouraging most hidden units to remain near zero for any given input. The hidden layer is often <b>overcomplete</b> ($\dim h&gt;\dim x$), while a <b>sparsity penalty</b> forces only a small subset of neurons to fire per sample.</li><li>Input layer $x_1,\dots,x_n$; hidden units $h_j$ (a few active, most near zero); reconstructed outputs $\hat x_1,\dots,\hat x_n$.</li><li>Common penalties: L1 norm $\Omega=\sum_j\lvert h_j\rvert$, or KL divergence against a small target average activation $\rho$ (e.g., $\rho=0.05$): $\Omega=\sum_j\left[\rho\ln\dfrac{\rho}{\hat\rho_j}+(1-\rho)\ln\dfrac{1-\rho}{1-\hat\rho_j}\right]$, where $\hat\rho_j$ is the mean activation of unit $j$ across a batch or dataset (clamped away from $0$ and $1$ in code for numerical stability).</li></ul>
+<svg viewBox="0 0 420 190" style="max-width:420px;width:100%;display:block;margin:6px auto" role="img" aria-label="Sparse autoencoder with four inputs, six hidden units of which two are active, and four outputs"><g stroke="var(--bd)"><path d="M70 30L210 20M70 30L210 50M70 30L210 80M70 70L210 20M70 70L210 110M70 70L210 140M70 110L210 50M70 110L210 140M70 150L210 80M70 150L210 170M210 50L350 30M210 110L350 70M210 140L350 110M210 80L350 150"/></g><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><circle cx="70" cy="30" r="13"/><circle cx="70" cy="70" r="13"/><circle cx="70" cy="110" r="13"/><circle cx="70" cy="150" r="13"/><circle cx="350" cy="30" r="13"/><circle cx="350" cy="70" r="13"/><circle cx="350" cy="110" r="13"/><circle cx="350" cy="150" r="13"/></g><g stroke="var(--ac2)" stroke-width="2"><circle cx="210" cy="20" r="13" fill="var(--card)"/><circle cx="210" cy="50" r="13" fill="var(--ac2)"/><circle cx="210" cy="80" r="13" fill="var(--card)"/><circle cx="210" cy="110" r="13" fill="var(--card)"/><circle cx="210" cy="140" r="13" fill="var(--ac2)"/><circle cx="210" cy="170" r="13" fill="var(--card)"/></g><text x="70" y="186" class="tt">x₁ … x₄</text><text x="210" y="14" class="tt" style="display:none"></text><text x="350" y="186" class="tt">x̂₁ … x̂₄</text><text x="210" y="186" class="tt">hidden: 2 of 6 active</text></svg>
+<h3>Example 2 – Sparsity penalty</h3>
+<ul><li>Target $\rho=0.05$; mean activations of three units $\hat\rho=(0.2,\,0.05,\,0.01)$. L1 alternative: $h=(0.9,0,0.05,0,0.4)$ with $\lambda=0.1$.</li></ul>
+<details open><summary>Solution</summary><div id="a2"></div></details>
+<h3>3. Denoising autoencoder (DAE)</h3>
+<ul><li>Trained to reconstruct the <b>clean</b> input $x$ from a <b>corrupted</b> version $\tilde x$ (created by adding Gaussian noise or randomly masking entries). Because it cannot merely copy its input, it learns robust structural features and resists overfitting.</li><li><b>Applications:</b> Image restoration (removing grain, static, or blur from photos and CCTV), cleaning noisy sensor or biomedical signals, and anomaly detection (models trained only on normal data reconstruct anomalous inputs poorly).</li></ul>
+<figure><img src="images/ae_denoising.webp" alt="Denoising autoencoder on digits"><figcaption>Fig 3 – Corrupted digits in, clean digits out.</figcaption></figure>
+<h3>Example 3 – Which target?</h3>
+<ul><li>Clean $x=(1,0,1,0.5)$; corrupted $\tilde x=(1,0,0,0.5)$ (third entry masked); network output $x'=(0.9,0.1,0.8,0.4)$.</li></ul>
+<details open><summary>Solution</summary><div id="a3"></div></details>
+<h3>Interactive: corrupt an image</h3>
+<div class="box eq" id="cor"></div>
+<h3>Anomaly detection with reconstruction error</h3>
+<ul><li>Train exclusively on normal samples, then flag test inputs whose reconstruction error exceeds a threshold—commonly $\mu+3\sigma$ of the training reconstruction errors.</li></ul>
+<h3>Example 4 – Anomaly threshold</h3>
+<ul><li>Training errors: $0.02,0.03,0.025,0.04,0.03,0.035,0.028,0.032$. Test errors: $0.03,0.12,0.04,0.35,0.027$.</li></ul>
+<details open><summary>Solution</summary><div id="a4"></div></details>
+<div class="box eq" id="anom"></div>
+<h3>4. Variational autoencoder (VAE)</h3>
+<ul><li>A generative model that maps inputs into a smooth, continuous latent space, enabling both reconstruction <b>and</b> synthesis of new samples.</li><li>Rather than outputting a single latent point, the encoder predicts a Gaussian distribution—a mean vector $\mu$ and standard deviation vector $\sigma$ (variance $\sigma^2$). A latent code is sampled via $z=\mu+\sigma\odot\epsilon$ with $\epsilon\sim\mathcal N(0,I)$ (the <b>reparameterisation trick</b>), and the decoder reconstructs $x'$ from $z$.</li><li><b>Why reparameterisation is needed:</b> Sampling directly from $\mathcal N(\mu,\sigma^2)$ is non-differentiable and blocks backpropagation; expressing $z=\mu+\sigma\odot\epsilon$ shifts the stochasticity onto $\epsilon$, allowing gradients to flow smoothly back into $\mu$ and $\sigma$.</li><li><b>Loss</b> (negative evidence lower bound, ELBO): $L=\underbrace{\lVert x-x'\rVert^2}_{\text{reconstruction}}+\underbrace{D_{KL}\big(\mathcal N(\mu,\sigma^2)\,\Vert\,\mathcal N(0,I)\big)}_{\text{regulariser}},\quad D_{KL}=-\tfrac12\sum_j\big(1+\ln\sigma_j^2-\mu_j^2-\sigma_j^2\big)$.</li><li><b>Generation:</b> Sample $z\sim\mathcal N(0,I)$ and pass it through the decoder. The KL penalty encourages encoded distributions to stay close to the standard normal prior $\mathcal N(0,I)$, ensuring smooth interpolation.</li></ul>
+<figure><img src="images/vae_architecture.webp" alt="VAE: encoder gives mu and sigma, z sampled, decoder reconstructs"><figcaption>Fig 4 – VAE: $z=\mu+\sigma\epsilon$, $\epsilon\sim\mathcal N(0,I)$.</figcaption></figure>
+<h3>Example 5 – Reparameterisation and KL divergence</h3>
+<ul><li>Two latent dimensions: $\mu=(0.5,-0.2)$, $\sigma=(0.8,1.2)$, $\epsilon=(-1.2,0.5)$, and reconstruction loss $0.12$.</li></ul>
+<details open><summary>Solution</summary><div id="a5"></div></details>
+<h3>Interactive: reparameterisation</h3>
+<div class="box eq" id="vae"></div>
+
+<h2 id="s2">2. Transformers</h2>
+<ul><li>A Transformer uses <b>self-attention</b> to model relationships across all positions in a sequence simultaneously, capturing long-range dependencies effectively for translation, language modelling, and text generation.</li><li>Built around an encoder–decoder stack of self-attention and feed-forward layers, it processes all token positions <b>in parallel</b>—avoiding the sequential bottleneck of RNNs. Common variants include encoder-only models (BERT-style) and decoder-only models (GPT-style).</li></ul>
+<figure><img src="images/transformer_architecture.webp" alt="Transformer encoder and decoder"><figcaption>Fig 5 – Transformer: encoder (left) and decoder (right), each stacked $N$ times.</figcaption></figure>
+<h3>Architecture</h3>
+<ul><li><b>Input processing:</b> Input tokens are mapped to dense embeddings, and <b>positional encodings</b> are added so the model retains sequence order.</li></ul>
+<div class="sc"><table><tr><th>Block</th><th>Sub-layers, in order</th></tr>
+<tr><td>Encoder layer (× N)</td><td>Multi-head self-attention → Add &amp; Norm → Feed-forward → Add &amp; Norm</td></tr>
+<tr><td>Decoder layer (× N)</td><td>Masked multi-head attention → Add &amp; Norm → Encoder–decoder (cross) attention → Add &amp; Norm → Feed-forward → Add &amp; Norm</td></tr>
+<tr><td>Output head</td><td>Linear projection → Softmax → Next-token probabilities</td></tr></table></div>
+<ul><li><b>Add &amp; Norm:</b> A residual skip connection (as in ResNet) followed by <b>layer normalisation</b>, which normalises across the feature dimension of each token independently of batch size and sequence length.</li><li><b>Position-wise feed-forward network (FFN):</b> Applied independently at each position: $\mathrm{FFN}(x)=\max(0,xW_1+b_1)W_2+b_2$.</li><li><b>Masked self-attention:</b> Prevents decoder positions from attending to future tokens during training so generation remains strictly causal.</li><li><b>Cross-attention:</b> Queries come from the decoder, while keys and values come from the encoder’s final output.</li></ul>
+<h3>Attention mechanism</h3>
+<ul><li>Attention enables a model to focus on relevant parts of a sequence by assigning dynamic importance weights rather than treating every position equally.</li><li>Each token projects into three vectors: a <b>Query</b> $q$ (what information this token seeks), a <b>Key</b> $k$ (what each token advertises), and a <b>Value</b> $v$ (the content carried forward). Queries are matched against keys, and a softmax turns alignment scores into normalised weights summing to $1$.</li><li><b>Variants:</b> Self-attention (within a single sequence), cross-attention (decoder attending over encoder states), and multi-head attention (multiple attention projections computed in parallel).</li></ul>
+<h3>Scaled dot-product self-attention</h3>
+<ul><li>Token embeddings form matrix $X$; learned projection matrices yield $Q=XW^Q$, $K=XW^K$, and $V=XW^V$ with key/query dimension $d_k$.</li><li>$\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\dfrac{QK^{T}}{\sqrt{d_k}}\right)V$: compute raw dot-product scores $QK^T$, scale by $\sqrt{d_k}$, apply row-wise softmax, and multiply by $V$.</li><li>Each output row is a context-aware representation blending information across all attended tokens.</li></ul>
+<figure><img src="images/attention_scaled_dot_product.webp" alt="Scaled dot-product attention: MatMul, Scale, SoftMax, MatMul"><figcaption>Fig 6 – Scaled dot-product attention.</figcaption></figure>
+<div class="box"><p><b>Why divide by $\sqrt{d_k}$?</b> If the components of $q$ and $k$ are independent with mean $0$ and variance $1$, their dot product $q\cdot k$ has variance $d_k$. For large $d_k$, large-magnitude scores push softmax into saturation (one weight near $1$, others near $0$), yielding tiny gradients $p(1-p)\approx 0$. Dividing by $\sqrt{d_k}$ restores unit variance.</p></div>
+<h3>Example 6 – Full self-attention</h3>
+<ul><li>Three tokens (“The, cat, sat”), $d_k=2$: $X=\begin{bmatrix}1&amp;0\\0&amp;1\\1&amp;1\end{bmatrix}$, $W^Q=\begin{bmatrix}0.5&amp;0.2\\-0.3&amp;0.8\end{bmatrix}$, $W^K=\begin{bmatrix}0.4&amp;-0.1\\0.6&amp;0.3\end{bmatrix}$, and $W^V=\begin{bmatrix}0.7&amp;0.1\\-0.2&amp;0.9\end{bmatrix}$.</li></ul>
+<details open><summary>Solution</summary><div id="t1"></div></details>
+<h3>Example 7 – Why scaling matters</h3>
+<details open><summary>Solution</summary><div id="t2"></div></details>
+<h3>Example 8 – Causal mask</h3>
+<ul><li>Add $-\infty$ (represented numerically as a large negative value such as $-10^9$) above the main diagonal of the scaled score matrix from Example 6 before applying softmax so attention weights on future tokens become $0$.</li></ul>
+<details open><summary>Solution</summary><div id="t3"></div></details>
+<h3>Multi-head attention</h3>
+<ul><li>$X$ is projected into $h$ parallel subspaces $Q_i=XW_i^Q$, $K_i=XW_i^K$, $V_i=XW_i^V$, and each head independently computes $\mathrm{head}_i=\mathrm{softmax}\!\left(\dfrac{Q_iK_i^T}{\sqrt{d_k}}\right)V_i$.</li><li>The head outputs are concatenated and linearly projected: $\mathrm{MultiHead}=\mathrm{Concat}(\mathrm{head}_1,\dots,\mathrm{head}_h)W^O$. Setting $d_k=d_{\text{model}}/h$ keeps total compute comparable to single-head attention of width $d_{\text{model}}$.</li><li>Multiple heads allow the model to attend simultaneously to syntactic, semantic, and positional relationships.</li></ul>
+<figure><img src="images/attention_multi_head.webp" alt="Multi-head attention"><figcaption>Fig 7 – Multi-head attention: $N$ heads in parallel, then concatenate and project.</figcaption></figure>
+<h3>Example 9 – Parameter and attention matrix sizes</h3>
+<details open><summary>Solution</summary><div id="t4"></div></details>
+<h3>Interactive: self-attention explorer</h3>
+<ul><li>Four tokens with 2-D embeddings. Switch between two attention heads (different $W^Q, W^K$), toggle $\sqrt{d_k}$ scaling and causal masking, and inspect the attention heatmap (rows = querying token, columns = attended token).</li></ul>
+<div class="box eq" id="sa"></div>
+<h3>Positional encoding</h3>
+<ul><li>Because self-attention is permutation-equivariant, each position receives a unique encoding vector added to its token embedding so order information is preserved.</li><li><b>Absolute positional encoding (APE):</b> $P(k,2i)=\sin\!\left(\dfrac{k}{n^{2i/d}}\right)$ and $P(k,2i+1)=\cos\!\left(\dfrac{k}{n^{2i/d}}\right)$, where $k\in\{0,1,2,\dots\}$ is the token position, $2i$ and $2i+1$ index even and odd embedding dimensions, $d=d_{\text{model}}$ is the embedding dimension, and $n=10000$.</li><li><b>Relative positional encoding (RPE):</b> Encodes pairwise token distances directly inside the attention score calculation rather than adding fixed position vectors, helping models generalise better to sequence lengths longer than those seen during training (such as Rotary Position Embeddings, RoPE, and ALiBi).</li></ul>
+<div class="grid"><figure><img src="images/positional_encoding_absolute.webp" alt="Token embedding plus position embedding"><figcaption>Fig 8 – Absolute positional encoding.</figcaption></figure><figure><img src="images/positional_encoding_relative.webp" alt="Relative distances between tokens"><figcaption>Fig 9 – Relative positional encoding.</figcaption></figure></div>
+<h3>Example 10 – Positional encoding, $d=4$</h3>
+<details open><summary>Solution</summary><div id="t5"></div></details>
+<div class="box eq" id="pe"></div>
+
+<h2 id="s3">3. Energy-based models (EBMs)</h2>
+<ul><li>An EBM assigns a scalar <b>energy</b> $E(x)$ to every variable configuration: low energy corresponds to plausible (high-probability) states, while high energy corresponds to implausible states. Lower energy $\implies$ higher probability.</li><li>Key models in this family: Boltzmann machine (BM), restricted Boltzmann machine (RBM), and deep Boltzmann machine (DBM).</li></ul>
+<h3>Boltzmann machine</h3>
+<ul><li>An energy-based stochastic neural network over binary units $\{0,1\}$ that models a joint probability distribution over data. In a general Boltzmann machine, units are fully connected across visible–visible, hidden–hidden, and visible–hidden pairs.</li></ul>
+<figure><img src="images/boltzmann_machine.webp" alt="Boltzmann machine visible and hidden units"><figcaption>Fig 10 – Boltzmann machine: every unit is connected to every other unit.</figcaption></figure>
+<div class="box eq"><p>Energy of a binary configuration (visible $v$, hidden $h$), with interaction weights $L$ (visible–visible), $J$ (hidden–hidden), $w$ (visible–hidden), and biases $a$, $b$:</p><p>$E(v,h)=-\sum_ia_iv_i-\sum_jb_jh_j-\sum_{i,j}v_iw_{ij}h_j-\tfrac12\sum_{i,k}v_iL_{ik}v_k-\tfrac12\sum_{j,l}h_jJ_{jl}h_l$</p><p>Boltzmann distribution: $P(v,h)=\dfrac{e^{-E(v,h)}}{Z}$, where $Z=\sum_{v,h}e^{-E(v,h)}$ is the partition function. In an RBM, the intra-layer terms $L$ and $J$ are zero.</p></div>
+<ul><li>Training raises the probability of observed data by lowering the energy of data configurations relative to non-data configurations. Inference and training rely on stochastic sampling such as Gibbs sampling.</li></ul>
+<h3>Steps to predict with a Boltzmann machine</h3>
+<ol><li>Clamp the visible units to the observed input vector.</li><li>Initialise the hidden units (randomly or from their conditional probabilities given the visible units).</li><li>Compute each hidden unit’s activation probability given the current visible units and sample its binary state.</li><li>Recompute and sample the visible units from their conditional probabilities given the hidden units.</li><li>Alternate steps 3 and 4 (block Gibbs sampling) until the Markov chain reaches thermal equilibrium.</li><li>The network settles into low-energy configurations; the resulting visible vector serves as the reconstruction or completion.</li></ol>
+<div class="sc"><table><tr><th>Boltzmann machine</th><th>Feed-forward ANN</th></tr><tr><td>Energy-based probabilistic generative model</td><td>Deterministic input–output function approximator</td></tr><tr><td>Stochastic binary units and MCMC/Gibbs sampling</td><td>Deterministic weighted sums and activation functions</td></tr><tr><td>Trained by maximising data log-likelihood (lowering data energy)</td><td>Trained by minimising supervised loss via backpropagation</td></tr></table></div>
+<h3>Example 11 – The Boltzmann distribution</h3>
+<ul><li>Tiny binary RBM with visible units $v_1,v_2\in\{0,1\}$ and hidden unit $h\in\{0,1\}$: $a=(0.2,-0.1)$, $b=0.3$, $w_{11}=1.0$, $w_{21}=-0.5$, giving $E(v,h)=-0.2v_1+0.1v_2-0.3h-v_1h+0.5v_2h$.</li></ul>
+<details open><summary>Solution</summary><div id="e1"></div></details>
+<div class="box eq" id="bz"></div>
+<h3>Restricted Boltzmann machine (RBM)</h3>
+<ul><li>A practical Boltzmann machine variant whose graph is <b>bipartite</b>: connections exist only between visible and hidden units, with no visible–visible or hidden–hidden links.</li><li><b>Conditional independence:</b> Given one layer, all units in the opposite layer are conditionally independent: $P(h_j=1\mid v)=\sigma\!\big(b_j+\sum_iv_iw_{ij}\big)$ and $P(v_i=1\mid h)=\sigma\!\big(a_i+\sum_jw_{ij}h_j\big)$, enabling fast block Gibbs updates.</li></ul>
+<h3>Determination of gradients</h3>
+<ul><li>Objective: maximise the data log-likelihood $\mathcal L=\ln P(v)$. The gradient equals the difference between data-driven correlations and model-generated correlations:</li></ul>
+<div class="box eq"><p>$\dfrac{\partial\ln P(v)}{\partial w_{ij}}=\langle v_ih_j\rangle_{\text{data}}-\langle v_ih_j\rangle_{\text{model}}$ (positive phase minus negative phase)</p><p>$\Delta w_{ij}=\eta\big(\langle v_ih_j\rangle_{\text{data}}-\langle v_ih_j\rangle_{\text{model}}\big),\quad\Delta a_i=\eta\big(\langle v_i\rangle_{\text{data}}-\langle v_i\rangle_{\text{model}}\big),\quad\Delta b_j=\eta\big(\langle h_j\rangle_{\text{data}}-\langle h_j\rangle_{\text{model}}\big)$</p></div>
+<ul><li>Computing $\langle v_ih_j\rangle_{\text{model}}$ exactly requires summing over all $2^{n_v+n_h}$ states, which is intractable. <b>Contrastive divergence (CD-$k$)</b> approximates the negative phase using a short Gibbs chain started at the data $v$: sample $h\sim P(h\mid v)$, reconstruct $v'\sim P(v\mid h)$, compute $P(h'\mid v')$ (typically with $k=1$), and replace the model expectation with $v'P(h'\mid v')^T$.</li></ul>
+<h3>Example 12 – RBM Gibbs step and CD-1 update</h3>
+<ul><li>3 visible units, 2 hidden units: $W=\begin{bmatrix}0.5&amp;-0.4\\0.3&amp;0.8\\-0.6&amp;0.2\end{bmatrix}$, visible biases $a=(0,0,0)$, hidden biases $b=(0.1,-0.1)$, data $v=(1,0,1)$, uniform draws $u=(0.3,0.6)$, and learning rate $\eta=0.1$.</li></ul>
+<details open><summary>Solution</summary><div id="e2"></div></details>
+<h3>Interactive: RBM Gibbs sampling</h3>
+<div class="box eq" id="rb"></div>
+<h3>Deep Boltzmann machine (DBM)</h3>
+<ul><li>A deep undirected generative model with <b>multiple hidden layers</b> and symmetric connections between adjacent layers, capturing hierarchical feature representations through energy-based modelling and approximate inference.</li><li><b>Operation:</b> Clamp visible data and initialise hidden layers; alternate approximate inference updates (mean-field variational inference or persistent Gibbs sampling) across layers; update weights to lower the energy of data states relative to model samples.</li><li><b>DBM vs. DBN:</b> A Deep Belief Network (DBN) is a hybrid stack of RBMs trained greedily layer by layer whose upper layers form a directed generative model, whereas a DBM keeps <b>undirected</b> connections across all layers and is trained jointly.</li></ul>
+<div class="sc"><table><tr><th>Aspect</th><th>Boltzmann machine</th><th>Restricted Boltzmann machine</th><th>Deep Boltzmann machine</th></tr>
+<tr><td>Graph structure</td><td>Fully connected</td><td>Bipartite (visible $\leftrightarrow$ hidden)</td><td>Multi-layer bipartite stack</td></tr>
+<tr><td>Connections</td><td>Visible–visible, hidden–hidden, visible–hidden</td><td>Visible–hidden only</td><td>Adjacent layers only (undirected)</td></tr>
+<tr><td>Hidden layers</td><td>Single hidden layer</td><td>Single hidden layer</td><td>Multiple hidden layers</td></tr>
+<tr><td>Complexity</td><td>Very high</td><td>Moderate</td><td>High</td></tr>
+<tr><td>Training</td><td>Very slow and intractable on large inputs</td><td>Efficient via Contrastive Divergence (CD-$k$)</td><td>Computationally demanding (mean-field + MCMC)</td></tr>
+<tr><td>Practical efficiency</td><td>Low</td><td>High</td><td>Moderate</td></tr>
+<tr><td>Typical usage</td><td>Theoretical baseline</td><td>Collaborative filtering, pre-training, feature learning</td><td>Deep hierarchical generative modelling</td></tr></table></div>
+
+<h2 id="s4">4. MCMC and Gibbs sampling</h2>
+<h3>Markov chain Monte Carlo (MCMC)</h3>
+<ul><li>MCMC generates samples from complex, unnormalised probability distributions where direct sampling or exact integration of the partition function $Z$ is intractable. It is used to train energy-based models (RBMs, DBMs) and in Bayesian deep learning to approximate posterior distributions over weights.</li><li><b>Markov property:</b> The next state depends solely on the current state, not on the path taken to reach it. For example, the probability of slipping depends only on whether the ground is currently wet, not on whether rain or a car wash made it wet.</li></ul>
+<svg viewBox="0 0 460 120" style="max-width:460px;width:100%;display:block;margin:6px auto" role="img" aria-label="Rain and car wash lead to wet ground, which leads to slip"><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><ellipse cx="60" cy="30" rx="48" ry="20"/><ellipse cx="60" cy="90" rx="48" ry="20"/><ellipse cx="230" cy="60" rx="58" ry="22"/><ellipse cx="400" cy="60" rx="40" ry="20"/></g><g stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar)"><path d="M108 34L172 54"/><path d="M108 86L172 66"/><path d="M288 60L358 60"/></g><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs><text x="60" y="34" class="tt" style="font-size:12px">Rain</text><text x="60" y="94" class="tt" style="font-size:12px">Car wash</text><text x="230" y="64" class="tt" style="font-size:12px">Wet ground</text><text x="400" y="64" class="tt" style="font-size:12px">Slip</text></svg>
+<h3>Metropolis algorithm</h3>
+<ol><li>Initialise the chain at an arbitrary state $x$.</li><li>Propose a candidate state $x'$ from a symmetric proposal distribution (e.g., $x'=x+\delta$).</li><li>Compute the acceptance probability using the unnormalised target density $\tilde p$: $\alpha=\min\!\big(1,\ \tilde p(x')/\tilde p(x)\big)$ (any unknown normalising constant $Z$ cancels in the ratio).</li><li>Always accept if $\tilde p(x')\ge\tilde p(x)$; otherwise draw $u\sim U(0,1)$ and accept ($x\leftarrow x'$) if $u&lt;\alpha$, or reject and remain at $x$.</li><li>Repeat for many iterations and discard initial transient samples (<b>burn-in</b>) before computing expectations.</li></ol>
+<ul><li><b>Advantages:</b> Scales to complex, high-dimensional, unnormalised densities across Bayesian inference, deep learning, and statistical physics. <b>Disadvantages:</b> Sequential sampling can be slow, samples are autocorrelated, and assessing convergence is non-trivial.</li></ul>
+<h3>Example 13 – A Metropolis chain</h3>
+<ul><li>Unnormalised target $\tilde p(x)=e^{-x^2/2}$; start at $x=3$; proposals $\delta=(-1.2,0.8,-0.9,1.5,-1.0,0.4,-0.7,1.1)$; uniform draws $u=(0.3,0.7,0.1,0.9,0.5,0.2,0.8,0.4)$.</li></ul>
+<details open><summary>Solution</summary><div id="m1"></div></details>
+<h3>Example 14 – A Markov chain settles into its stationary distribution</h3>
+<ul><li>Two-state weather chain: $\text{Sun}\to\text{Sun}=0.8$, $\text{Sun}\to\text{Rain}=0.2$, $\text{Rain}\to\text{Sun}=0.4$, $\text{Rain}\to\text{Rain}=0.6$, starting with $P_0(\text{Sun})=1$.</li></ul>
+<details open><summary>Solution</summary><div id="m2"></div></details>
+<h3>Interactive: Metropolis sampler</h3>
+<ul><li>Target: a bimodal mixture of two Gaussians. A tiny step size explores slowly, whereas an overly large step size causes frequent rejections. Samples before burn-in are discarded.</li></ul>
+<div class="box eq" id="mc"></div>
+<h3>Gibbs sampling</h3>
+<ul><li>A special case of Metropolis–Hastings with acceptance probability $1$: each variable is updated sequentially by sampling from its exact conditional distribution given the current values of all other variables.</li><li>For continuous Gaussian variables, conditionals remain Gaussian: $P(x\mid y)=\dfrac1{\sqrt{2\pi\sigma^2}}e^{-(x-\mu)^2/2\sigma^2}$. For a bivariate standard normal with correlation $\rho$, $x\mid y\sim\mathcal N(\rho y,\,1-\rho^2)$.</li></ul>
+<ol><li>Initialise $(X,Y)$.</li><li>Sample $X^{(t+1)}\sim p(X\mid Y^{(t)})$.</li><li>Sample $Y^{(t+1)}\sim p(Y\mid X^{(t+1)})$.</li><li>Repeat; after discarding burn-in, the pairs $(X^{(t)},Y^{(t)})$ approximate samples from the joint distribution $p(X,Y)$.</li></ol>
+<ul><li><b>In an RBM:</b> Clamp visible units to data $v$, sample all hidden units simultaneously from $P(h\mid v)$, then sample all visible units from $P(v\mid h)$, alternating block updates to approximate model expectations.</li></ul>
+<h3>Example 15 – Gibbs sampling on a discrete pair</h3>
+<ul><li>Joint distribution $p(X,Y)$: $(0,0)=0.4$, $(0,1)=0.1$, $(1,0)=0.2$, $(1,1)=0.3$, giving conditionals $p(X{=}1\mid Y{=}0)=0.2/0.6$, $p(X{=}1\mid Y{=}1)=0.3/0.4$, $p(Y{=}1\mid X{=}0)=0.1/0.5$, and $p(Y{=}1\mid X{=}1)=0.3/0.5$.</li></ul>
+<details open><summary>Solution</summary><div id="m3"></div></details>
+<h3>Interactive: Gibbs sampling on a correlated Gaussian</h3>
+<ul><li>High correlation $\rho$ forces the axis-aligned sampler into narrow staircase steps (slow mixing). The first 15 steps are plotted as a trajectory.</li></ul>
+<div class="box eq" id="gb"></div>
+
+<h2 id="s5">5. Generative adversarial networks (GANs)</h2>
+<ul><li>Two neural networks train in an adversarial game: a <b>generator</b> $G$ maps random latent noise $z$ to synthetic samples $G(z)$, and a <b>discriminator</b> $D$ estimates the probability that a sample comes from real data rather than $G$: $\min_G\max_D\ V(D,G)=\mathbb E_x[\ln D(x)]+\mathbb E_z[\ln(1-D(G(z)))]$.</li><li>$D$ is trained to push $D(x)\to 1$ on real inputs and $D(G(z))\to 0$ on generated inputs, while $G$ is trained to fool $D$ into outputting $D(G(z))\to 1$. At the theoretical Nash equilibrium ($p_g=p_{\text{data}}$), $D(x)=0.5$ everywhere.</li><li>Unlike a VAE, a GAN requires no explicit density model or pixel-wise reconstruction loss; GAN samples are often visually sharper, though training can suffer from instability and <b>mode collapse</b> (in practice, $G$ often maximises $\mathbb E_z[\ln D(G(z))]$ to avoid vanishing gradients early in training).</li></ul>
+<h3>Example 16 – Value of the minimax game</h3>
+<details open><summary>Solution</summary><div id="n1"></div></details>
+
+<h2 id="s6">6. Application problems</h2>
+<h3>Problem 1 – Choose the model</h3>
+<p>Select the best model for each scenario: (a) detecting machine faults from vibration sensors when only healthy baseline data is available; (b) restoring noisy CCTV video frames; (c) generating new face-like images with smooth latent interpolation; (d) learning a compact 32-number representation of 784-pixel digits; (e) modelling a joint distribution with a small bipartite stochastic network; (f) translating a long legal paragraph.</p>
+<details><summary>Solution</summary><div class="sc"><table><tr><th>Task</th><th>Model</th><th>Reason</th></tr><tr><td>(a)</td><td>Autoencoder with reconstruction-error threshold</td><td>Trained exclusively on healthy data; anomalous vibrations produce high reconstruction error.</td></tr><tr><td>(b)</td><td>Denoising autoencoder</td><td>Trained to map artificially corrupted frames back to clean ground-truth frames.</td></tr><tr><td>(c)</td><td>VAE (or GAN)</td><td>KL-regularised Gaussian latent space supports smooth sampling and interpolation.</td></tr><tr><td>(d)</td><td>Undercomplete autoencoder</td><td>32-unit bottleneck enforces $24.5\times$ compression.</td></tr><tr><td>(e)</td><td>RBM</td><td>Bipartite undirected stochastic graph trained efficiently with Contrastive Divergence.</td></tr><tr><td>(f)</td><td>Transformer</td><td>Multi-head self-attention captures long-range cross-clause dependencies in parallel.</td></tr></table></div></details>
+<h3>Problem 2 – Attention memory</h3>
+<p>With $8$ attention heads stored in <code>float32</code> ($4$ bytes per entry), how much memory in binary mebibytes ($\text{MiB}$, where $1\text{ MiB}=2^{20}\text{ bytes}$) does one attention weight matrix per layer require for $512$ tokens and for $4096$ tokens? How does memory scale with sequence length?</p>
+<details><summary>Solution</summary><div id="q2"></div></details>
+<h3>Problem 3 – RNN or Transformer on a 1000-token document?</h3>
+<p>Compare the number of sequential time steps and the maximum path length between the first and last token in a 1000-token document.</p>
+<details><summary>Solution</summary><ul><li><b>RNN:</b> Requires $1000$ sequential steps per layer (cannot be parallelised across time), and signals between token $1$ and token $1000$ traverse $1000$ recurrent transformations, making gradient vanishing severe.</li><li><b>Transformer:</b> Processes all $1000$ positions in $1$ parallel step per layer, with a direct $O(1)$ path length between any pair of tokens.</li><li><b>Trade-off:</b> Each self-attention matrix stores $1000^2=10^6$ entries per head per layer, growing quadratically as $O(n^2)$ with sequence length $n$.</li></ul></details>
+<h3>Problem 4 – A VAE produces blurry images and KL ≈ 0</h3>
+<p>All approximate posteriors collapse to $q_\phi(z\mid x)\approx\mathcal N(0,I)$ and generated samples ignore the conditioning input. Diagnose and fix.</p>
+<details><summary>Solution</summary><ul><li>This is <b>posterior collapse</b>: the KL penalty dominates early in training, driving the encoder to output the prior $\mathcal N(0,I)$ while an expressive decoder ignores $z$.</li><li>Fixes: gradually anneal the KL weight from $0$ to $1$ (KL warm-up), use a smaller KL weight ($\beta$-VAE with $\beta&lt;1$), weaken the decoder capacity, or use free-bits thresholding on the KL term.</li></ul></details>
+<h3>Problem 5 – Choosing latent dimension</h3>
+<p>For $28\times28$ images ($784$ pixels), validation MSE is $0.031$ at latent dimension $16$ and $0.009$ at latent dimension $64$, with a target MSE below $0.010$. Compare compression ratios and choose.</p>
+<details><summary>Solution</summary><div id="q5"></div></details>
+<h3>Problem 6 – MCMC effective sample size</h3>
+<p>An MCMC chain runs for $10{,}000$ iterations with a burn-in of $1{,}000$ steps and an integrated autocorrelation time of $10$. How many effectively independent samples are obtained?</p>
+<details><summary>Solution</summary><ul><li>Post-burn-in samples retained: $10{,}000-1{,}000=9{,}000$.</li><li>Effective sample size $\text{ESS}\approx 9{,}000/10=\mathbf{900}$: consecutive draws are correlated, so roughly $1$ in $10$ samples contributes independent information.</li><li>To increase ESS, run the chain longer or tune the proposal step size to balance acceptance rate against autocorrelation.</li></ul></details>
+
+<h2 id="s7">7. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key points</th></tr>
+<tr><td>Autoencoders</td><td>Encoder $\to$ bottleneck $z \to$ decoder; loss $\lVert x-x'\rVert^2$. Undercomplete: $\dim z&lt;\dim x$; sparse: activation penalty; denoising: clean target; VAE: $z=\mu+\sigma\odot\epsilon$, loss = reconstruction + KL.</td></tr>
+<tr><td>Attention</td><td>$\mathrm{softmax}(QK^T/\sqrt{d_k})V$; multi-head = parallel heads + $W^O$; causal mask blocks future tokens; cross-attention uses encoder $K,V$.</td></tr>
+<tr><td>Transformer</td><td>Embeddings + positional encoding; encoder/decoder stacks with Add &amp; Norm and FFN; parallel $O(n^2)$ self-attention.</td></tr>
+<tr><td>Positional encoding</td><td>Sin/cos waves with base $n=10000$; relative encodings (RoPE, ALiBi) use pairwise token distances.</td></tr>
+<tr><td>Boltzmann machines</td><td>$P=e^{-E}/Z$; BM fully connected; RBM bipartite; DBM multi-layer undirected; gradient = data $-$ model correlations; trained via CD-$k$.</td></tr>
+<tr><td>MCMC / Gibbs</td><td>Markov property; Metropolis accepts with $\min(1,\tilde p(x')/\tilde p(x))$; discard burn-in; Gibbs samples each variable from its conditional.</td></tr>
+<tr><td>GAN</td><td>Generator vs. discriminator minimax game; theoretical equilibrium at $D(x)=0.5$.</td></tr></table></div>
+</main>
 </div>
 
-
-<div class="container">
-
-<div class="card">
-
-<h2 class="topic-heading">5.1 Auto Encoders</h2>
-
-<div class="image">
-<img src="images/unit5_1.webp"
-     alt="5.1 Auto Encoders">
-</div>
-
-<h2 class="topic-heading">5.2 Types of Auto Encoders</h2>
-
-<div class="image">
-<img src="images/unit5_2a.webp"
-     alt="5.2 Types of Auto Encoders">
-<img src="images/unit5_2b.webp"
-     alt="5.2 Types of Auto Encoders">
-</div>
-<h2 class="topic-heading">5.3 Transformers</h2>
-
-<div class="image">
-<img src="images/unit5_3.webp"
-     alt="5.3 Transformers">
-</div>
-
-
-<h2 class="topic-heading">5.4 Positional Encoding</h2>
-
-<div class="image">
-<img src="images/unit5_4.webp"
-     alt="5.4 Positional Encoding">
-
-</div>
-
-<h2 class="topic-heading">5.5 Attention Mechanism</h2>
-
-<div class="image">
-<img src="images/unit5_5a.webp"
-     alt="5.5 Attention Mechanism">
-<img src="images/unit5_5b.webp"
-     alt="5.5 Attention Mechanism">
-</div>
-
-<h2 class="topic-heading">5.6 Boltzmen Machines</h2>
-
-<div class="image">
-<img src="images/unit5_6a.webp"
-     alt="5.6 Boltzmen Machines">
-<img src="images/unit5_6b.webp"
-     alt="5.6 Boltzmen Machines">
-<img src="images/unit5_6c.webp"
-     alt="5.6 Boltzmen Machines">
-</div>
-
-
-<h2 class="topic-heading">5.7 Markov Chain Monte Carlo (MCMC) and Gibbs Sampling</h2>
-
-<div class="image">
-<img src="images/unit5_7.webp"
-     alt="5.7 Markov Chain Monte Carlo (MCMC) and Gibbs Sampling">
-
-</div>
-   
-
-
-</div>
-
-<div class="buttons">
-
-<a class="btn" href="index.html">⬅ Back to Deep Learning</a>
-
-
-
-<a class="btn" href="../index.html">🏠 Home</a>
-
-</div>
-
-</div>
-
-<footer>
-
-© 2026 D. Kiran Prasad
-
+<!-- Common portal footer -->
+<footer class="ug-page-footer">
+    <span class="developer">Developed by D.KIRAN PRASAD</span>
+    <span class="copyright">| &nbsp;© Upeed Gurukul 2026</span>
 </footer>
+
 <script>
+// Load dynamic navbar from root folder
+(function () {
+    if (!window.__commonNavInit) {
+        window.__commonNavInit = true;
 
-window.onscroll = function(){
+        function closeAllDropdowns(exceptDd) {
+            document.querySelectorAll("#nav-placeholder .nav-dd").forEach(function (dd) {
+                if (dd !== exceptDd) {
+                    dd.classList.remove("open");
+                    var btn = dd.querySelector(".nav-dd-btn");
+                    if (btn) btn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
 
-    let scrollTop = document.documentElement.scrollTop;
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest("#nav-placeholder .nav-dd-btn");
+            var insideDd = e.target.closest("#nav-placeholder .nav-dd");
 
-    let scrollHeight = document.documentElement.scrollHeight -
-                       document.documentElement.clientHeight;
+            if (btn) {
+                var parentDd = btn.closest(".nav-dd");
+                var willOpen = !parentDd.classList.contains("open");
+                closeAllDropdowns(willOpen ? parentDd : null);
+                parentDd.classList.toggle("open", willOpen);
+                btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                return;
+            }
 
-    let progress = (scrollTop / scrollHeight) * 100;
+            if (!insideDd) {
+                closeAllDropdowns(null);
+            }
+        });
 
-    document.getElementById("progress-bar").style.width = progress + "%";
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeAllDropdowns(null);
+            }
+        });
+    }
 
-};
+    fetch('/navbar.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Navbar fetch failed');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('nav-placeholder').innerHTML = data;
+        })
+        .catch(() => {
+            document.getElementById('nav-placeholder').innerHTML =
+                '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+        });
+})();
 
+function updateReadingProgress() {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("progress-bar").style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
+window.addEventListener("load", updateReadingProgress);
+
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+
+const th=Math.tanh,mv=(M,v)=>M.map(r=>r.reduce((s,m,j)=>s+m*v[j],0)),fv=v=>'('+v.map(x=>f(x,3)).join(', ')+')',sm=z=>{const e=z.map(Math.exp),S=e.reduce((a,b)=>a+b);return e.map(v=>v/S)};
+const mm=(A,B)=>A.map(r=>B[0].map((_,j)=>r.reduce((s,a,k)=>s+a*B[k][j],0))),tp=A=>A[0].map((_,j)=>A.map(r=>r[j])),mt=(M,rl,cl)=>T(['',...cl],M.map((r,i)=>({d:[rl[i],...r.map(x=>f(x,3))]})));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gs=r=>Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r());
+function ctl(id,spec,cb){const c=$(id);c.innerHTML='<div class="ctl">'+spec.map(([n,a,b,v,s])=>`${n} <input type="range" min="${a}" max="${b}" step="${s||.05}" value="${v}" data-n="${n}"> <b>${v}</b>`).join(' &nbsp; ')+'</div><div class="out"></div>';
+const run=()=>{const v={};c.querySelectorAll('input').forEach(e=>{v[e.dataset.n]=+e.value;e.nextElementSibling.textContent=e.value});c.querySelector('.out').innerHTML=cb(v)};c.querySelectorAll('input').forEach(e=>e.oninput=run);run()}
+const chips=o=>'<p>'+Object.entries(o).map(([k,v])=>`<span class="chip">${k} = <b>${typeof v=='number'?f(v,3):v}</b></span>`).join('')+'</p>';
+const hist=(S,xr,nb,dn,W=480,H=200)=>{const m=30,bw=(xr[1]-xr[0])/nb,c=Array(nb).fill(0);S.forEach(v=>{const k=Math.floor((v-xr[0])/bw);if(k>=0&&k<nb)c[k]++});const mx=Math.max(...c,1)/(S.length*bw||1),dm=Math.max(...Array.from({length:100},(_,i)=>dn(xr[0]+(xr[1]-xr[0])*i/99))),ym=Math.max(mx,dm)*1.1,X=v=>m+(v-xr[0])/(xr[1]-xr[0])*(W-m-8),Y=v=>H-24-v/ym*(H-40);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-8}" y1="${H-24}" y2="${H-24}"/>`;c.forEach((n,i)=>{const h=n/(S.length*bw||1);s+=`<rect x="${X(xr[0]+i*bw)+1}" y="${Y(h)}" width="${Math.max(1,X(xr[0]+bw)-X(xr[0])-2)}" height="${H-24-Y(h)}" fill="var(--ac)" opacity=".55"/>`});
+s+=`<path class="c2" style="stroke-dasharray:none;stroke:var(--wa);stroke-width:2.2" d="${Array.from({length:100},(_,i)=>{const x=xr[0]+(xr[1]-xr[0])*i/99;return(i?'L':'M')+X(x).toFixed(1)+' '+Y(dn(x)).toFixed(1)}).join('')}"/>`;return s+`<text x="${xr[0]<0?X(0):m}" y="${H-6}" class="tt">${xr[0]}…${xr[1]}</text></svg>`};
+// ---- autoencoders
+(()=>{const x=[1,0,1,.5],We=[[.5,-.3,.4,.1],[.2,.6,-.5,.3]],Wd=[[.6,.1],[-.2,.5],[.5,-.4],[.3,.2]],a=mv(We,x),z=a.map(th),y=mv(Wd,z),e=y.map((v,i)=>v-x[i]);
+$('a1').innerHTML=`<ul><li>Encoder: W<sub>e</sub>x = ${fv(a)}, so z = tanh = <b>${fv(z)}</b> (4 values compressed into 2).</li><li>Decoder: x′ = W<sub>d</sub>z = <b>${fv(y)}</b>.</li><li>Errors x′ − x = ${fv(e)}; squared: ${fv(e.map(v=>v*v))}.</li></ul><p class="res">MSE = ${f(e.reduce((s,v)=>s+v*v,0)/4)}</p><p>Training adjusts W<sub>e</sub> and W<sub>d</sub> by backpropagation to shrink this error.</p>`})();
+(()=>{const r=.05,rh=[.2,.05,.01],kl=q=>r*Math.log(r/q)+(1-r)*Math.log((1-r)/(1-q)),k=rh.map(kl),h=[.9,0,.05,0,.4];
+$('a2').innerHTML=T(['Unit','mean activation ρ̂','KL(ρ‖ρ̂)'],rh.map((q,i)=>({d:[i+1,q,f(k[i])]})))+`<p>Sparsity penalty Ω = ${f(k.reduce((a,b)=>a+b))}: it is 0 for the unit at the target 0.05, and larger the further a unit’s activity is from it (the unit at 0.2 is penalised most, and the over-quiet unit at 0.01 is also penalised).</p><p>L1 alternative: Ω = Σ|h| = ${f(h.reduce((a,b)=>a+Math.abs(b),0))}, penalty λΩ = <b>${f(.1*h.reduce((a,b)=>a+Math.abs(b),0))}</b>.</p>`})();
+(()=>{const x=[1,0,1,.5],c=[1,0,0,.5],y=[.9,.1,.8,.4],L=t=>y.reduce((s,v,i)=>s+(v-t[i])**2,0)/4;
+$('a3').innerHTML=T(['Target','Loss = mean (x′ − target)²'],[{d:['clean x '+fv(x),f(L(x),4)]},{d:['corrupted x̃ '+fv(c),f(L(c),4)]}])+`<p>Scored against the corrupted input, the loss is ${f(L(c))}, rewarding the network for copying the missing third value as 0. Scored against the <b>clean</b> input, it is ${f(L(x))}: the network must infer the masked value (0.8 vs. the true 1), which is the core objective of denoising.</p>`})();
+(()=>{const tr=[.02,.03,.025,.04,.03,.035,.028,.032],m=tr.reduce((a,b)=>a+b)/8,sd=Math.sqrt(tr.reduce((a,b)=>a+(b-m)**2,0)/8),th_=m+3*sd,te=[.03,.12,.04,.35,.027];
+$('a4').innerHTML=`<p>μ = ${f(m,5)}, σ = ${f(sd,5)}, threshold μ + 3σ = <b>${f(th_,4)}</b>.</p>`+T(['Test sample','Error','Verdict'],te.map((e,i)=>({d:[i+1,e,e>th_?'<b>anomaly</b>':'normal']})))})();
+(()=>{const r=rng(5),pts=[];for(let i=0;i<40;i++){const t=(i/39-.5)*6,n=gs(r)*.4,c=Math.cos(.5236),s=Math.sin(.5236);pts.push([t*c-n*s,t*s+n*c])}
+const sxx=pts.reduce((a,p)=>a+p[0]*p[0],0)/40,syy=pts.reduce((a,p)=>a+p[1]*p[1],0)/40,sxy=pts.reduce((a,p)=>a+p[0]*p[1],0)/40,best=((.5*Math.atan2(2*sxy,sxx-syy))*180/Math.PI+180)%180;
+ctl('pca',[['angle°',0,180,90,1]],v=>{const a=v['angle°']*Math.PI/180,u=[Math.cos(a),Math.sin(a)],W=300,X=t=>150+t*32,Y=t=>150-t*32;let err=0,s=`<svg viewBox="0 0 ${W} ${W}" style="max-width:300px"><line class="ax" x1="0" x2="${W}" y1="150" y2="150"/><line class="ax" x1="150" x2="150" y1="0" y2="${W}"/><line class="c1" x1="${X(-5*u[0])}" y1="${Y(-5*u[1])}" x2="${X(5*u[0])}" y2="${Y(5*u[1])}"/>`;
+pts.forEach(p=>{const d=p[0]*u[0]+p[1]*u[1],q=[d*u[0],d*u[1]];err+=(p[0]-q[0])**2+(p[1]-q[1])**2;s+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="var(--wa)" opacity=".6"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="var(--ac)"/>`});
+return `<div class="cv">${s}</svg></div><p>Mean squared reconstruction error: <b>${f(err/40,3)}</b>. The optimal direction (the first principal component) is about <b>${f(best,0)}°</b>.</p>`})})();
+(()=>{const D=['11111110','00000110','00001100','00011000','00110000','00110000','00110000','00000000'],r=rng(11),G=Array.from({length:64},()=>gs(r)),U=Array.from({length:64},()=>r());
+const grid=g=>{let s='<svg viewBox="0 0 160 160" style="max-width:160px;display:inline-block;margin:4px">';g.forEach((v,i)=>{const c=Math.round(255*(1-Math.max(0,Math.min(1,v))));s+=`<rect x="${(i%8)*20}" y="${Math.floor(i/8)*20}" width="20" height="20" fill="rgb(${c},${c},${c})" stroke="#888" stroke-width=".3"/>`});return s+'</svg>'},cl=D.join('').split('').map(Number);
+ctl('cor',[['noise σ',0,1,.3,.05],['mask %',0,80,20,5]],v=>{const c=cl.map((x,i)=>U[i]*100<v['mask %']?0:Math.max(0,Math.min(1,x+v['noise σ']*G[i]))),mse=c.reduce((s,x,i)=>s+(x-cl[i])**2,0)/64;return `<div class="cv" style="text-align:center">${grid(cl)}${grid(c)}</div><p class="note">Left: clean 8×8 image. Right: corrupted input passed to the denoising autoencoder, which must reconstruct the left image. Mean squared corruption: <b>${f(mse,3)}</b>.</p>`})})();
+(()=>{const r=rng(2),N=[],A=[];for(let i=0;i<40;i++)N.push(.01+.04*r());for(let i=0;i<6;i++)A.push(.15+.35*r());
+ctl('anom',[['threshold',.02,.5,.1,.01]],v=>{const t=v.threshold,tp=A.filter(e=>e>t).length,fp=N.filter(e=>e>t).length,fn=A.length-tp,W=480,X=e=>20+e/.5*(W-40),rr=rng(9);let s=`<svg viewBox="0 0 ${W} 110"><line class="ax" x1="20" x2="${W-20}" y1="90" y2="90"/>`;
+N.forEach(e=>s+=`<circle cx="${X(e)}" cy="${30+rr()*50}" r="4" fill="var(--ac)"/>`);A.forEach(e=>s+=`<circle cx="${X(e)}" cy="${30+rr()*50}" r="5" fill="var(--wa)"/>`);s+=`<line x1="${X(t)}" x2="${X(t)}" y1="10" y2="90" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${W/2}" y="106" class="tt">reconstruction error (blue = normal, orange = anomaly)</text></svg>`;
+return `<div class="lc">${s}</div>`+chips({'caught':tp+' / '+A.length,'false alarms':fp,precision:tp+fp?tp/(tp+fp):0,recall:tp/A.length})})})();
+(()=>{const mu=[.5,-.2],sg_=[.8,1.2],ep=[-1.2,.5],z=mu.map((m,i)=>m+sg_[i]*ep[i]),kl=mu.map((m,i)=>-.5*(1+Math.log(sg_[i]**2)-m*m-sg_[i]**2));
+$('a5').innerHTML=T(['Dim','μ','σ','ε','z = μ + σε','KL term −½(1 + ln σ² − μ² − σ²)'],[0,1].map(i=>({d:[i+1,mu[i],sg_[i],ep[i],f(z[i]),f(kl[i])]})))+`<p>KL = ${f(kl[0]+kl[1])}; total loss = 0.12 + ${f(kl[0]+kl[1])} = <b>${f(.12+kl[0]+kl[1])}</b>. The KL term is 0 if and only if μ = 0 and σ = 1 in every dimension.</p>`})();
+(()=>{const r=rng(4),E=Array.from({length:3000},()=>gs(r)),nd=x=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI);
+ctl('vae',[['mu',-2,2,.5,.1],['sigma',.2,2,.8,.05]],v=>{const S=E.map(e=>v.mu+v.sigma*e),kl=-.5*(1+Math.log(v.sigma**2)-v.mu**2-v.sigma**2);return `<div class="lc">${hist(S,[-6,6],40,nd)}</div><p class="note">Bars: distribution of z = μ + σε. Orange curve: the prior N(0,1).</p>`+chips({'KL per dimension':kl})})})();
+// ---- transformers
+function attn(X,WQ,WK,WV,sc,mask){const Q=mm(X,WQ),K=mm(X,WK),V=mm(X,WV),d=Q[0].length,S=mm(Q,tp(K)),Sc=S.map(r=>r.map(v=>sc?v/Math.sqrt(d):v)),M=Sc.map((r,i)=>r.map((v,j)=>mask&&j>i?-1e9:v)),A=M.map(sm);return{Q,K,V,S,Sc,M,A,O:mm(A,V)}}
+(()=>{const X=[[1,0],[0,1],[1,1]],R=attn(X,[[.5,.2],[-.3,.8]],[[.4,-.1],[.6,.3]],[[.7,.1],[-.2,.9]],1,0),rl=['The','cat','sat'];
+$('t1').innerHTML=`<p><b>Q, K, V</b> (rows = tokens)</p><div class="grid"><div>${mt(R.Q,rl,['q₁','q₂'])}</div><div>${mt(R.K,rl,['k₁','k₂'])}</div><div>${mt(R.V,rl,['v₁','v₂'])}</div></div><p><b>Scores QKᵀ</b> and <b>scaled</b> (÷√2 = ${f(Math.SQRT2)})</p><div class="grid"><div>${mt(R.S,rl,rl)}</div><div>${mt(R.Sc,rl,rl)}</div></div><p><b>Attention weights</b> (softmax per row; each row sums to 1) and <b>output</b> = weights × V</p><div class="grid"><div>${mt(R.A,rl,rl)}</div><div>${mt(R.O,rl,['o₁','o₂'])}</div></div>`;
+const m=attn(X,[[.5,.2],[-.3,.8]],[[.4,-.1],[.6,.3]],[[.7,.1],[-.2,.9]],1,1);$('t3').innerHTML=`<p>Masked scaled scores (−∞ above the diagonal) → weights:</p>${mt(m.A,rl,rl)}<p>Row 1 attends only to itself (weight 1), row 2 to tokens 1–2, and row 3 to all three: no token sees the future. New output: ${mt(m.O,rl,['o₁','o₂'])}</p>`})();
+(()=>{const g=(a,b)=>{const p=sm([a,b])[0];return[f(p,4),f(p*(1-p),4)]},u=g(8,0),s=g(1,0);
+$('t2').innerHTML=`<ul><li>With d<sub>k</sub> = 64, a typical dot-product score is around √64 = 8. Raw scores (8, 0): weight on the first token = ${u[0]}, gradient p(1−p) = <b>${u[1]}</b> (saturated).</li><li>Scaled by √64 = 8: scores (1, 0): weight = ${s[0]}, gradient = <b>${s[1]}</b>—about ${f((sm([1,0])[0]*(1-sm([1,0])[0]))/(sm([8,0])[0]*(1-sm([8,0])[0])),0)} times larger, so gradients continue flowing.</li></ul>`})();
+(()=>{const dm=512,h=8,n=512,N=4096;$('t4').innerHTML=`<ul><li>d<sub>model</sub> = ${dm}, h = ${h} heads, so d<sub>k</sub> = ${dm/h}.</li><li>W<sup>Q</sup>, W<sup>K</sup>, W<sup>V</sup>, and W<sup>O</sup> are each ${dm}×${dm} = ${(dm*dm).toLocaleString()} weights: <b>${(4*dm*dm).toLocaleString()}</b> weights in one attention block (excluding biases).</li><li>Feed-forward network with d<sub>ff</sub> = 2048: ${dm}·2048 + 2048 + 2048·${dm} + ${dm} = <b>${(2*dm*2048+2048+dm).toLocaleString()}</b> parameters.</li><li>Attention matrix for n = ${n} tokens: ${n}² = ${(n*n).toLocaleString()} entries per head, or ${(n*n*h).toLocaleString()} across ${h} heads; for n = ${N}, it is ${(N*N*h).toLocaleString()}—${(N/n)**2} times larger.</li></ul>`})();
+const SA={tok:['The','cat','sat','down'],X:[[.9,.1],[.2,.8],[.5,.6],[.1,.9]],h:[{Q:[[1,.2],[.1,1]],K:[[1,-.2],[.2,1]]},{Q:[[.3,-.8],[.9,.2]],K:[[-.5,.7],[.4,.1]]}],V:[[1,0],[0,1]]};
+ctl('sa',[['head',1,2,1,1],['scale',0,1,1,1],['mask',0,1,0,1]],v=>{const R=attn(SA.X,SA.h[v.head-1].Q,SA.h[v.head-1].K,SA.V,v.scale,v.mask);
+return `<div class="sc"><table><tr><th>asks ↓ / attends →</th>${SA.tok.map(t=>'<th>'+t+'</th>').join('')}</tr>${R.A.map((r,i)=>`<tr><td><b>${SA.tok[i]}</b></td>${r.map(w=>`<td style="background:color-mix(in srgb,var(--ac) ${Math.round(w*100)}%,var(--card));color:${w>.55?'#fff':'inherit'}">${f(w,2)}</td>`).join('')}</tr>`).join('')}</table></div><p class="note">head ${v.head}, scaling ${v.scale?'on':'off'}, causal mask ${v.mask?'on':'off'}. Output vectors: ${R.O.map((o,i)=>SA.tok[i]+' '+fv(o)).join('; ')}</p>`});
+(()=>{const pe=(k,j,d)=>{const i=Math.floor(j/2),a=k/Math.pow(10000,2*i/d);return j%2?Math.cos(a):Math.sin(a)};
+$('t5').innerHTML=T(['Position k','PE(k,0) = sin(k)','PE(k,1) = cos(k)','PE(k,2) = sin(k/100)','PE(k,3) = cos(k/100)'],[0,1,2,3].map(k=>({d:[k,...[0,1,2,3].map(j=>f(pe(k,j,4),4))]})))+'<p>For d = 4 and n = 10000: dimensions 0–1 use frequency 1/10000<sup>0</sup> = 1 (fast), while dimensions 2–3 use 1/10000<sup>2/4</sup> = 1/100 (slow). Every position receives a distinct vector, and nearby positions share similar slow components.</p>';
+ctl('pe',[['d',4,32,16,4],['positions',8,40,24,2]],v=>{const d=v.d,P=v.positions,c=Math.floor(480/P),h=Math.min(14,Math.floor(220/d));let s=`<svg viewBox="0 0 ${P*c} ${d*h}" style="max-width:520px">`;for(let k=0;k<P;k++)for(let j=0;j<d;j++){const x=pe(k,j,d);s+=`<rect x="${k*c}" y="${j*h}" width="${c}" height="${h}" fill="${x>=0?'var(--ac)':'var(--wa)'}" opacity="${Math.abs(x).toFixed(2)}"/>`}return `<div class="cv">${s}</svg></div><p class="note">Heatmap of positional encoding: columns = positions, rows = embedding dimensions (blue positive, orange negative). Early dimensions oscillate rapidly, while later dimensions vary slowly.</p>`})})();
+// ---- EBM
+(()=>{const a=[.2,-.1],b=.3,w=[1,-.5],S=[];for(let v1=0;v1<2;v1++)for(let v2=0;v2<2;v2++)for(let h=0;h<2;h++){const E=-(a[0]*v1+a[1]*v2+b*h+w[0]*v1*h+w[1]*v2*h);S.push({v1,v2,h,E,w:Math.exp(-E)})}const Z=S.reduce((s,x)=>s+x.w,0);
+$('e1').innerHTML=T(['v₁','v₂','h','E(v,h)','e<sup>−E</sup>','P = e<sup>−E</sup>/Z'],S.map(x=>({d:[x.v1,x.v2,x.h,f(x.E),f(x.w),f(x.w/Z)]})))+`<p>Z = Σ e<sup>−E</sup> = <b>${f(Z)}</b>, and the probabilities sum to 1. The configuration with the lowest energy is the most probable.</p>`;
+ctl('bz',[['w11',-2,2,1,.1],['w21',-2,2,-.5,.1],['b',-2,2,.3,.1]],q=>{const T_=[];for(let v1=0;v1<2;v1++)for(let v2=0;v2<2;v2++)for(let h=0;h<2;h++){const E=-(a[0]*v1+a[1]*v2+q.b*h+q.w11*v1*h+q.w21*v2*h);T_.push({n:`(${v1},${v2},${h})`,E,w:Math.exp(-E)})}const Zq=T_.reduce((s,x)=>s+x.w,0);
+return T(['state (v₁,v₂,h)','energy','probability'],T_.map(x=>({d:[x.n,f(x.E,2),`<div class="bar"><i style="width:${x.w/Zq*100}%"></i></div>${f(x.w/Zq,3)}`]})))+'<p class="note">Adjust a weight: configurations it favours attain lower energy and higher probability.</p>'})})();
+(()=>{const W=[[.5,-.4],[.3,.8],[-.6,.2]],b=[.1,-.1],v=[1,0,1],u=[.3,.6],ph=v_=>[0,1].map(j=>sg(b[j]+v_.reduce((s,x,i)=>s+x*W[i][j],0))),pv=h_=>[0,1,2].map(i=>sg(h_.reduce((s,x,j)=>s+x*W[i][j],0)));
+const p1=ph(v),h=p1.map((p,j)=>u[j]<p?1:0),q=pv(h),p2=ph(q),eta=.1,dW=[0,1,2].map(i=>[0,1].map(j=>eta*(v[i]*p1[j]-q[i]*p2[j])));
+$('e2').innerHTML=`<ul><li><b>Positive phase:</b> P(h<sub>j</sub>=1|v) = σ(b<sub>j</sub> + Σ v<sub>i</sub>w<sub>ij</sub>) = ${fv(p1)}. Sample with u = (0.3, 0.6): h = <b>${h.join(', ')}</b> (since 0.3 &lt; ${f(p1[0],3)} gives 1, and 0.6 &gt; ${f(p1[1],3)} gives 0).</li><li><b>Reconstruction (with a<sub>i</sub> = 0):</b> P(v<sub>i</sub>=1|h) = σ(a<sub>i</sub> + Σ w<sub>ij</sub>h<sub>j</sub>) = v′ = ${fv(q)}.</li><li><b>Negative phase:</b> P(h|v′) = ${fv(p2)}.</li><li><b>CD-1 update</b> Δw<sub>ij</sub> = η(v<sub>i</sub>p<sub>j</sub> − v′<sub>i</sub>p′<sub>j</sub>), η = 0.1:</li></ul>`+mt(dW,['v₁','v₂','v₃'],['h₁','h₂'])+`<p>Weights where data correlations exceed reconstruction correlations increase, while the others decrease, shifting the model distribution toward the data.</p>`;
+const st={v:[1,0,1],h:[0,0],pv:null,ph:null};const out=()=>{$('rbo').innerHTML=chips({'v':st.v.join(' '),'h':st.h.join(' ')})+(st.ph?`<p class="note">P(h=1|v) = ${fv(st.ph)}</p>`:'')+(st.pv?`<p class="note">P(v=1|h) = ${fv(st.pv)}</p>`:'')};
+$('rb').innerHTML='<div class="ctl"><button id="rh">Sample h | v</button><button id="rv">Sample v | h</button><button id="rr">Reset to data</button></div><div id="rbo"></div>';
+$('rh').onclick=()=>{st.ph=ph(st.v);st.h=st.ph.map(p=>Math.random()<p?1:0);out()};$('rv').onclick=()=>{st.pv=pv(st.h);st.v=st.pv.map(p=>Math.random()<p?1:0);out()};$('rr').onclick=()=>{st.v=[1,0,1];st.h=[0,0];st.pv=st.ph=null;out()};out()})();
+// ---- MCMC
+(()=>{let x=3,r=[];const d=[-1.2,.8,-.9,1.5,-1,.4,-.7,1.1],u=[.3,.7,.1,.9,.5,.2,.8,.4];d.forEach((dd,i)=>{const y=x+dd,al=Math.min(1,Math.exp(-(y*y-x*x)/2)),acc=u[i]<al;r.push({c:acc?'':'bad',d:[i+1,x,y,f(al,3),u[i],acc?'accept':'reject',acc?y:x]});if(acc)x=y});
+$('m1').innerHTML=T(['Step','x','x′ = x + δ','α = min(1, e^{−(x′²−x²)/2})','u','Decision','new x'],r)+`<p>Proposals moving toward the higher-density centre have α = 1 and are always accepted; outward moves are accepted only when u &lt; α (red rows indicate rejections). Early transient states far from 0 are discarded as burn-in.</p>`})();
+(()=>{let p=[1,0],r=[];for(let t=0;t<=8;t++){r.push({d:[t,f(p[0],4),f(p[1],4)]});p=[p[0]*.8+p[1]*.4,p[0]*.2+p[1]*.6]}
+$('m2').innerHTML=T(['Step','P(Sun)','P(Rain)'],r)+`<p>Solving π = πP yields π(Sun) = 0.4/(0.2+0.4) = <b>2/3</b> and π(Rain) = 1/3. The chain forgets its initial state within roughly ten steps—illustrating why MCMC discards a burn-in period.</p>`})();
+(()=>{const px1=y=>y?.75:1/3,py1=x=>x?.6:.2,u=[.5,.3,.8,.6,.1,.9,.4,.7,.2,.55];let X=0,Y=0,r=[];for(let i=0;i<5;i++){const a=u[2*i],b=u[2*i+1];X=a<px1(Y)?1:0;Y=b<py1(X)?1:0;r.push({d:[i+1,a,X,b,Y]})}
+$('m3').innerHTML=T(['Iter','u for X','X ~ p(X|Y)','u for Y','Y ~ p(Y|X)'],r)+(()=>{const R=rng(1);let X2=0,Y2=0,sx=0,sy=0,sxy=0,N=100000;for(let i=0;i<N;i++){X2=R()<px1(Y2)?1:0;Y2=R()<py1(X2)?1:0;sx+=X2;sy+=Y2;sxy+=X2*Y2}return `<p>Long run (${N.toLocaleString()} iterations): P(X=1) ≈ ${f(sx/N,3)} (exact 0.5), P(Y=1) ≈ ${f(sy/N,3)} (exact 0.4), and P(X=1, Y=1) ≈ ${f(sxy/N,3)} (exact 0.3). Alternating conditional updates recovers the full joint distribution.</p>`})()})();
+(()=>{const M={x:0,S:[],n:0,a:0,r:rng(7)},tg=x=>.5*Math.exp(-((x-2)**2)/1.28)+.5*Math.exp(-((x+2)**2)/1.28),nd=x=>(Math.exp(-((x-2)**2)/1.28)+Math.exp(-((x+2)**2)/1.28))/(2*.8*Math.sqrt(2*Math.PI));
+ctl('mc',[['step',.1,6,1,.1],['burn',0,300,100,10]],v=>{const S=M.S.slice(v.burn);return `<div class="lc">${hist(S,[-6,6],40,nd)}</div>`+chips({'samples drawn':M.S.length,'kept after burn-in':S.length,'acceptance rate':M.n?M.a/M.n:0})});
+$('mc').insertAdjacentHTML('afterbegin','<div class="ctl"><button id="mg">+500 samples</button><button id="mz">Reset</button></div>');
+const ref=()=>$('mc').querySelectorAll('input')[0].oninput(),stp=()=>+$('mc').querySelectorAll('input')[0].value;
+$('mg').onclick=()=>{const s=stp();for(let i=0;i<500;i++){const y=M.x+(M.r()*2-1)*s;M.n++;if(M.r()<tg(y)/tg(M.x)){M.x=y;M.a++}M.S.push(M.x)}ref()};$('mz').onclick=()=>{M.x=0;M.S=[];M.n=0;M.a=0;ref()}})();
+ctl('gb',[['rho',-.95,.95,.8,.05]],v=>{const r=rng(3),ro=v.rho,sd=Math.sqrt(1-ro*ro);let x=-3,y=3,P=[[x,y]],sxy=0,sxx=0,syy=0,N=600,Q=[];for(let i=0;i<N;i++){x=ro*y+sd*gs(r);P.push([x,y]);y=ro*x+sd*gs(r);P.push([x,y]);Q.push([x,y])}
+const X=t=>150+t*32,Y=t=>150-t*32;let s=`<svg viewBox="0 0 300 300" style="max-width:300px"><line class="ax" x1="0" x2="300" y1="150" y2="150"/><line class="ax" x1="150" x2="150" y1="0" y2="300"/>`;Q.slice(30).forEach(q=>s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="1.6" fill="var(--ac)" opacity=".5"/>`);s+=`<path class="c1" style="stroke:var(--wa)" d="${P.slice(0,31).map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}"/></svg>`;
+const S=Q.slice(30),mx=S.reduce((a,q)=>a+q[0],0)/S.length,my=S.reduce((a,q)=>a+q[1],0)/S.length,c=S.reduce((a,q)=>a+(q[0]-mx)*(q[1]-my),0)/Math.sqrt(S.reduce((a,q)=>a+(q[0]-mx)**2,0)*S.reduce((a,q)=>a+(q[1]-my)**2,0));
+return `<div class="cv">${s}</div>`+chips({'conditional std √(1−ρ²)':sd,'sample correlation':c})+'<p class="note">Orange: first 15 Gibbs steps starting from (−3, 3) (burn-in excluded from the scatter cloud). Blue: retained post-burn-in samples.</p>'});
+// ---- GAN, problems
+(()=>{const v=(dx,dg)=>Math.log(dx)+Math.log(1-dg);$('n1').innerHTML=T(['Situation','D(x)','D(G(z))','V = ln D(x) + ln(1 − D(G(z)))'],[['Discriminator is winning',.9,.2],['Generator improving',.7,.5],['Equilibrium',.5,.5]].map(r=>({d:[r[0],r[1],r[2],f(v(r[1],r[2]))]})))+`<p>D tries to <b>maximise</b> V while G tries to <b>minimise</b> it. V drops from ${f(v(.9,.2))} to ${f(v(.5,.5))} = −2 ln 2 as G approaches equilibrium.</p>`})();
+(()=>{const q=(n)=>n*n*8*4;$('q2').innerHTML=`<ul><li>n = 512: 512² × 8 heads × 4 bytes = ${q(512).toLocaleString()} bytes = <b>${f(q(512)/1048576,0)} MiB</b>.</li><li>n = 4096: ${q(4096).toLocaleString()} bytes = <b>${f(q(4096)/1048576,0)} MiB</b>.</li><li>An 8× increase in sequence length requires 64× more memory—illustrating the quadratic O(n²) bottleneck of standard self-attention.</li></ul>`})();
+$('q5').innerHTML=`<ul><li>Latent size 16: 784/16 = <b>${f(784/16,2)}×</b> compression, but validation MSE 0.031 misses the 0.010 target.</li><li>Latent size 64: 784/64 = <b>${f(784/64,2)}×</b> compression, and validation MSE 0.009 satisfies the target.</li><li>Choose 64 (or search between 16 and 64): select the smallest bottleneck that still meets the reconstruction accuracy target.</li></ul>`;
 </script>
 </body>
-
 </html>
