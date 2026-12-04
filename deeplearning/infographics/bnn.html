@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f7a">
+<title>Basics of Neural Networks | Upeed Gurukul</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+/* Reading progress */
+#progress-container{position:sticky;top:0;left:0;width:100%;height:5px;background:#d9dfe7;z-index:900}
+#progress-bar{width:0%;height:100%;background:#d21f1f;transition:width 0.15s linear}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:5px;align-self:flex-start;height:calc(100vh - 5px);overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}
+.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}
+.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+.page-title{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h2:first-of-type{margin-top:1.2em}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}
+main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ul ul{margin:.3em 0 .3em .4em}
+
+main ol{padding-left:1.7em;margin:.5em 0}
+main ol li{margin:.4em 0;padding-left:.3em}
+main ol li::marker{color:var(--ac);font-weight:700}
+
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}
+.box>:last-child{margin-bottom:0}
+
+.formula-box{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--ac);padding:14px 18px;margin:16px 0;border-radius:6px;overflow-x:auto}
+.formula-box pre{margin:0;font:18px/1.5 "Cambria Math","Times New Roman",serif;color:var(--ink)}
+
+figure{margin:1em 0 1.8em;text-align:center}
+figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd);box-shadow:0 4px 12px rgba(0,0,0,.08)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+
+hr{margin:28px 0;border:0;border-top:1px solid var(--bd)}
+
+/* Common portal footer */
+.ug-page-footer{width:100%;background:#0d3f87;color:#fff;text-align:center;padding:18px 15px;font-family:"Nunito Sans",Arial,sans-serif;font-size:14px;line-height:1.6}
+.ug-page-footer .developer{font-weight:700}
+.ug-page-footer .copyright{margin-left:18px}
+
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){
+  .workspace{display:block}
+  .unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}
+  main{padding:16px 16px 60px}
+}
+@media(max-width:480px){
+  .ug-page-footer{font-size:12px;padding:15px 10px}
+  .ug-page-footer .developer,.ug-page-footer .copyright{display:block;margin:2px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<!-- Common Upeed Gurukul header/navigation -->
+<div id="common-header"></div>
+
+<!-- Reading progress -->
+<div id="progress-container">
+    <div id="progress-bar"></div>
+</div>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Unit I infographics sections">
+    <b>Deep Learning · Unit I (Infographics)</b>
+    <a href="#s1">1.1 Introduction to Deep Learning</a>
+    <a href="#s1-app">Applications of Deep Learning</a>
+    <a href="#s1-ai">AI vs ML vs Deep Learning</a>
+    <a href="#s2">1.2 Biological Neuron</a>
+    <a href="#s3">1.3 Artificial Neuron</a>
+    <a href="#s4">1.4 McCulloch–Pitts Neuron</a>
+    <a href="#s4-n1">Numerical 1 – M–P Neuron</a>
+    <a href="#s4-n2">Numerical 2 – M–P Neuron</a>
+    <a href="#s6">1.6 Thresholding Logic</a>
+    <a href="#s7">1.7 Linear Perceptron</a>
+    <a href="#s7-n1">Numerical 1 – Perceptron</a>
+    <a href="#s7-n2">Numerical 2 – Perceptron</a>
+    <a href="#s7-n3">Numerical 3 – Perceptron</a>
+    <a href="#s8">1.8 Linear Separability</a>
+    <a href="#s9">1.9 Multi-Layer Perceptron</a>
+    <a href="#s10">1.10 Activation Functions</a>
+    <a href="#s10-n1">Numerical 1 – Activations</a>
+    <a href="#s10-n2">Numerical 2 – Activations</a>
+    <a href="#s10-n3">Numerical 3 – Activations</a>
+    <a href="#s10-n4">Numerical 4 – Activations</a>
+</nav>
+
+<main>
+    <h1 class="page-title" style="background:none;border:0;padding:0;margin:.2em 0">Basics of Neural Networks – Detailed Infographics</h1>
+    <ul>
+        <li>Detailed visual infographics and key notes covering foundational neural network concepts and numerical problems for Unit I.</li>
+        <li>Use the left navigation bar to jump directly to any topic or solved numerical infographic.</li>
+    </ul>
+
+    <h2 id="s1">1.1 Introduction to Deep Learning</h2>
+    <figure>
+        <img src="images/unit1_image1a.webp" alt="Introduction to Deep Learning">
+        <figcaption>Fig 1.1 – Introduction to Deep Learning.</figcaption>
+    </figure>
+
+    <h2 id="s1-app">Applications of Deep Learning</h2>
+    <figure>
+        <img src="images/unit1_image1c.webp" alt="Applications of Deep Learning">
+        <figcaption>Fig 1.2 – Applications of Deep Learning.</figcaption>
+    </figure>
+
+    <h2 id="s1-ai">AI vs ML Vs Deep Learning</h2>
+    <figure>
+        <img src="images/unit1_image1b.webp" alt="AI vs ML Vs Deep Learning">
+        <figcaption>Fig 1.3a – AI vs ML vs Deep Learning.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit1_image1d.webp" alt="Machine Learning Vs Deep Learning">
+        <figcaption>Fig 1.3b – Machine Learning vs Deep Learning.</figcaption>
+    </figure>
+    <figure>
+        <img src="images/unit1_image1e.webp" alt="AI vs ML Vs Deep Learning Machine Learning Vs Deep Learning">
+        <figcaption>Fig 1.3c – Comparison of AI, Machine Learning, and Deep Learning.</figcaption>
+    </figure>
+
+    <h2 id="s2">1.2 Biological Neuron</h2>
+    <figure>
+        <img src="images/unit1_image2.webp" alt="Biological Neuron">
+        <figcaption>Fig 1.4 – Biological Neuron.</figcaption>
+    </figure>
+
+    <h2 id="s3">1.3 Artificial Neuron</h2>
+    <figure>
+        <img src="images/unit1_image3.webp" alt="Artificial Neuron">
+        <figcaption>Fig 1.5 – Artificial Neuron.</figcaption>
+    </figure>
+
+    <h2 id="s4">1.4 McCulloch–Pitts Neuron (M–P Neuron)</h2>
+    <figure>
+        <img src="images/unit1_image4.webp" alt="McCulloch–Pitts Neuron (M–P Neuron)">
+        <figcaption>Fig 1.6 – McCulloch–Pitts Neuron (M–P Neuron).</figcaption>
+    </figure>
+
+    <h2 id="s4-n1">Numerical Problem 1 – McCulloch–Pitts Neuron (M–P Neuron)</h2>
+    <figure>
+        <img src="images/unit1_image5.webp" alt="Numerical Problem 1 - McCulloch–Pitts Neuron (M–P Neuron)">
+        <figcaption>Fig 1.7 – Numerical Problem 1: McCulloch–Pitts Neuron.</figcaption>
+    </figure>
+
+    <h2 id="s4-n2">Numerical Problem 2 – McCulloch–Pitts Neuron (M–P Neuron)</h2>
+    <figure>
+        <img src="images/unit1_image6.webp" alt="Numerical Problem 2 - McCulloch–Pitts Neuron (M–P Neuron)">
+        <figcaption>Fig 1.8 – Numerical Problem 2: McCulloch–Pitts Neuron.</figcaption>
+    </figure>
+
+    <h2 id="s6">1.6 Thresholding Logic</h2>
+    <h3>Definition</h3>
+    <p>
+        Thresholding logic is a decision-making rule that compares a value with a predefined threshold (<b>θ</b>) and produces an output based on whether the value crosses that threshold.
+    </p>
+    <hr>
+    <h3>Basic Thresholding Rule</h3>
+    <p>For an input value <b>x</b>:</p>
+    <div class="formula-box">
+<pre>
+           ┌ 1 , if x ≥ θ
+y = f(x) = │
+           └ 0 , if x &lt; θ
+</pre>
+    </div>
+    <ul>
+        <li><b>θ (theta)</b> → Threshold value</li>
+        <li>Converts continuous values into binary decisions.</li>
+    </ul>
+    <hr>
+    <h3>Thresholding in Neural Networks (M–P Neuron / Perceptron)</h3>
+    <p><b>Step-by-step Logic</b></p>
+    <ol>
+        <li>Multiply inputs with weights.</li>
+        <li>Compute the weighted sum.</li>
+        <li>Compare the weighted sum with the threshold.</li>
+        <li>Generate the output.</li>
+    </ol>
+    <div class="box eq"><p><b>This is equivalent to a Step Activation Function.</b></p></div>
+    <hr>
+    <h3>Thresholding in Image Processing</h3>
+    <ul>
+        <li>Pixel values range from <b>0 to 255</b>.</li>
+        <li>Choose a threshold <b>T</b>.</li>
+        <li>Pixel ≥ T → White</li>
+        <li>Pixel &lt; T → Black</li>
+    </ul>
+
+    <h2 id="s7">1.7 Linear Perceptron</h2>
+    <figure>
+        <img src="images/unit1_image7.webp" alt="Linear Perceptron">
+        <figcaption>Fig 1.9 – Linear Perceptron.</figcaption>
+    </figure>
+
+    <h2 id="s7-n1">Numerical Problem 1 – Linear Perceptron</h2>
+    <figure>
+        <img src="images/unit1_image8.webp" alt="Numerical Problem 1 - Linear Perceptron">
+        <figcaption>Fig 1.10 – Numerical Problem 1: Linear Perceptron.</figcaption>
+    </figure>
+
+    <h2 id="s7-n2">Numerical Problem 2 – Linear Perceptron</h2>
+    <figure>
+        <img src="images/unit1_image9.webp" alt="Numerical Problem 2 - Linear Perceptron">
+        <figcaption>Fig 1.11 – Numerical Problem 2: Linear Perceptron.</figcaption>
+    </figure>
+
+    <h2 id="s7-n3">Numerical Problem 3 – Linear Perceptron</h2>
+    <figure>
+        <img src="images/unit1_image10.webp" alt="Numerical Problem 3 - Linear Perceptron">
+        <figcaption>Fig 1.12 – Numerical Problem 3: Linear Perceptron.</figcaption>
+    </figure>
+
+    <h2 id="s8">1.8 Linear Separability</h2>
+    <figure>
+        <img src="images/unit1_image11.webp" alt="Linear Separability">
+        <figcaption>Fig 1.13 – Linear Separability.</figcaption>
+    </figure>
+
+    <h2 id="s9">1.9 Multi-Layer Perceptron</h2>
+    <figure>
+        <img src="images/unit1_image12.webp" alt="Multi-Layer Perceptron">
+        <figcaption>Fig 1.14 – Multi-Layer Perceptron.</figcaption>
+    </figure>
+
+    <h2 id="s10">1.10 Activation Functions</h2>
+    <h3>Activation Functions</h3>
+    <ul>
+        <li>Activation functions determine the output of a neuron based on its net input.</li>
+        <li>They introduce non-linearity, enabling neural networks to learn complex patterns and solve non-linear problems.</li>
+        <li>They control the flow of information from one layer to the next during forward propagation.</li>
+        <li>Different activation functions are suitable for different layers and applications.</li>
+        <li><b>Common Activation Functions:</b>
+            <ul>
+                <li>Binary Step Function</li>
+                <li>Bipolar Step Function</li>
+                <li>Sigmoid Function</li>
+                <li>Hyperbolic Tangent (Tanh) Function</li>
+                <li>ReLU (Rectified Linear Unit)</li>
+                <li>Leaky ReLU</li>
+                <li>Softmax Function</li>
+            </ul>
+        </li>
+    </ul>
+    <figure>
+        <img src="images/unit1_image13.webp" alt="Activation Functions">
+        <figcaption>Fig 1.15 – Activation Functions.</figcaption>
+    </figure>
+
+    <h2 id="s10-n1">Numerical Problem 1 – Activation Functions</h2>
+    <figure>
+        <img src="images/unit1_image14.webp" alt="Numerical Problem 1 - Activation Functions">
+        <figcaption>Fig 1.16 – Numerical Problem 1: Activation Functions.</figcaption>
+    </figure>
+
+    <h2 id="s10-n2">Numerical Problem 2 – Activation Functions</h2>
+    <figure>
+        <img src="images/unit1_image15.webp" alt="Numerical Problem 2 - Activation Functions">
+        <figcaption>Fig 1.17 – Numerical Problem 2: Activation Functions.</figcaption>
+    </figure>
+
+    <h2 id="s10-n3">Numerical Problem 3 – Activation Functions</h2>
+    <figure>
+        <img src="images/unit1_image16.webp" alt="Numerical Problem 3 - Activation Functions">
+        <figcaption>Fig 1.18 – Numerical Problem 3: Activation Functions.</figcaption>
+    </figure>
+
+    <h2 id="s10-n4">Numerical Problem 4 – Activation Functions</h2>
+    <figure>
+        <img src="images/unit1_image17.webp" alt="Numerical Problem 4 - Activation Functions">
+        <figcaption>Fig 1.19 – Numerical Problem 4: Activation Functions.</figcaption>
+    </figure>
+</main>
+</div>
+
+<!-- Common portal footer -->
+<footer class="ug-page-footer">
+    <span class="developer">Developed by D.KIRAN PRASAD</span>
+    <span class="copyright">| &nbsp;© Upeed Gurukul 2026</span>
+</footer>
+
+<!-- Common header loader -->
+<script src="../../common/header.js?v=3"></script>
+
+<script>
+// Load dynamic navbar from root folder if placeholder is present
+(function () {
+    const navPlaceholder = document.getElementById('nav-placeholder');
+    if (navPlaceholder) {
+        fetch('/navbar.html')
+            .then(response => {
+                if (!response.ok) throw new Error('Navbar fetch failed');
+                return response.text();
+            })
+            .then(data => {
+                navPlaceholder.innerHTML = data;
+            })
+            .catch(() => {
+                navPlaceholder.innerHTML =
+                    '<nav><a href="/index.html">Home</a></nav>';
+            });
+    }
+})();
+
+function updateReadingProgress() {
+    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+    const scrollHeight =
+        document.documentElement.scrollHeight -
+        document.documentElement.clientHeight;
+
+    const progress = scrollHeight > 0
+        ? (scrollTop / scrollHeight) * 100
+        : 0;
+
+    document.getElementById("progress-bar").style.width =
+        Math.min(100, Math.max(0, progress)) + "%";
+}
+
+window.addEventListener("scroll", updateReadingProgress, { passive: true });
+window.addEventListener("resize", updateReadingProgress);
+window.addEventListener("load", updateReadingProgress);
+</script>
+
+</body>
+</html>
