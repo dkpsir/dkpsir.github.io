@@ -1,1 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory of Machines | D. Kiran Prasad</title>
 
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:"Segoe UI",Arial,sans-serif;
+    }
+
+    body{
+        background:#eef3f8;
+        color:#222;
+        display:flex;
+        flex-direction:column;
+        min-height:100vh;
+    }
+
+    /* Common Header */
+    header{
+        background:linear-gradient(135deg,#0b3d91,#0f6ab4);
+        color:#fff;
+        padding:18px 8%;
+    }
+
+    .top{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    .brand h1{
+        font-size:38px;
+        color:#fff;
+    }
+
+    .brand p{
+        margin-top:6px;
+        font-size:18px;
+        color:#fff;
+    }
+
+    /* Page Title Banner */
+    .page-title {
+        background: #fff;
+        text-align: center;
+        padding: 20px 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,.05);
+        border-bottom: 4px solid #0878c9;
+        margin-bottom: 30px;
+    }
+
+    .page-title h2 {
+        font-size: 28px;
+        color: #063b70;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+    }
+
+    .page-title p {
+        font-size: 16px;
+        color: #555;
+    }
+
+    /* Main Container */
+    .container{
+        width:94%;
+        max-width:1350px;
+        margin:0 auto 40px;
+        flex: 1;
+    }
+
+    /* Section headers */
+    .section-heading{
+        background:#075b99;
+        color:#fff;
+        border-radius:10px;
+        padding:15px 20px;
+        margin:0 0 18px;
+        font-size:22px;
+        font-weight:700;
+        box-shadow:0 3px 10px rgba(0,0,0,.08);
+    }
+    .section-block{margin-bottom:30px;}
+
+    /* Content Cards */
+    .description{
+        background:white;
+        border-radius:12px;
+        padding:24px 28px;
+        box-shadow:0 4px 14px rgba(0,0,0,.10);
+        border-left:5px solid #0878c9;
+    }
+
+    .description p{
+        font-size:17px;
+        line-height:1.7;
+        text-align:justify;
+    }
+
+    .syllabus-list{
+        margin-top:14px;
+        padding-left:20px;
+        line-height:1.65;
+        font-size:15.5px;
+        color:#263238;
+    }
+
+    .syllabus-list li{
+        margin-bottom:8px;
+    }
+
+    .highlight-link {
+        color: #0878c9;
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+    .highlight-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Unit grid */
+    .units{
+        display:grid;
+        grid-template-columns:repeat(5,1fr);
+        gap:14px;
+    }
+
+    .unit{
+        background:white;
+        border-radius:11px;
+        overflow:hidden;
+        box-shadow:0 4px 13px rgba(0,0,0,.10);
+        border:1px solid #d7e1eb;
+        min-width:0;
+        display:flex;
+        flex-direction:column;
+    }
+
+    .topic{
+        min-height:76px;
+        padding:15px 12px;
+        text-align:center;
+        color:white;
+        font-size:16px;
+        font-weight:700;
+        line-height:1.45;
+        background:#075b99;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+    }
+
+    .links{
+        padding:12px;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .links a{
+        display:block;
+        text-decoration:none;
+        background:#eef6ff;
+        color:#075b99;
+        border:1px solid #c9ddec;
+        border-radius:7px;
+        padding:9px 7px;
+        text-align:center;
+        font-size:14px;
+        font-weight:600;
+        transition:.2s;
+    }
+
+    .links a:hover{
+        background:#0878c9;
+        color:white;
+    }
+
+    /* Bottom Footer */
+    footer{
+        background:#0b3d91;
+        color:white;
+        text-align:center;
+        padding:20px;
+        font-size:14px;
+        margin-top:auto;
+    }
+
+    /* Responsive */
+    @media(max-width:1050px){
+        .units{
+            grid-template-columns:repeat(3,1fr);
+        }
+    }
+
+    @media(max-width:900px){
+        .brand h1{font-size:30px}
+    }
+
+    @media(max-width:700px){
+        .units{
+            grid-template-columns:1fr;
+        }
+        .description{
+            padding:20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div class="brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="page-title">
+    <h2>THEORY OF MACHINES</h2>
+    <p>Course Learning Portal</p>
+</div>
+
+<div class="container">
+
+    <!-- SECTION 1: ABOUT THE COURSE -->
+    <section class="section-block">
+        <div class="section-heading">About the Course</div>
+        <div class="description">
+            <p>
+                Theory of Machines deals with the kinematics and dynamics of
+                mechanisms and machine elements. It covers simple mechanisms,
+                mobility and Grashof's law, kinematic inversions, plane motion,
+                velocity and acceleration analysis (including instantaneous centers,
+                loop closure, and Coriolis acceleration), gyroscopic effects,
+                gear profiles and gear trains, balancing of rotating masses,
+                cams and followers, mechanical vibrations, and turning moment
+                diagrams with flywheels.
+            </p>
+            <ul class="syllabus-list">
+                <li><b>Unit I – Simple Mechanisms:</b> Classification of mechanisms, basic kinematic concepts and definitions, degree of freedom, mobility, Grashof's law, kinematic inversions of four-bar chain and slider crank chains, limit positions, mechanical advantage, transmission angle, quick return mechanism, straight line mechanisms, universal joint, and rocker mechanisms.</li>
+                <li><b>Unit II – Plane and Motion Analysis:</b> Displacement, velocity and acceleration analysis of simple mechanisms, graphical velocity analysis using instantaneous centers, velocity and acceleration analysis using loop closure equations, kinematic analysis of simple mechanisms, slider crank mechanism dynamics, coincident points, and Coriolis component of acceleration.</li>
+                <li><b>Unit III – Gyroscope &amp; Gear Profile:</b> Principle of gyroscope, gyroscopic effect in an aeroplane, ship, car and two wheeler, simple problems; involute and cycloidal gear profiles, gear parameters, fundamental law of gearing and conjugate action, spur gear contact ratio and interference/undercutting, helical, bevel, worm, rack &amp; pinion gears, and epicyclic and regular gear train kinematics.</li>
+                <li><b>Unit IV – Balancing of Rotating Masses &amp; Cams:</b> Need for balancing, balancing of single mass and several masses in different planes using analytical and graphical methods; classification of cams and followers, terminology and definitions, displacement diagrams, uniform velocity, parabolic, simple harmonic and cycloidal motions, derivatives of follower motions, specified contour cams, circular and tangent cams, and pressure angle and undercutting.</li>
+                <li><b>Unit V – Vibrations &amp; Turning Moment Diagrams and Flywheels:</b> Introduction, degree of freedom, types of vibrations, free natural vibrations, Newton method and energy method for single degree of freedom, damped vibrations (under damped, critically damped, and over damped systems), forced vibrations with and without damping in single degree of freedom, vibration isolation and transmissibility; turning moment diagrams for steam engine, I.C. engine and multi-cylinder engine, crank effort, coefficient of fluctuation of energy, coefficient of fluctuation of speed, flywheel design, and flywheels for punching press.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- SECTION 2: IMPORTANT QUESTIONS -->
+    <section class="section-block">
+        <div class="section-heading">Important Questions</div>
+        <div class="description">
+            <p style="text-align: left; font-size: 18px;">
+                Important Questions -
+                <a href="important_questions.html" class="highlight-link">Click here</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LECTURE MATERIALS -->
+    <section class="section-block">
+        <div class="section-heading">Lecture Materials</div>
+        <section class="units">
+
+            <!-- Unit 1 -->
+            <div class="unit">
+                <div class="topic">Unit I:<br>Simple Mechanisms</div>
+                <div class="links">
+                    <a href="unit_1/theory.html">📘 Theory</a>
+                    <a href="unit_1/problems.html">📝 Problems</a>
+                </div>
+            </div>
+
+            <!-- Unit 2 -->
+            <div class="unit">
+                <div class="topic">Unit II:<br>Plane and Motion Analysis</div>
+                <div class="links">
+                    <a href="unit_2/theory.html">📘 Theory</a>
+                    <a href="unit_2/problems.html">📝 Problems</a>
+                </div>
+            </div>
+
+            <!-- Unit 3 -->
+            <div class="unit">
+                <div class="topic">Unit III:<br>Gyroscope &amp; Gear Profile</div>
+                <div class="links">
+                    <a href="unit_3/theory.html">📘 Theory</a>
+                    <a href="unit_3/problems.html">📝 Problems</a>
+                </div>
+            </div>
+
+            <!-- Unit 4 -->
+            <div class="unit">
+                <div class="topic">Unit IV:<br>Balancing of Rotating Masses &amp; Cams</div>
+                <div class="links">
+                    <a href="unit_4/theory.html">📘 Theory</a>
+                    <a href="unit_4/problems.html">📝 Problems</a>
+                </div>
+            </div>
+
+            <!-- Unit 5 -->
+            <div class="unit">
+                <div class="topic">Unit V:<br>Vibrations &amp; Turning Moment Diagrams and Flywheels</div>
+                <div class="links">
+                    <a href="unit_5/theory.html">📘 Theory</a>
+                    <a href="unit_5/problems.html">📝 Problems</a>
+                </div>
+            </div>
+
+        </section>
+    </section>
+
+</div>
+
+<footer>
+    © 2026 D. Kiran Prasad | Academic Resource Portal
+</footer>
+
+<script>
+    // Load dynamic navbar from root folder
+    fetch('/navbar.html')
+        .then(response => {
+            if (!response.ok) throw new Error('Navbar fetch failed');
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById('nav-placeholder').innerHTML = data;
+        })
+        .catch(() => {
+            document.getElementById('nav-placeholder').innerHTML =
+                '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+        });
+</script>
+
+</body>
+</html>
