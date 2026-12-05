@@ -1,1 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Soft Computing | D. Kiran Prasad</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:"Segoe UI",Arial,sans-serif;
+background:#f4f7fc;
+color:#222;
+}
+
+/* Common Top Header & Navigation */
+header{
+background:linear-gradient(135deg,#0b3d91,#0f6ab4);
+color:#fff;
+padding:18px 8%;
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.brand h1{
+margin:0;
+font-size:38px;
+color:#fff;
+}
+
+.brand p{
+margin:6px 0 0;
+font-size:18px;
+color:#fff;
+}
+
+/* Page Banner */
+.page-banner{
+background:linear-gradient(135deg,#003366,#0066cc);
+color:white;
+padding:36px 20px;
+text-align:center;
+border-bottom:4px solid #0878c9;
+}
+
+.page-banner h2{
+margin:0;
+font-size:34px;
+}
+
+.page-banner p{
+font-size:18px;
+margin:10px 0 0;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding:40px 0;
+}
+
+.card{
+background:white;
+border-radius:12px;
+padding:25px 28px;
+margin-bottom:32px;
+box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+.card h2{
+color:#003366;
+margin-top:0;
+}
+
+.card p{
+line-height:1.7;
+font-size:16px;
+}
+
+.card ul{
+margin:12px 0 0;
+padding-left:20px;
+line-height:1.7;
+font-size:15.5px;
+}
+
+/* Unit-wise Learning Materials Section */
+.units-section{
+margin-top:28px;
+background:white;
+border-radius:12px;
+padding:25px 28px;
+box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+.units-section > h2{
+color:#003366;
+margin-top:0;
+margin-bottom:18px;
+}
+
+.table-wrap{
+width:100%;
+overflow-x:auto;
+}
+
+.materials-table{
+width:100%;
+border-collapse:collapse;
+font-size:15.5px;
+}
+
+.materials-table th,
+.materials-table td{
+border:1px solid #d5e0ea;
+padding:14px 16px;
+text-align:left;
+vertical-align:middle;
+}
+
+.materials-table thead th{
+background:#003366;
+color:#ffffff;
+font-weight:700;
+}
+
+.materials-table tbody tr:nth-child(even){
+background:#f8fbff;
+}
+
+.materials-table tbody tr:hover{
+background:#eef5fc;
+}
+
+.materials-table td.unit-col{
+font-weight:700;
+color:#003366;
+}
+
+.materials-table td.action-col{
+text-align:center;
+white-space:nowrap;
+width:220px;
+}
+
+.click-link{
+display:inline-block;
+padding:7px 14px;
+background:#0066cc;
+color:#ffffff;
+text-decoration:none;
+border-radius:6px;
+font-weight:600;
+font-size:14px;
+transition:background-color 0.2s ease;
+}
+
+.click-link:hover{
+background:#004999;
+}
+
+footer{
+background:#003366;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:40px;
+}
+
+@media(max-width:900px){
+.brand h1{font-size:30px;}
+.page-banner h2{font-size:28px;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div class="brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="page-banner">
+    <h2>Soft Computing</h2>
+    <p>Lecture Notes • Interactive Visualisers • Worked Problems • SRGEC (R23)</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Course Overview</h2>
+
+<p>
+Soft Computing introduces computational paradigms that tolerate imprecision, uncertainty, partial truth, and approximation to solve complex real-world problems where exact analytical models are impractical. Following the SRGEC R23 curriculum (III B.Tech – I Semester), the course progresses across five units covering artificial neural networks, fuzzy logic and inference systems, genetic algorithms, and hybrid intelligent systems.
+</p>
+
+<ul>
+<li><b>Unit I – Introduction to Soft Computing &amp; Artificial Neural Networks:</b> Soft vs. hard computing, biological and artificial neurons, ANN architectures and learning paradigms (supervised, unsupervised, reinforcement), activation functions, McCulloch–Pitts neurons, linear separability, and Hebb networks.</li>
+<li><b>Unit II – Supervised Neural Network Models:</b> Perceptron architecture and training algorithm, pattern classification, Adaptive Linear Network (ADALINE) with delta rule, and Backpropagation Networks (BPN) for multi-layer learning.</li>
+<li><b>Unit III – Fuzzy Sets, Relations &amp; Defuzzification:</b> Crisp vs. fuzzy sets, fuzzy set operations, fuzzy relations and max-min / max-product compositions, membership functions and assignment methods, $\lambda$-cuts, and defuzzification techniques (centroid, weighted average, max-membership, centre of sums, and FOM/LOM).</li>
+<li><b>Unit IV – Fuzzy Logic, Inference Systems &amp; Neuro-Fuzzy Hybrids:</b> Truth tables, fuzzy propositions, rule formation, decomposition and aggregation, Fuzzy Inference Systems (Mamdani FIS and Takagi–Sugeno fuzzy models), and neuro-fuzzy hybrid systems.</li>
+<li><b>Unit V – Genetic Algorithms &amp; Evolutionary Hybrids:</b> Biological background, chromosomes, fitness, encoding schemes, selection, crossover and mutation operators, stopping criteria, function optimisation, and genetic-neuro / genetic-fuzzy hybrid systems.</li>
+</ul>
+
+</div>
+
+<section id="unit-wise-materials" class="units-section">
+    <h2>Learning Material</h2>
+
+    <div class="table-wrap">
+        <table class="materials-table">
+            <thead>
+                <tr>
+                    <th>Unit</th>
+                    <th style="text-align:center;">SRGEC (R23)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="unit-col">Unit 1 – Introduction to Soft Computing &amp; Artificial Neural Networks</td>
+                    <td class="action-col"><a href="Units/index_unit1.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 2 – Perceptron, ADALINE &amp; Backpropagation Networks</td>
+                    <td class="action-col"><a href="Units/index_unit2.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 3 – Fuzzy Sets, Relations &amp; Defuzzification</td>
+                    <td class="action-col"><a href="Units/index_unit3.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 4 – Fuzzy Inference Systems &amp; Neuro-Fuzzy Hybrids</td>
+                    <td class="action-col"><a href="Units/index_unit4.html" class="click-link">Click Here</a></td>
+                </tr>
+                <tr>
+                    <td class="unit-col">Unit 5 – Genetic Algorithms &amp; Hybrid Systems</td>
+                    <td class="action-col"><a href="Units/index_unit5.html" class="click-link">Click Here</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+</div>
+
+<footer>
+
+© 2026 D. Kiran Prasad | Soft Computing Course
+
+</footer>
+
+<script>
+(function () {
+    if (!window.__commonNavInit) {
+        window.__commonNavInit = true;
+
+        function closeAllDropdowns(exceptDd) {
+            document.querySelectorAll("#nav-placeholder .nav-dd").forEach(function (dd) {
+                if (dd !== exceptDd) {
+                    dd.classList.remove("open");
+                    var btn = dd.querySelector(".nav-dd-btn");
+                    if (btn) btn.setAttribute("aria-expanded", "false");
+                }
+            });
+        }
+
+        document.addEventListener("click", function (e) {
+            var btn = e.target.closest("#nav-placeholder .nav-dd-btn");
+            var insideDd = e.target.closest("#nav-placeholder .nav-dd");
+
+            if (btn) {
+                var parentDd = btn.closest(".nav-dd");
+                var willOpen = !parentDd.classList.contains("open");
+                closeAllDropdowns(willOpen ? parentDd : null);
+                parentDd.classList.toggle("open", willOpen);
+                btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+                return;
+            }
+
+            if (!insideDd) {
+                closeAllDropdowns(null);
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape") {
+                closeAllDropdowns(null);
+            }
+        });
+    }
+
+    fetch('/navbar.html')
+        .then(function (response) {
+            if (!response.ok) throw new Error('Navbar fetch failed');
+            return response.text();
+        })
+        .then(function (data) {
+            var target = document.getElementById('nav-placeholder');
+            if (target) target.innerHTML = data;
+        })
+        .catch(function () {
+            var target = document.getElementById('nav-placeholder');
+            if (target) {
+                target.innerHTML = '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+            }
+        });
+})();
+</script>
+
+</body>
+
+</html>
