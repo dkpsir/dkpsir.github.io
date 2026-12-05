@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soft Computing – Unit I | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Soft Computing Unit I sections"><b>Soft Computing · Unit I</b><a href="#s1">1 Soft vs hard computing</a><a href="#s2">2 Neural networks</a><a href="#s3">3 Basic models of ANN</a><a href="#s4">4 Activation functions</a><a href="#s5">5 McCulloch–Pitts neuron</a><a href="#s6">6 Hebb network</a><a href="#s7">7 Linear separability</a><a href="#s8">8 Sample problems</a><a href="#s9">9 Application problems</a><a href="#s10">10 Quick revision</a></nav><main>
+<h1>Soft Computing – Unit I</h1>
+<ul><li>Soft vs hard computing, neural network basics, ANN models and learning, activation functions, the McCulloch–Pitts neuron, the Hebb network and linear separability.</li><li>Every number in the examples is computed by the page. Open a <b>Solution</b> block for the working; use the interactive boxes to change the values.</li><li>Section 9 has application problems with full solutions.</li></ul>
+
+<h2 id="s1">1. Soft computing vs hard computing</h2>
+<ul><li><b>Hard computing:</b> exact rules and logic; needs precise input and clearly defined algorithms.</li><li><b>Soft computing:</b> based on approximate reasoning; handles uncertainty, imprecision and partial truth; even if the input is not exact it can still give a reasonable answer; uses learning and adaptation; is inspired by biological systems and human reasoning.</li><li>The term comes from Lotfi Zadeh. The guiding principle: exploit the tolerance for imprecision, uncertainty, partial truth and approximation to achieve tractability, robustness and low solution cost.</li></ul>
+<figure><img src="images/unit1_1.webp" alt="Hard computing uses precise models; soft computing uses approximate models"><figcaption>Fig 1 – Hard computing (precise models: symbolic logic, numerical modelling and search) vs soft computing (approximate reasoning, functional approximation and randomised search).</figcaption></figure>
+<div class="sc"><table><tr><th>Feature</th><th>Hard Computing</th><th>Soft Computing</th></tr><tr><td>Input Requirement</td><td>Precise and crisp</td><td>Imprecise, fuzzy, or uncertain allowed</td></tr><tr><td>Logic Type</td><td>Deterministic</td><td>Fuzzy (vagueness) or probabilistic (randomness)</td></tr><tr><td>Tolerance to Error</td><td>Low</td><td>High</td></tr><tr><td>Example Use Case</td><td>Bank transaction system, Compiler</td><td>Handwriting recognition, Weather forecast</td></tr></table></div>
+<p class="note">Fuzzy logic handles vagueness (“tall”, “warm”); probability handles randomness (“a 30% chance of rain”). They are different ideas, both used in soft computing.</p>
+<h3>Four contrasts</h3>
+<div class="sc"><table><tr><th>Example</th><th>Hard Computing Approach</th><th>Soft Computing approach</th></tr><tr><td>Identifying a Fruit (Apple or Orange) Based on Features</td><td>Example Rule: IF color = red AND texture = smooth AND size = medium THEN it&#x27;s an apple. If the input is noisy (e.g., color is reddish-orange), it might fail or give wrong results, since it cannot handle uncertainty or partial truth</td><td>Example: &quot;If the color is mostly red, and texture is somewhat smooth, and size is close to medium, then there&#x27;s a high probability it is an apple.&quot; Even if the input is not exact, soft computing can still give a reasonable guess.</td></tr><tr><td>Searching for a Student Name in a List [&quot;Anil&quot;, &quot;Sunil&quot;, &quot;Sonal&quot;, &quot;Rahul&quot;, &quot;Sneha&quot;]</td><td>for name in list:     if name == &quot;Sunil&quot;:         return &quot;Found&quot; If the name is misspelled (e.g., &quot;Sunl&quot; or &quot;Suneel&quot;), it will fail — says &quot;Not Found&quot;.</td><td>If user searches for &quot;Sunl&quot; or &quot;Suneel&quot;, the system says: Closest match: &quot;Sunil&quot; (confidence: 85%) It tolerates spelling mistakes, typos, and incomplete information.</td></tr><tr><td>Content Recommendation on a Social Media App</td><td>Example logic: If user liked 3 videos from category A, show more from category A. If user follows someone, show only that person&#x27;s content.</td><td>Even if the user hasn’t liked anything, soft computing predicts interests from watching time, scroll speed, or similar user patterns. Recommends based on probabilities and behavior patterns. User watches dance videos halfway through → 70% chance they like dance. User scrolled slowly on travel photos → 60% chance they like travel content.</td></tr><tr><td>Recognizing Handwritten Digits</td><td>Tries to match exact shapes of numbers based on pixel layout, geometry, or templates. If shape matches predefined structure of &quot;5&quot;, then output = 5</td><td>It doesn’t need exact matches — instead, it looks at patterns and probabilities. Confidence Scores: 5 → 87% 6 → 9% 3 → 4% Output: 5</td></tr></table></div>
+<h3>Interactive: crisp rule vs degree of truth</h3>
+<ul><li>Hard rule: “warm” means 25 °C or more. Fuzzy rule: “warm” has a degree between 0 and 1 that rises from 20 °C, is fully true from 26 to 30 °C and falls to 0 at 36 °C. “Hot” rises from 30 to 36 °C.</li></ul>
+<div class="box eq" id="hs"></div><div id="hsp"></div>
+<h3>Interactive: identifying a fruit (apple or orange)</h3>
+<ul><li>Hard rule: red (≥ 0.8) AND smooth (≥ 0.8) AND medium size (0.4–0.6). Soft score: each feature gets a degree of match; the two scores are compared.</li></ul>
+<div class="box eq" id="fr"></div>
+<h3>Interactive: searching a name that is misspelled</h3>
+<ul><li>List: Anil, Sunil, Sonal, Rahul, Sneha. Similarity $=1-\dfrac{\text{edit distance}}{\text{longer length}}$ (edit distance = number of single-letter insertions, deletions or replacements).</li></ul>
+<div class="box eq"><div class="ctl">Search for <input id="nm" value="Sunl" style="width:140px"></div><div id="nmo"></div></div>
+<h3>Soft computing techniques</h3>
+<ul><li><b>1. Fuzzy logic (FL):</b> deals with vague information using degrees of truth; inspired by human reasoning (“warm”, “tall”, “almost true”); used when rules are known but data is not crisp. Example: a smart AC with the rule IF room is “warm” THEN reduce temperature “slightly”.</li><li><b>2. Neural networks (ANN):</b> learn patterns from data by training, mimicking the brain; used when the rules are unknown but many examples exist (handwritten digits, stock prediction, spam detection, recommendations).</li><li><b>3. Genetic algorithms (GA):</b> solve problems by mimicking natural evolution (selection, crossover, mutation); used when the solution space is large or complex (delivery routes, robot path planning, function maximisation).</li><li>Other members: probabilistic reasoning, swarm intelligence, and <b>hybrids</b> such as neuro-fuzzy systems (a network that learns fuzzy rules) and GA-tuned neural networks.</li></ul>
+<h3>Preview 1 – fuzzy rules in a smart AC</h3>
+<ul><li>At 33 °C: μ<sub>warm</sub> = (36 − 33)/6 and μ<sub>hot</sub> = (33 − 30)/6. Rules: warm → cool by 1 °C; hot → cool by 4 °C. Output = weighted average of the rule outputs by their degrees.</li></ul>
+<div id="pv1"></div>
+<h3>Preview 2 – one generation of a genetic algorithm</h3>
+<ul><li>Maximise $f(x)=x^2$ for $x\in\{0,\dots,31\}$ with 5-bit strings. Population: 01101, 11000, 01000, 10011. Selection in proportion to fitness; the mating pool is 01101, 11000, 11000, 10011; crossover after bit 4 for the first pair and after bit 2 for the second; no mutation.</li></ul>
+<div id="pv2"></div>
+<h3>Major applications</h3>
+<div class="sc"><table><tr><th>Domain</th><th>Application</th><th>Soft Computing Techniques Used</th></tr><tr><td>Engineering</td><td>Control systems (e.g., air conditioners, washing machines)</td><td>Fuzzy Logic</td></tr><tr><td>Medical Diagnosis</td><td>Disease prediction, medical imaging</td><td>Neural Networks, Fuzzy Logic</td></tr><tr><td>Finance</td><td>Stock market prediction, credit scoring, fraud detection</td><td>Neural Networks, Genetic Algorithms</td></tr><tr><td>Robotics</td><td>Path planning, autonomous navigation</td><td>Fuzzy Logic, Neural Networks, Evolutionary Algorithms</td></tr><tr><td>Pattern Recognition</td><td>Face, voice, handwriting recognition</td><td>Neural Networks, Fuzzy Logic</td></tr><tr><td>Natural Language Processing (NLP)</td><td>Speech recognition, language translation</td><td>Neural Networks (especially deep learning)</td></tr><tr><td>Optimization Problems</td><td>Traveling Salesman Problem, job scheduling</td><td>Genetic Algorithms, Swarm Intelligence</td></tr><tr><td>Decision Support Systems</td><td>Risk assessment, business intelligence</td><td>Fuzzy Logic, Probabilistic Reasoning</td></tr><tr><td>Agriculture</td><td>Crop yield prediction, disease identification</td><td>Neural Networks, Fuzzy Systems</td></tr><tr><td>Power Systems</td><td>Load forecasting, fault detection</td><td>Fuzzy Logic, Neural Networks</td></tr></table></div>
+<h3>Real-life examples</h3>
+<ul><li><b>Google Translate:</b> neural networks (sequence models, now Transformers) for translation.</li><li><b>Autonomous cars:</b> neural networks for vision and perception, combined with classical planning and control.</li><li><b>Smart washing machines:</b> fuzzy logic sets the wash cycle from load size and dirt level.</li><li><b>Credit card fraud detection:</b> neural networks learn patterns in transaction data.</li><li><b>Medical imaging (MRI):</b> neural networks enhance images and highlight abnormalities.</li></ul>
+
+<h2 id="s2">2. Neural networks</h2>
+<ul><li>A neural network processes information and learns patterns like the brain. In biology it is neurons transmitting signals; in computing we simulate this so machines can learn, recognise patterns and decide.</li></ul>
+<h3>Biological neuron</h3>
+<ul><li>A specialised cell that transmits information by electrical and chemical signals; the building block of the brain, spinal cord and peripheral nerves.</li></ul>
+<figure><img src="images/unit1_2.webp" alt="Biological neuron"><figcaption>Fig 2 – Biological neuron.</figcaption></figure>
+<ul><li><b>Dendrites:</b> tree-like extensions that receive signals from other neurons and conduct them toward the cell body.</li><li><b>Cell body (soma):</b> contains the nucleus; integrates the incoming signals and starts the response.</li><li><b>Axon:</b> long fibre carrying the electrical impulse (action potential) away from the soma.</li><li><b>Axon terminals:</b> release neurotransmitters to other neurons, muscles or glands. <b>Synapse:</b> the junction between two cells.</li><li><b>Functioning:</b> reception (dendrites) → integration (soma fires an action potential if the input is strong enough) → transmission (axon) → transfer (neurotransmitters at the synapse).</li></ul>
+<h3>Artificial neural network and artificial neuron</h3>
+<ul><li>An ANN is a computational model inspired by the brain: interconnected processing elements (neurons) that together recognise patterns, learn from data and decide. It belongs to soft computing and is central to machine learning and deep learning.</li><li>An artificial neuron (processing element or node) receives inputs, computes, and produces an output that can go to other neurons.</li></ul>
+<figure><img src="images/unit1_3.webp" alt="Network with three hidden layers"><figcaption>Fig 3 – A network of artificial neurons: input layer, hidden layers, output layer.</figcaption></figure>
+<div class="grid"><figure><img src="images/unit1_4.webp" alt="Artificial neuron with sum and activation"><figcaption>Fig 4 – Artificial neuron.</figcaption></figure><figure><img src="images/unit1_5.webp" alt="Neuron with inputs, weights, bias and output"><figcaption>Fig 5 – Inputs, weights, bias, sum, activation $f$.</figcaption></figure></div>
+<h3>Core components</h3>
+<ol><li><b>Inputs</b> $x_1,\dots,x_n$: the data fed in (pixel values, temperature, …).</li><li><b>Weights</b> $w_1,\dots,w_n$: the importance of each input, learned in training (central pixels of a digit may get larger weights).</li><li><b>Bias</b> $b$: a constant added to the weighted sum; it shifts the activation function independently of the inputs.</li><li><b>Summation:</b> $y_{in}=w_1x_1+w_2x_2+\dots+w_nx_n+b=\sum_iw_ix_i+b$.</li><li><b>Activation function</b> $f$: adds non-linearity; without it the ANN is just a linear model.</li><li><b>Output:</b> $y=f(y_{in})$, a class label (0/1) or a number.</li><li><b>Loss function:</b> measures the difference between the predicted and the actual output.</li></ol>
+<p>Flow: inputs → weighted sum + bias → activation (ReLU, sigmoid, …) → output $y$.</p>
+<div class="box"><p><b>Why a bias?</b> Without $b$ the decision line $w_1x_1+w_2x_2=0$ must pass through the origin; the bias moves it away (for AND on bipolar data the line $x_1+x_2=1$ misses the origin).</p></div>
+<h3>Evolution of neural networks</h3>
+<div class="sc"><table><tr><th>Year / Period</th><th>Milestone / Model</th><th>Key Contributor(s)</th><th>Description / Significance</th></tr><tr><td>1943</td><td>McCulloch-Pitts Neuron</td><td>Warren McCulloch, Walter Pitts</td><td>First model of an artificial neuron using binary logic</td></tr><tr><td>1949</td><td>Hebbian Learning Rule</td><td>Donald Hebb</td><td>Proposed the principle: &quot;Cells that fire together wire together&quot;; first learning theory</td></tr><tr><td>1958</td><td>Perceptron</td><td>Frank Rosenblatt</td><td>First algorithmic model to train a single-layer neural network</td></tr><tr><td>1982</td><td>Hopfield Networks</td><td>John Hopfield</td><td>Recurrent neural networks for associative memory</td></tr><tr><td>1986</td><td>Backpropagation Algorithm</td><td>Rumelhart, Hinton, Williams</td><td>Enabled training of multi-layer networks (MLPs); started neural network resurgence</td></tr><tr><td>1985 / 1988</td><td>Boltzmann Machines &amp; RBF Networks</td><td>Hinton and Sejnowski; Broomhead and Lowe</td><td>Introduced probabilistic models &amp; radial basis function nets</td></tr><tr><td>1998</td><td>LeNet (CNN)</td><td>Yann LeCun</td><td>Early convolutional network for digit recognition (MNIST)</td></tr><tr><td>2006</td><td>Deep Belief Networks (DBNs)</td><td>Geoffrey Hinton</td><td>Revived deep learning through layer-wise pretraining</td></tr><tr><td>2012</td><td>AlexNet (Deep CNN)</td><td>Krizhevsky, Sutskever, Hinton</td><td>Breakthrough in deep learning with GPU training; won ImageNet</td></tr><tr><td>2014</td><td>GANs (Generative Adversarial Nets)</td><td>Ian Goodfellow</td><td>Introduced adversarial learning: two networks train against each other</td></tr><tr><td>2014–2015</td><td>Seq2Seq Models (RNNs)</td><td>Sutskever, Vinyals and Le (Google); Cho et al. (Montréal)</td><td>Powered language translation, chatbots</td></tr><tr><td>2017</td><td>Transformers</td><td>Vaswani et al.</td><td>Introduced self-attention; revolutionized NLP and vision (basis for ChatGPT, BERT)</td></tr><tr><td>2018–2023</td><td>GPT, BERT, T5, etc.</td><td>OpenAI, Google, Meta</td><td>Foundation models with billions of parameters; used for language and reasoning</td></tr><tr><td>2024–Now</td><td>GPT-4o, Multimodal Models</td><td>OpenAI, Meta, DeepMind</td><td>Handle text, image, audio in a single model; real-time multimodal AI</td></tr></table></div>
+<h3>Advantages</h3>
+<div class="sc"><table><tr><th>Advantage</th><th>What It Means</th><th>Why It Matters</th><th>Real-World Example</th></tr><tr><td>Learns from Data</td><td>Learns patterns by training on examples, not by hand-coded rules</td><td>Makes it adaptable to different types of problems and data</td><td>Learning to recognize digits or faces by training on image datasets</td></tr><tr><td>Handles Nonlinear Problems</td><td>Can model complex relationships that are not linear</td><td>Useful when data is not simple or rule-based</td><td>Predicting house prices where many variables affect the output nonlinearly</td></tr><tr><td>Generalization Ability</td><td>Can predict correctly on new, unseen data</td><td>Enables the model to work in real-world conditions</td><td>Email spam detection works even on new types of spam emails</td></tr><tr><td>Robustness to Noise</td><td>Can still produce correct or reasonable results even with missing or noisy input</td><td>Improves reliability in uncertain environments</td><td>Voice assistants understanding speech in noisy rooms</td></tr><tr><td>Fault Tolerance</td><td>If part of the network fails or gives poor input, others can compensate</td><td>Enhances system stability and reliability</td><td>Self-driving car system continues functioning despite partial sensor failure</td></tr><tr><td>Parallel Processing</td><td>Multiple neurons process inputs simultaneously</td><td>Speeds up computation, especially with GPUs</td><td>Real-time face detection in security systems</td></tr><tr><td>No Need for Prior Knowledge</td><td>Doesn&#x27;t require pre-defined rules or equations</td><td>Saves development time and works in unknown or unstructured domains</td><td>Predicting disease outbreaks without needing detailed disease spread models</td></tr><tr><td>Adaptable Architecture</td><td>Can be customized (shallow or deep networks, different activation functions, etc.)</td><td>Suitable for simple to highly complex problems</td><td>Simple ANN for grade prediction vs deep CNN for medical imaging</td></tr><tr><td>Versatile Applications</td><td>Can be used in almost any field</td><td>Cross-domain solution — image, speech, text, data analytics</td><td>Used in healthcare, finance, agriculture, education, robotics, language translation</td></tr><tr><td>Continuous Learning (with re-training)</td><td>Can be updated with new data over time</td><td>Keeps models accurate even as patterns change</td><td>Updating customer recommendation systems with latest behavior</td></tr></table></div>
+<h3>Applications</h3>
+<div class="sc"><table><tr><th>Field</th><th>Application</th><th>Description / Use Case</th><th>Example</th></tr><tr><td rowspan="4"><b>Healthcare</b></td><td>Disease Diagnosis</td><td>Detecting illnesses based on symptoms, reports, and scans</td><td>Cancer detection from X-rays or blood reports</td></tr><tr><td>Medical Image Analysis</td><td>Analyzing CT, MRI, or X-ray images</td><td>Tumor classification</td></tr><tr><td>Drug Discovery</td><td>Predicting drug effects, interactions, and success rates</td><td>AI-guided pharmaceutical research</td></tr><tr><td>Personalized Medicine</td><td>Recommending treatment based on patient history and genetics</td><td>Tailored cancer treatment</td></tr><tr><td rowspan="4"><b>Finance</b></td><td>Fraud Detection</td><td>Identifying suspicious transactions or behaviors</td><td>Credit card fraud alerts</td></tr><tr><td>Credit Scoring</td><td>Predicting a person&#x27;s creditworthiness</td><td>Loan approval decisions</td></tr><tr><td>Stock Market Prediction</td><td>Forecasting stock price trends</td><td>AI-based investment tools</td></tr><tr><td>Customer Risk Assessment</td><td>Evaluating business/client financial risk</td><td>Underwriting decisions</td></tr><tr><td rowspan="3"><b>Retail / E-commerce</b></td><td>Product Recommendation</td><td>Suggesting products based on customer behavior</td><td>Amazon, Netflix suggestions</td></tr><tr><td>Demand Forecasting</td><td>Predicting future sales based on historical data</td><td>Inventory planning</td></tr><tr><td>Customer Segmentation</td><td>Grouping customers by behavior or preferences</td><td>Targeted marketing campaigns</td></tr><tr><td rowspan="3"><b>Robotics / Automation</b></td><td>Object Recognition</td><td>Detecting and identifying objects in the environment</td><td>Robots picking objects in warehouses</td></tr><tr><td>Movement Planning</td><td>Pathfinding and collision avoidance</td><td>Self-driving navigation</td></tr><tr><td>Grasp Prediction</td><td>Estimating how to hold objects of different shapes</td><td>Industrial robot arms</td></tr><tr><td rowspan="3"><b>Education</b></td><td>Student Performance Prediction</td><td>Forecasting grades based on attendance, tests, etc.</td><td>Early dropout alert systems</td></tr><tr><td>Personalized Learning</td><td>Adapting content to student learning style and pace</td><td>Smart tutoring apps</td></tr><tr><td>Automated Essay Scoring</td><td>Evaluating subjective responses</td><td>AI-based test grading</td></tr><tr><td rowspan="3"><b>Transportation</b></td><td>Autonomous Driving</td><td>Processing sensor data to drive safely</td><td>Tesla Autopilot, Waymo</td></tr><tr><td>Traffic Flow Prediction</td><td>Estimating congestion in real time</td><td>Google Maps traffic layer</td></tr><tr><td>Route Optimization</td><td>Choosing shortest/fastest routes</td><td>Delivery apps (Swiggy, Zomato)</td></tr><tr><td rowspan="4"><b>Natural Language Processing (NLP)</b></td><td>Speech Recognition</td><td>Converting spoken words to text</td><td>Siri, Google Assistant</td></tr><tr><td>Language Translation</td><td>Translating between different languages</td><td>Google Translate, DeepL</td></tr><tr><td>Sentiment Analysis</td><td>Understanding emotion or opinion from text</td><td>Social media brand monitoring</td></tr><tr><td>Chatbots</td><td>Conversational systems for help and service</td><td>Bank or retail virtual assistants</td></tr><tr><td rowspan="3"><b>Image / Video Processing</b></td><td>Face Recognition</td><td>Identifying people in images or videos</td><td>Face unlock in phones, CCTV security</td></tr><tr><td>Object Detection</td><td>Locating multiple items within a scene</td><td>Vehicle detection for traffic systems</td></tr><tr><td>Image Captioning</td><td>Generating descriptions of photos</td><td>AI tools for visually impaired</td></tr><tr><td rowspan="3"><b>Agriculture</b></td><td>Crop Yield Prediction</td><td>Forecasting production based on climate, soil, and past data</td><td>AI-based farm management platforms</td></tr><tr><td>Plant Disease Detection</td><td>Identifying symptoms of plant infections via images</td><td>Mobile apps for farmers</td></tr><tr><td>Weather Prediction</td><td>Predicting rainfall, temperature for farming decisions</td><td>Agricultural weather services</td></tr></table></div>
+<h3>Disadvantages</h3>
+<div class="sc"><table><tr><th>Disadvantage</th><th>What It Means</th><th>Why It’s a Problem / Example</th></tr><tr><td>Black Box Nature</td><td>It&#x27;s hard to understand how exactly the ANN makes decisions</td><td>Can&#x27;t easily explain why a medical diagnosis or loan rejection happened</td></tr><tr><td>Requires Large Data Sets</td><td>Needs a lot of training data to perform well</td><td>Not suitable for tasks with limited historical data (e.g., rare diseases)</td></tr><tr><td>Computationally Expensive</td><td>Needs powerful hardware (e.g., GPUs) and long training times</td><td>Training deep networks can take hours or days</td></tr><tr><td>Risk of Overfitting</td><td>May memorize training data instead of learning general patterns</td><td>Performs poorly on new data if not properly regularized</td></tr><tr><td>Needs Careful Tuning</td><td>Requires many parameters to be chosen manually (e.g., learning rate, epochs)</td><td>Poor settings can lead to failure or wasted resources</td></tr><tr><td>Poor Interpretability</td><td>Hard to visualize or interpret what hidden layers are learning</td><td>Doctors, lawyers, or regulators may not trust results without explanations</td></tr><tr><td>Lack of Guaranteed Solutions</td><td>May not converge to an optimal solution</td><td>No guarantee it will find the best answer for all problems</td></tr><tr><td>Dependency on Feature Quality</td><td>Input features must be properly scaled and cleaned</td><td>Noisy or irrelevant features reduce performance</td></tr><tr><td>Not Always the Best Choice</td><td>Simpler models sometimes perform equally well or better</td><td>For small, clean datasets, decision trees or SVM may outperform ANN</td></tr><tr><td>Hard to Debug and Validate</td><td>Difficult to test intermediate steps or logic</td><td>Unlike traditional programs, you can&#x27;t insert &quot;print statements&quot; for debugging</td></tr></table></div>
+
+<h2 id="s3">3. Basic models of ANN</h2>
+<ul><li>A model is specified by three entities: (1) the synaptic <b>interconnections</b>, (2) the <b>learning rule</b> used to update the weights, and (3) the <b>activation function</b>.</li><li>Five basic connection architectures: single-layer feed-forward, multilayer feed-forward, single node with its own feedback, single-layer recurrent, multilayer recurrent.</li></ul>
+<h3>1. Single-layer feed-forward network (SLFN)</h3>
+<ul><li>The simplest ANN: an input layer and an output layer, no hidden layer. Each input neuron connects directly to each output neuron by a weighted link; signals flow only forward.</li><li>Useful for basic classification; limited to linearly separable problems.</li></ul>
+<figure><img src="images/unit1_6.webp" alt="Single-layer feed-forward network"><figcaption>Fig 6 – Single-layer feed-forward network.</figcaption></figure>
+<h3>2. Multilayer feed-forward network (MLP)</h3>
+<ul><li>Data flows from input to output through one or more <b>hidden layers</b>, each layer fully connected to the next. Input layer: raw data; hidden layers: intermediate computation; output layer: the result.</li></ul>
+<figure><img src="images/unit1_7.webp" alt="Multilayer feed-forward network"><figcaption>Fig 7 – Multilayer feed-forward network.</figcaption></figure>
+<h3>3. Single node with its own feedback</h3>
+<ul><li>One neuron whose output at the current step is fed back as part of its own input at the next step: a simple recurrent system that models time-dependent behaviour through memory of past states.</li></ul>
+<figure><img src="images/unit1_8.webp" alt="Single node with feedback"><figcaption>Fig 8 – Single node with feedback.</figcaption></figure>
+<h3>4. Single-layer recurrent network</h3>
+<ul><li>A single layer in which a processing element’s output can go back to itself, to other processing elements, or to both.</li></ul>
+<figure><img src="images/unit1_9.webp" alt="Single-layer recurrent network"><figcaption>Fig 9 – Single-layer recurrent network.</figcaption></figure>
+<h3>5. Multilayer recurrent network</h3>
+<ul><li>A processing element’s output can be fed back to nodes in a preceding layer, to itself, and to other elements in the same layer.</li></ul>
+<figure><img src="images/unit1_10.webp" alt="Multilayer recurrent network"><figcaption>Fig 10 – Multilayer recurrent network.</figcaption></figure>
+<h3>Example 1 – counting parameters</h3>
+<ul><li>A layer with $n_{in}$ inputs and $n_{out}$ neurons has $n_{in}n_{out}$ weights and $n_{out}$ biases. Total = sum over layers. Recurrent links add weights (one per feedback connection).</li></ul>
+<details open><summary>Solution</summary><div id="ex1"></div></details>
+<div class="box eq"><div class="ctl">Layer sizes (comma separated) <input id="ls" value="3,4,4,2" style="width:140px"></div><div id="lso"></div></div>
+<h3>Example 2 – what feedback adds</h3>
+<ul><li>One neuron $y_t=\tanh(wx_t+uy_{t-1})$ with $w=1$, $u=0.5$, input $x=(1,0,0)$.</li></ul>
+<details open><summary>Solution</summary><div id="ex2"></div></details>
+<div class="box eq" id="rc"></div>
+<h3>Learning</h3>
+<ul><li>The main property of an ANN is its ability to learn: it adapts itself to a stimulus by adjusting its parameters until it produces the desired response.</li><li><b>Parameter learning</b> updates the connection weights. <b>Structure learning</b> changes the network structure (number of processing elements and connection types). Both can be done together or separately.</li><li>Three categories by the feedback received: supervised, unsupervised, reinforcement.</li></ul>
+<h3>Supervised learning</h3>
+<ul><li>Learning with the help of a <b>teacher</b>. An input vector gives an actual output; it is compared with the desired (target) output; the difference is an error signal used to adjust the weights until actual and target outputs match. The correct target is assumed known for every input pattern.</li></ul>
+<figure><img src="images/unit1_11.webp" alt="Supervised learning block diagram"><figcaption>Fig 11 – Supervised learning.</figcaption></figure>
+<h3>Unsupervised learning</h3>
+<ul><li>Learning <b>without a teacher</b>. Input vectors of similar type are grouped into clusters without training data telling what a group looks like. A new pattern gets a response indicating its class; if no class fits, a new class is created.</li><li>There is no feedback saying what the outputs should be; the network discovers patterns, regularities, features or categories itself, changing its parameters as it does.</li></ul>
+<figure><img src="images/unit1_12.webp" alt="Unsupervised learning block diagram"><figcaption>Fig 12 – Unsupervised learning.</figcaption></figure>
+<h3>Reinforcement learning</h3>
+<ul><li>The network receives feedback from its environment, but the feedback is only <b>evaluative</b> (good or bad), not instructive (what the right answer is). It is related to supervised learning but is usually treated as a third paradigm.</li><li>External reinforcement signals are processed by a critic signal generator; the critic signals adjust the weights to obtain better feedback in future. It is called <b>learning with a critic</b>, as opposed to learning with a teacher.</li></ul>
+<figure><img src="images/unit1_13.webp" alt="Reinforcement learning block diagram"><figcaption>Fig 13 – Reinforcement learning.</figcaption></figure>
+<h3>Example 3 – one update in each paradigm</h3>
+<details open><summary>Solution</summary><div id="ex3"></div></details>
+<h3>Interactive: unsupervised clustering (winner takes all)</h3>
+<ul><li>Two prototypes (stars) start at (1, 1) and (4, 4). Each new point is claimed by the nearest prototype, which moves halfway toward it.</li></ul>
+<div class="box eq"><div class="ctl"><button id="cn">Next point</button><button id="cr">Reset</button></div><div class="cv" id="co"></div><p class="note" id="ct"></p></div>
+
+<h2 id="s4">4. Activation functions</h2>
+<ul><li>An activation function is applied to the net input to compute the output. The nonlinear activation keeps a neuron’s response <b>bounded</b>: large or small stimuli are dampened, so the response is controllable.</li><li>With linear activations a multilayer network gives the same output as a single-layer one, so non-linear functions are used in multilayer networks. Integration: the net input combines evidence from external sources and other processing elements; the activation turns it into the output.</li></ul>
+<h3>1. Identity</h3>
+<ul><li>$y=f(x)=x$: the output equals the input. The <b>input layer</b> uses it.</li></ul>
+<h3>2. Step functions</h3>
+<ul><li><b>Binary step:</b> $y=1$ if $y_{in}\ge\theta$, else $0$ (the M–P neuron uses it). <b>Bipolar step:</b> $y=+1$ if $y_{in}\ge\theta$, else $-1$. Here $y_{in}=\sum w_ix_i$ is the net input, $y$ the output, $\theta$ the threshold.</li></ul>
+<h3>3. Sigmoidal functions</h3>
+<ul><li>Widely used in backpropagation nets because the derivative can be written from the function value, which cuts the computation in training.</li><li><b>Binary (logistic, unipolar):</b> $y=\dfrac1{1+e^{-\lambda y_{in}}}$, range (0, 1), derivative $\lambda\,y(1-y)$.</li><li><b>Bipolar:</b> $y=\dfrac2{1+e^{-\lambda y_{in}}}-1$, range (−1, 1), derivative $\tfrac\lambda2(1+y)(1-y)$; it equals $\tanh(\lambda y_{in}/2)$.</li><li>$\lambda$ is the <b>steepness</b> parameter: a large $\lambda$ approaches a step function.</li></ul>
+<h3>4. Rectified linear unit (ReLU)</h3>
+<ul><li>$y=y_{in}$ if $y_{in}>0$, else $0$: positive values pass unchanged, negative values become zero. Derivative 1 for positive input, 0 for negative.</li></ul>
+<h3>Plots (adjust λ and θ)</h3>
+<div class="box eq" id="ap"></div><div class="grid" id="apl"></div>
+<h3>Example 4 – net input and outputs (Problems 1 and 2)</h3>
+<details open><summary>Solution</summary><div id="ex4"></div></details>
+<h3>Interactive: a single neuron</h3>
+<div class="box eq"><div class="ctl">Activation <select id="ac"></select></div><div id="ne"></div><div id="nep" class="grid"></div></div>
+
+<h2 id="s5">5. McCulloch–Pitts (M–P) neuron</h2>
+<ul><li>The earliest neural network model (1943), usually called the M–P neuron. Neurons are joined by directed weighted paths: <b>excitatory</b> (positive weight) or <b>inhibitory</b> (negative weight). All excitatory weights into one neuron are equal.</li><li>Each neuron has a fixed threshold $\theta$: it fires if the net input is at least $\theta$. Any non-zero inhibitory input prevents firing. Mostly used for logic functions.</li></ul>
+<h3>Architecture</h3>
+<ul><li>$n$ inputs $x_1..x_n$ are excitatory (weight $w>0$); $m$ inputs $x_{n+1}..x_{n+m}$ are inhibitory (weight $-p$, with $p>0$).</li><li>Activation: $f(y_{in})=1$ if $y_{in}\ge\theta$, else $0$.</li><li>For any inhibitory input to block firing, the threshold must satisfy $\theta>nw-p$.</li><li>There is <b>no training algorithm</b>: the weights and the threshold are found by analysis.</li></ul>
+<figure><img src="images/unit1_14.webp" alt="M-P neuron architecture"><figcaption>Fig 14 – M–P neuron: excitatory weight $w$, inhibitory weight $-p$.</figcaption></figure>
+<h3>The analysis, for AND and OR (binary data, $w_1=w_2=1$)</h3>
+<ul><li><b>AND:</b> (0,0) needs $0<\theta$; (1,0) and (0,1) need $1<\theta$; (1,1) needs $2\ge\theta$. So $1<\theta\le2$, and $\theta=2$.</li><li><b>OR:</b> (0,0) needs $0<\theta$; (1,0) and (0,1) need $1\ge\theta$. So $0<\theta\le1$, and $\theta=1$.</li></ul>
+<h3>Example 5 – AND with an M–P neuron (binary data)</h3>
+<details open><summary>Solution</summary><p><b>Epoch 1:</b> $w_1=w_2=1$, $\theta=1$ ($y=1$ if $y_{in}\ge1$). The inputs (1,0) and (0,1) give $y=1$ where $t=0$: wrong.</p><div id="mp1"></div><p><b>Epoch 2:</b> $w_1=w_2=1$, $\theta=2$. Every row matches the target.</p><div id="mp2"></div><p class="res">Final: $w_1=1$, $w_2=1$, $\theta=2$</p></details>
+<h3>Example 6 – other gates</h3>
+<ul><li>OR: $w=(1,1)$, $\theta=1$. NOR: $w=(-1,-1)$, $\theta=0$. NAND: $w=(-1,-1)$, $\theta=-1$. NOT: $w=-1$, $\theta=0$. $x_1$ AND NOT $x_2$: $w=(1,-1)$, $\theta=1$.</li></ul>
+<details open><summary>Solution</summary><div id="mp3"></div></details>
+<h3>Example 7 – XOR needs two layers</h3>
+<ul><li>A single M–P neuron cannot realise XOR (see section 7). Use $z_1=x_1\wedge\neg x_2$ ($w=(1,-1)$, $\theta=1$), $z_2=\neg x_1\wedge x_2$ ($w=(-1,1)$, $\theta=1$) and $y=z_1\vee z_2$ ($w=(1,1)$, $\theta=1$).</li></ul>
+<details open><summary>Solution</summary><div id="mp4"></div></details>
+<h3>Interactive: design a gate</h3>
+<div class="box eq" id="gd"></div>
+
+<h2 id="s6">6. Hebb network</h2>
+<ul><li>The simplest learning rule. Donald Hebb (1949): learning in the brain happens through changes in the synaptic strength. If two interconnected neurons are “on” at the same time, the weight between them is increased.</li><li>The weight change is proportional to the product of the input and the learning target signal, with $y=t$:</li></ul>
+<div class="box eq"><p>$w_i^{new}=w_i^{old}+x_it,\qquad b^{new}=b^{old}+t$</p></div>
+<ul><li>The rule suits <b>bipolar</b> data better than binary. With binary data it cannot distinguish (1) an input “on” with target “off” from (2) an input “off” with target “off”: both give $x_it=0$, so neither changes the weight.</li></ul>
+<h3>Training algorithm</h3>
+<ol><li><b>Step 0:</b> initialise all weights and the bias to 0.</li><li><b>Step 1:</b> perform steps 2–4 for each training pair $x:t$.</li><li><b>Step 2:</b> set the input activations $x_i$ (identity function in the input layer).</li><li><b>Step 3:</b> set the output activation $y=t$.</li><li><b>Step 4:</b> update the weights and the bias with the rule above.</li></ol>
+<svg viewBox="0 0 360 330" style="max-width:360px;width:100%;display:block;margin:6px auto" role="img" aria-label="Hebb training flowchart"><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><rect x="110" y="6" width="140" height="28" rx="14"/><rect x="90" y="48" width="180" height="30" rx="4"/><rect x="90" y="92" width="180" height="30" rx="4"/><rect x="90" y="136" width="180" height="30" rx="4"/><rect x="90" y="180" width="180" height="30" rx="4"/><rect x="90" y="224" width="180" height="30" rx="4"/><rect x="110" y="292" width="140" height="28" rx="14"/></g><g stroke="var(--ink)" stroke-width="1.5" fill="none"><path d="M180 34V48M180 78V92M180 122V136M180 166V180M180 210V224M180 254V292"/><path d="M270 239H320V107H270"/></g><g class="tt" style="font-size:11px"><text x="180" y="24">Start</text><text x="180" y="67">Initialise w = 0, b = 0</text><text x="180" y="111">Take next pair x : t</text><text x="180" y="155">Set inputs xᵢ</text><text x="180" y="199">Set output y = t</text><text x="180" y="243">w += x·t,  b += t</text><text x="180" y="311">Stop</text><text x="294" y="170">more</text><text x="294" y="183">pairs</text><text x="196" y="276">no more pairs</text></g></svg>
+<h3>Example 8 – AND with a Hebb net (bipolar)</h3>
+<ul><li>Binary table: (1,1)→1, (1,0)→0, (0,1)→0, (0,0)→0. Bipolar table: (1,1)→1, (1,−1)→−1, (−1,1)→−1, (−1,−1)→−1. Check linear separability and find the boundary.</li></ul>
+<details open><summary>Solution</summary><div id="hb1"></div><p>Final $w_1=2$, $w_2=2$, $b=-2$. AND is linearly separable; the boundary $2x_1+2x_2-2=0$ gives $x_1+x_2-1=0$, i.e. $x_2=-x_1+1$. The check above shows all four patterns classified correctly.</p></details>
+<h3>Example 9 – OR and NAND with Hebb nets (bipolar)</h3>
+<details open><summary>Solution</summary><p><b>OR:</b> (1,1)→1, (1,−1)→1, (−1,1)→1, (−1,−1)→−1</p><div id="hb2"></div><p><b>NAND:</b> (1,1)→−1, (1,−1)→1, (−1,1)→1, (−1,−1)→1</p><div id="hb3"></div><p>NAND learns the same line as AND with the signs of $w$ and $b$ reversed: NAND is NOT(AND).</p></details>
+<h3>Example 10 – binary data fails</h3>
+<ul><li>Hebb rule on the binary AND table, decision $y=1$ if $y_{in}>0$, else 0.</li></ul>
+<details open><summary>Solution</summary><div id="hb4"></div></details>
+<h3>Example 11 – classifying 3×3 patterns (X vs O)</h3>
+<ul><li>Bipolar pixels (+1 = black). X has target +1, O has target −1. Train with the Hebb rule, then test a noisy X with two flipped pixels.</li></ul>
+<details open><summary>Solution</summary><div id="hb5"></div></details>
+<h3>Interactive: watch the Hebb rule learn</h3>
+<div class="box eq"><div class="ctl">Function <select id="hf"><option>AND</option><option>OR</option><option>NAND</option><option>XOR</option></select> Data <select id="hd"><option value="bi">bipolar</option><option value="bin">binary</option></select> <button id="hs1">Next pattern</button><button id="hr">Reset</button></div><div class="cv" id="hv"></div><p id="hl2" class="note"></p></div>
+
+<h2 id="s7">7. Linear separability</h2>
+<ul><li>An ANN gives no exact solution for a non-linear problem, but it can give approximate ones.</li><li>Linear separability: the input space is split into regions of positive and negative response. The <b>decision line</b> (also called the decision-making, decision-support or linear-separable line) separates them: $w_1x_1+w_2x_2+\dots+b=0$.</li></ul>
+<figure><img src="images/unit1_15.webp" alt="Decision line separating positive and negative response regions"><figcaption>Fig 15 – Positive and negative response regions on either side of the decision line.</figcaption></figure>
+<figure><img src="images/unit1_16.webp" alt="AND decision line x2 = -x1 + 1"><figcaption>Fig 16 – AND (bipolar): the line $x_2=-x_1+1$ separates (1,1) from the other three points.</figcaption></figure>
+<div class="box"><p><b>Why XOR is not separable.</b> A neuron with bias $b$ must give $+$ for (0,1) and (1,0) and $-$ for (0,0) and (1,1) (binary inputs, rule $w\cdot x+b>0$): $b\le0$, $w_2+b>0$, $w_1+b>0$, $w_1+w_2+b\le0$. Adding the middle two gives $w_1+w_2+2b>0$; with $b\le0$ this forces $w_1+w_2+b>-b\ge0$, contradicting the last inequality.</p></div>
+<h3>Example 12 – best line for each function (search)</h3>
+<ul><li>A search over $w_1,w_2,b\in\{-3,-2.5,\dots,3\}$ for the line that classifies the most of the four bipolar points correctly.</li></ul>
+<details open><summary>Solution</summary><div id="sp1"></div></details>
+<h3>Interactive: place the line</h3>
+<div class="box eq"><div class="ctl">Function <select id="sf"><option>AND</option><option>OR</option><option>XOR</option><option>XNOR</option></select></div><div id="sl"></div></div>
+
+<h2 id="s8">8. Sample problems</h2>
+<h3>Problem 1 – net input</h3>
+<ul><li>Calculate the net input to the output neuron.</li></ul>
+<figure><img src="images/unit1_17.webp" alt="Three inputs 0.3, 0.5, 0.6 with weights 0.2, 0.1, -0.3"><figcaption>Fig 17 – Problem 1.</figcaption></figure>
+<details open><summary>Solution</summary><div id="p1"></div></details>
+<h3>Problem 2 – output with sigmoid functions</h3>
+<ul><li>Obtain the output of neuron $Y$ using (i) the binary sigmoid and (ii) the bipolar sigmoid, with steepness $\lambda=1$.</li></ul>
+<figure><img src="images/unit1_18.webp" alt="Three inputs with weights and a bias of 0.35 on input 1.0"><figcaption>Fig 18 – Problem 2 (bias 0.35 on a constant input 1.0).</figcaption></figure>
+<details open><summary>Solution</summary><div id="p2"></div></details>
+<h3>Problem 3 – AND with an M–P neuron</h3>
+<ul><li>Solved as Example 5: $w_1=w_2=1$, $\theta=2$.</li></ul>
+<h3>Problem 4 – AND with a Hebb net</h3>
+<ul><li>Solved as Example 8: $w=(2,2)$, $b=-2$, boundary $x_1+x_2-1=0$.</li></ul>
+
+<h2 id="s9">9. Application problems</h2>
+<h3>Problem 5 – hard or soft?</h3>
+<p>For each task say whether a hard or a soft approach fits better: (a) payroll calculation, (b) recognising a spoken command in a noisy room, (c) sorting a list of numbers, (d) a washing machine that sets the cycle from load and dirt level, (e) detecting fraudulent card payments, (f) a compiler.</p>
+<details><summary>Solution</summary><div class="sc"><table><tr><th></th><th>Approach</th><th>Reason</th></tr><tr><td>(a)</td><td>Hard</td><td>Exact rules and precise inputs; no tolerance for error.</td></tr><tr><td>(b)</td><td>Soft (neural network)</td><td>Noisy, imprecise input; pattern learned from examples.</td></tr><tr><td>(c)</td><td>Hard</td><td>Well-defined algorithm with exact result.</td></tr><tr><td>(d)</td><td>Soft (fuzzy logic)</td><td>“Heavy load”, “very dirty” are vague; rules are known.</td></tr><tr><td>(e)</td><td>Soft (neural network)</td><td>Patterns learned from large transaction data.</td></tr><tr><td>(f)</td><td>Hard</td><td>Strict grammar rules and deterministic output.</td></tr></table></div></details>
+<h3>Problem 6 – safety interlock (M–P)</h3>
+<p>A press runs only when the guard is closed ($x_1$) and the power is OK ($x_2$), and the emergency stop ($x_3$, inhibitory) is not pressed. Design the M–P neuron.</p>
+<details><summary>Solution</summary><ul><li>Excitatory weights 1 for $x_1,x_2$ and an inhibitory weight $-1$ for $x_3$, threshold $\theta=2$. The condition $\theta>nw-p=2-1=1$ holds, so a pressed stop blocks firing.</li></ul><div id="q6"></div></details>
+<h3>Problem 7 – two-out-of-three vote</h3>
+<p>An alarm sounds if at least 2 of 3 sensors trigger. Give the M–P neuron.</p>
+<details><summary>Solution</summary><ul><li>$w=(1,1,1)$, $\theta=2$: the net input counts the triggered sensors.</li></ul><div id="q7"></div></details>
+<h3>Problem 8 – Hebb net for a custom function</h3>
+<p>Train a Hebb net on the bipolar function (1,1)→1, (1,−1)→1, (−1,1)→−1, (−1,−1)→−1 (the output equals $x_1$). Find the boundary.</p>
+<details><summary>Solution</summary><div id="q8"></div><ul><li>The weight on $x_2$ ends at 0: the output ignores $x_2$, and the boundary is the vertical line $x_1=0$.</li></ul></details>
+<h3>Problem 9 – outputs of a neuron for several activations</h3>
+<p>Net input $y_{in}=0.8$. Find the output for the identity, binary step ($\theta=0.5$), bipolar step ($\theta=1$), binary sigmoid ($\lambda=2$), bipolar sigmoid ($\lambda=0.5$) and ReLU.</p>
+<details><summary>Solution</summary><div id="q9"></div></details>
+<h3>Problem 10 – network size</h3>
+<p>A credit-scoring network has 12 inputs, hidden layers of 8 and 4 neurons, and 1 output. Count its parameters.</p>
+<details><summary>Solution</summary><ul><li>(12·8+8) + (8·4+4) + (4·1+1) = 104 + 36 + 5 = <b>145</b>.</li></ul></details>
+<h3>Problem 11 – is XNOR separable?</h3>
+<p>XNOR outputs 1 when the inputs are equal. Decide, and justify.</p>
+<details><summary>Solution</summary><ul><li>Binary inputs, rule $w\cdot x+b>0$: need $b>0$ for (0,0); $w_2+b\le0$ and $w_1+b\le0$ for (0,1), (1,0); $w_1+w_2+b>0$ for (1,1). Adding the middle two: $w_1+w_2+2b\le0$, so $w_1+w_2+b\le-b<0$, contradicting the last condition. <b>Not separable</b>; a hidden layer is required (NOT(XOR), built from the two-layer XOR network).</li></ul></details>
+<h3>Problem 12 – choose the learning type</h3>
+<p>(a) Grouping customers by buying behaviour with no labels. (b) Predicting house prices from past sales. (c) A robot learning to walk, told only “better” or “worse”. (d) Labelling emails as spam from examples.</p>
+<details><summary>Solution</summary><ul><li>(a) Unsupervised. (b) Supervised. (c) Reinforcement (evaluative feedback). (d) Supervised.</li></ul></details>
+<h3>Problem 13 – approximate name matching</h3>
+<p>Query “Suneel” against Anil, Sunil, Sonal, Rahul, Sneha. Give the closest name and a similarity score.</p>
+<details><summary>Solution</summary><div id="q13"></div></details>
+
+<h2 id="s10">10. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key points</th></tr>
+<tr><td>Soft computing</td><td>Tolerates imprecision and uncertainty; fuzzy logic, neural networks, genetic algorithms, hybrids.</td></tr>
+<tr><td>Neuron</td><td>$y_{in}=\sum w_ix_i+b$, $y=f(y_{in})$; the activation function adds non-linearity.</td></tr>
+<tr><td>Architectures</td><td>Single-layer and multilayer feed-forward; single node with feedback; single-layer and multilayer recurrent.</td></tr>
+<tr><td>Learning</td><td>Parameter vs structure; supervised (teacher), unsupervised (clusters), reinforcement (critic).</td></tr>
+<tr><td>Activations</td><td>Identity; binary/bipolar step; binary sigmoid $1/(1+e^{-\lambda y})$; bipolar sigmoid $2/(1+e^{-\lambda y})-1$; ReLU.</td></tr>
+<tr><td>M–P</td><td>No learning; fires if $y_{in}\ge\theta$; inhibitory input blocks; $\theta>nw-p$; AND: $w=(1,1)$, $\theta=2$.</td></tr>
+<tr><td>Hebb</td><td>$w\mathrel{+}=xt$, $b\mathrel{+}=t$; use bipolar data; AND: $w=(2,2)$, $b=-2$.</td></tr>
+<tr><td>Separability</td><td>Decision line $w_1x_1+w_2x_2+b=0$; XOR is not separable.</td></tr></table></div>
+</main>
+</div>
+<script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+    });
+
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+
+const th=Math.tanh,fv=v=>'('+v.map(x=>f(x,3)).join(', ')+')';
+function ctl(id,spec,cb){const c=$(id);c.innerHTML='<div class="ctl">'+spec.map(([n,a,b,v,s])=>`${n} <input type="range" min="${a}" max="${b}" step="${s||.05}" value="${v}" data-n="${n}"> <b>${v}</b>`).join(' &nbsp; ')+'</div><div class="out"></div>';
+const run=()=>{const v={};c.querySelectorAll('input').forEach(e=>{v[e.dataset.n]=+e.value;e.nextElementSibling.textContent=e.value});c.querySelector('.out').innerHTML=cb(v)};c.querySelectorAll('input').forEach(e=>e.oninput=run);run();return run}
+const chips=o=>'<p>'+Object.entries(o).map(([k,v])=>`<span class="chip">${k} = <b>${typeof v=='number'?f(v,3):v}</b></span>`).join('')+'</p>';
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i,...Array(b.length).fill(0)]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+const cp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const warm=t=>t<=20?0:t<26?(t-20)/6:t<=30?1:t<36?(36-t)/6:0,hot=t=>t<=30?0:t<36?(t-30)/6:1;
+// hard vs soft
+ctl('hs',[['temp °C',10,40,27,1]],v=>{const t=v['temp °C'],m=warm(t),h=hot(t);G('hsp',[10,40],[0,1.2],'',(P,Pt)=>P(warm,'c1')+P(hot,'c2')+Pt(t,m,'pt1'));return chips({'hard rule (≥ 25 °C)':t>=25?'warm':'not warm','fuzzy warm':m,'fuzzy hot':h,'AC cools by (°C)':m+h?(m*1+h*4)/(m+h):0})+'<p class="note">Solid: μ<sub>warm</sub>, dashed: μ<sub>hot</sub>. The crisp rule jumps from “not warm” to “warm” at 25 °C; the fuzzy degree changes smoothly.</p>'});
+{const o=$('hs').querySelector('input').oninput,old=o;$('hs').querySelector('input').oninput=e=>{$('hsp').innerHTML='';old(e)};$('hsp').innerHTML='';old()}
+ctl('fr',[['redness',0,1,.7,.05],['smoothness',0,1,.9,.05],['size',0,1,.5,.05]],v=>{const hard=v.redness>=.8&&v.smoothness>=.8&&Math.abs(v.size-.5)<=.1,a=(v.redness+v.smoothness+(1-Math.abs(v.size-.5)/.5))/3,o=((1-Math.abs(v.redness-.5)/.5)+(1-v.smoothness)+v.size)/3,pa=a/(a+o);
+return chips({'hard rule':hard?'apple':'no match (fails on noisy input)','apple score':a,'orange score':o,'P(apple)':pa,'soft answer':pa>=.5?'apple ('+f(pa*100,0)+'%)':'orange ('+f((1-pa)*100,0)+'%)'})+'<p class="note">Try redness 0.7 (reddish-orange): the hard rule returns no answer, the soft score still gives a graded guess.</p>'});
+const NM=['Anil','Sunil','Sonal','Rahul','Sneha'],nmr=()=>{const q=$('nm').value,r=NM.map(n=>{const d=lev(q.toLowerCase(),n.toLowerCase());return{n,d,s:1-d/Math.max(q.length,n.length)}}).sort((a,b)=>b.s-a.s);
+$('nmo').innerHTML=chips({'exact search':NM.includes(q)?'Found':'Not found','closest match':r[0].n,'confidence':f(r[0].s*100,0)+'%'})+T(['Name','Edit distance','Similarity'],r.map(x=>({d:[x.n,x.d,f(x.s*100,0)+'%']})))};$('nm').oninput=nmr;nmr();
+// previews
+(()=>{const t=33,m=warm(t),h=hot(t);$('pv1').innerHTML=T(['Rule','Degree','Action (cool by)','degree × action'],[{d:['IF warm',f(m),1,f(m)]},{d:['IF hot',f(h),4,f(4*h)]}])+`<p class="res">Cooling = (${f(m)}·1 + ${f(h)}·4) / (${f(m)} + ${f(h)}) = ${f((m+4*h)/(m+h))} °C</p><p>A crisp controller would jump between fixed actions; the fuzzy one blends them smoothly (full treatment in the fuzzy-logic unit).</p>`})();
+(()=>{const P=['01101','11000','01000','10011'],fit=s=>parseInt(s,2)**2,F=P.map(fit),S=F.reduce((a,b)=>a+b),pool=['01101','11000','11000','10011'],cut=[4,2],kids=[];
+for(let i=0;i<2;i++){const a=pool[2*i],b=pool[2*i+1],c=cut[i];kids.push(a.slice(0,c)+b.slice(c),b.slice(0,c)+a.slice(c))}const F2=kids.map(fit),S2=F2.reduce((a,b)=>a+b);
+$('pv2').innerHTML=T(['String','x','f = x²','selection probability','expected copies'],P.map((p,i)=>({d:[p,parseInt(p,2),F[i],f(F[i]/S,4),f(F[i]/S*4,2)]})))+`<p>Total ${S}, average ${f(S/4,1)}, best ${Math.max(...F)}.</p>`+T(['Mating pair','Cut after bit','Children','Child x','Child f'],[0,1].map(i=>({d:[pool[2*i]+' × '+pool[2*i+1],cut[i],kids[2*i]+', '+kids[2*i+1],parseInt(kids[2*i],2)+', '+parseInt(kids[2*i+1],2),F2[2*i]+', '+F2[2*i+1]]})))+`<p class="res">New total ${S2}, average ${f(S2/4,1)}, best ${Math.max(...F2)}</p><p>One generation raised the average fitness from ${f(S/4,1)} to ${f(S2/4,1)}: fitter strings reproduced more, and crossover mixed their bits.</p>`})();
+// ANN architecture
+const pcnt=a=>a.slice(1).reduce((s,n,i)=>s+a[i]*n+n,0);
+(()=>{$('ex1').innerHTML=T(['Network','Calculation','Parameters'],[['Single-layer 4 → 3','4·3 + 3',pcnt([4,3])],['Multilayer 3 → 4 → 4 → 2','(3·4+4) + (4·4+4) + (4·2+2) = 16 + 20 + 10',pcnt([3,4,4,2])],['Single-layer recurrent, 3 inputs, 3 neurons, full feedback','3·3 + 3·3 + 3',3*3+3*3+3]].map(r=>({d:r})));
+const g=()=>{const a=$('ls').value.split(',').map(Number).filter(n=>n>0);const rec=a.slice(1).reduce((s,n)=>s+n*n,0);$('lso').innerHTML=chips({'feed-forward parameters':pcnt(a),'extra if every layer has full lateral feedback':rec,'total with feedback':pcnt(a)+rec})};$('ls').oninput=g;g()})();
+(()=>{let y=0,r=[];[1,0,0].forEach((x,t)=>{const a=th(x+.5*y);r.push({d:[t+1,x,f(t?0:th(x)),f(a)]});y=a});$('ex2').innerHTML=T(['t','x<sub>t</sub>','feed-forward y = tanh(x)','with feedback y = tanh(x + 0.5·y<sub>t−1</sub>)'],r)+'<p>After the input disappears, the feed-forward neuron outputs 0 at once, while the feedback neuron still carries a fading trace of the earlier input: a memory of past states.</p>'})();
+ctl('rc',[['w',-2,2,1,.1],['u (feedback)',-1.5,1.5,.8,.1],['pattern',0,3,0,1]],v=>{const X=[[1,0,0,0,0,0],[1,1,1,1,1,1],[1,-1,1,-1,1,-1],[.5,0,.5,0,.5,0]][v.pattern];let y=0,r=[];X.forEach((x,t)=>{const a=th(v.w*x+v['u (feedback)']*y);r.push({d:[t+1,x,f(th(v.w*x)),f(a),`<div class="bar"><i style="width:${Math.abs(a)*100}%"></i></div>`]});y=a});return T(['t','x<sub>t</sub>','no feedback','with feedback','|y|'],r)+'<p class="note">Patterns: 0 = single pulse, 1 = constant input, 2 = alternating, 3 = pulses every other step.</p>'});
+// learning examples
+(()=>{const w=[.2,-.1],x=[1,2],t=1,eta=.1,y=w[0]*x[0]+w[1]*x[1],d=eta*(t-y),w2=[w[0]+d*x[0],w[1]+d*x[1]],b2=d,y2=w2[0]*x[0]+w2[1]*x[1]+b2;
+const P=[[1,1],[4,4]],xx=[2,1],ds=P.map(p=>Math.hypot(p[0]-xx[0],p[1]-xx[1])),wi=ds[0]<ds[1]?0:1,np=P[wi].map((v,i)=>v+.5*(xx[i]-v));
+const Q={A:0,B:0},al=.5,rw={A:1,B:0};let rows=[];['A','B','A','A'].forEach((a,i)=>{const r=a=='A'?1:0,q0=Q[a];Q[a]=q0+al*(r-q0);rows.push({d:[i+1,a,r,f(q0),f(Q[a])]})});
+$('ex3').innerHTML=`<p><b>Supervised (delta rule):</b> $w=(0.2,-0.1)$, $b=0$, $x=(1,2)$, target $t=1$, $\\eta=0.1$ (linear output).</p><ul><li>Output y = 0.2·1 + (−0.1)·2 = ${f(y)}; error t − y = ${f(t-y)}.</li><li>Δw = η(t − y)x = ${fv([d*x[0],d*x[1]])}, Δb = ${f(d)}; new w = ${fv(w2)}, b = ${f(b2)}.</li><li>New output = ${f(y2)}, closer to the target 1.</li></ul><p><b>Unsupervised (winner takes all):</b> prototypes (1,1) and (4,4), input (2,1).</p><ul><li>Distances ${fv(ds)}: prototype ${wi+1} wins and moves halfway: new position ${fv(np)}. No teacher told it which group the point belongs to.</li></ul><p><b>Reinforcement (reward-driven estimate):</b> two actions, update Q ← Q + 0.5(r − Q), reward 1 for A and 0 for B.</p>`+T(['Trial','Action','Reward (critic)','Q before','Q after'],rows)+'<p>The critic only says “good” or “bad”; the estimate for the rewarded action A rises with each success.</p>';
+$('ex3').innerHTML=$('ex3').innerHTML.replace(/\$([^$]*)\$/g,'$1')})();
+(()=>{const pts=[[1.5,1],[3.5,4],[1,2.2],[4.2,3.1],[2,1.4],[3.8,4.6]];let k=0,P=[[1,1],[4,4]],hist=[];const dr=()=>{const X=v=>20+v*50,Y=v=>280-v*50;let s='<svg viewBox="0 0 300 300" style="max-width:300px"><line class="ax" x1="20" x2="290" y1="280" y2="280"/><line class="ax" x1="20" x2="20" y1="10" y2="280"/>';pts.forEach((p,i)=>{const c=i<k?(hist[i]?'var(--wa)':'var(--ac)'):'var(--bd)';s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6" fill="${c}"/>`});P.forEach((p,i)=>s+=`<text x="${X(p[0])}" y="${Y(p[1])+6}" text-anchor="middle" font-size="22" fill="${i?'var(--wa)':'var(--ac)'}">★</text>`);$('co').innerHTML=s+'</svg>'};
+$('cn').onclick=()=>{if(k>=pts.length)return;const x=pts[k],d=P.map(p=>Math.hypot(p[0]-x[0],p[1]-x[1])),w=d[0]<d[1]?0:1;P[w]=P[w].map((v,i)=>v+.5*(x[i]-v));hist[k]=w;k++;$('ct').textContent=`Point ${k} (${x}) → prototype ${w+1} wins (distances ${d.map(v=>f(v,2))}); it moves to (${P[w].map(v=>f(v,2))}).`;dr()};$('cr').onclick=()=>{k=0;P=[[1,1],[4,4]];hist=[];$('ct').textContent='';dr()};dr()})();
+// activation functions
+const ACT={'Identity':(z)=>z,'Binary step':(z,t)=>z>=t?1:0,'Bipolar step':(z,t)=>z>=t?1:-1,'Binary sigmoid':(z,t,l)=>1/(1+Math.exp(-l*z)),'Bipolar sigmoid':(z,t,l)=>2/(1+Math.exp(-l*z))-1,'ReLU':z=>Math.max(0,z)};
+ctl('ap',[['λ',.2,4,1,.1],['θ',-2,2,0,.5]],v=>{$('apl').innerHTML='';[['Identity',[-5,5],[-5,5]],['Binary step',[-5,5],[-.3,1.3]],['Bipolar step',[-5,5],[-1.4,1.4]],['Binary sigmoid',[-6,6],[-.2,1.2]],['Bipolar sigmoid',[-6,6],[-1.2,1.2]],['ReLU',[-5,5],[-.5,5]]].forEach(([n,xr,yr])=>G('apl',xr,yr,n+(n.includes('sigmoid')?' (λ='+v['λ']+')':n.includes('step')?' (θ='+v['θ']+')':''),P=>P(z=>ACT[n](z,v['θ'],v['λ']),'c1')));return ''});
+(()=>{const nt=(xs,ws,b=0)=>xs.reduce((s,x,i)=>s+x*ws[i],0)+b,z1=nt([.3,.5,.6],[.2,.1,-.3]),z2=nt([.8,.6,.4,1],[.1,.3,-.2,.35]),row=(n,fn)=>({d:[n,f(fn(z1)),f(fn(z2))]});
+$('ex4').innerHTML=T(['Activation','Problem 1 (y<sub>in</sub> = '+f(z1)+')','Problem 2 (y<sub>in</sub> = '+f(z2)+')'],[row('Identity',z=>z),row('Binary step (θ = 0)',z=>ACT['Binary step'](z,0)),row('Bipolar step (θ = 0)',z=>ACT['Bipolar step'](z,0)),row('Binary sigmoid, λ = 1',z=>ACT['Binary sigmoid'](z,0,1)),row('Bipolar sigmoid, λ = 1',z=>ACT['Bipolar sigmoid'](z,0,1)),row('Binary sigmoid, λ = 2',z=>ACT['Binary sigmoid'](z,0,2)),row('Bipolar sigmoid, λ = 0.5',z=>ACT['Bipolar sigmoid'](z,0,.5)),row('ReLU',z=>Math.max(0,z))])+'<p>A larger λ makes the sigmoid steeper (closer to a step); the bipolar sigmoid is the binary one stretched to (−1, 1).</p>';
+$('p1').innerHTML=`<ul><li>y<sub>in</sub> = x₁w₁ + x₂w₂ + x₃w₃ = (0.3)(0.2) + (0.5)(0.1) + (0.6)(−0.3) = 0.06 + 0.05 − 0.18 = <b>${f(z1)}</b>.</li></ul>`;
+$('p2').innerHTML=`<ul><li>Net input including the bias: y<sub>in</sub> = (0.8)(0.1) + (0.6)(0.3) + (0.4)(−0.2) + (1)(0.35) = 0.08 + 0.18 − 0.08 + 0.35 = <b>${f(z2)}</b>.</li><li>(i) Binary sigmoid: y = 1/(1 + e<sup>−0.53</sup>) = 1/(1 + ${f(Math.exp(-.53))}) = <b>${f(ACT['Binary sigmoid'](z2,0,1))}</b>.</li><li>(ii) Bipolar sigmoid: y = 2/(1 + e<sup>−0.53</sup>) − 1 = <b>${f(ACT['Bipolar sigmoid'](z2,0,1))}</b>, which equals 2 × (binary result) − 1.</li></ul>`})();
+const sel=$('ac');Object.keys(ACT).forEach(k=>sel.add(new Option(k)));
+{const run=ctl('ne',[['x₁',-1,1,.5,.1],['x₂',-1,1,-.5,.1],['x₃',-1,1,1,.1],['w₁',-2,2,.8,.1],['w₂',-2,2,-.4,.1],['w₃',-2,2,.3,.1],['b',-1,1,.1,.1],['θ',-1,1,0,.1],['λ',.2,4,1,.1]],v=>{const z=v['x₁']*v['w₁']+v['x₂']*v['w₂']+v['x₃']*v['w₃']+v.b,a=sel.value,y=ACT[a](z,v['θ'],v['λ']);$('nep').innerHTML='';G('nep',[-5,5],[-1.5,5],a,(P,Pt)=>P(q=>ACT[a](q,v['θ'],v['λ']),'c1')+Pt(Math.max(-5,Math.min(5,z)),y,'pt1'));return chips({'y_in = Σwx + b':z,['y = '+a]:y})});sel.onchange=run}
+// M-P
+const mpt=(w,th_,rows=[[0,0],[0,1],[1,0],[1,1]])=>rows.map(x=>{const z=x.reduce((s,v,i)=>s+v*w[i],0);return[...x,z,z>=th_?1:0]});
+(()=>{const tg=[0,0,0,1],r=(w,t)=>mpt(w,t).map((q,i)=>({c:q[3]==tg[i]?'':'bad',d:[q[0],q[1],tg[i],q[2],q[3],q[3]==tg[i]?'y = t':'y ≠ t']}));
+$('mp1').innerHTML=T(['x₁','x₂','t','y<sub>in</sub>','y','Compare'],r([1,1],1));$('mp2').innerHTML=T(['x₁','x₂','t','y<sub>in</sub>','y','Compare'],r([1,1],2));
+const G_=[['OR',[1,1],1],['NOR',[-1,-1],0],['NAND',[-1,-1],-1],['x₁ AND NOT x₂',[1,-1],1]];$('mp3').innerHTML=T(['Gate','w','θ','(0,0)','(0,1)','(1,0)','(1,1)'],G_.map(([n,w,t])=>({d:[n,fv(w),t,...mpt(w,t).map(q=>q[3])]})).concat([{d:['NOT x (one input)','−1',0,'x=0 → '+(0>=0?1:0),'x=1 → '+(-1>=0?1:0),'','']}]));
+const rows=[[0,0],[0,1],[1,0],[1,1]],z1=rows.map(x=>x[0]-x[1]>=1?1:0),z2=rows.map(x=>-x[0]+x[1]>=1?1:0),y=rows.map((x,i)=>z1[i]+z2[i]>=1?1:0);$('mp4').innerHTML=T(['x₁','x₂','z₁ = x₁ ∧ ¬x₂','z₂ = ¬x₁ ∧ x₂','y = z₁ ∨ z₂','XOR'],rows.map((x,i)=>({d:[x[0],x[1],z1[i],z2[i],y[i],x[0]^x[1]]})))+'<p>The hidden layer splits the problem into two linearly separable parts; the output neuron combines them.</p>';
+const GT={AND:[0,0,0,1],OR:[0,1,1,1],NAND:[1,1,1,0],NOR:[1,0,0,0],'x₁ AND NOT x₂':[0,0,1,0],'NOT x₁ AND x₂':[0,1,0,0],XOR:[0,1,1,0]};
+ctl('gd',[['w₁',-2,2,1,1],['w₂',-2,2,1,1],['θ',-2,3,2,.5]],v=>{const q=mpt([v['w₁'],v['w₂']],v['θ']),out=q.map(r=>r[3]),m=Object.keys(GT).filter(k=>GT[k].join()==out.join());return T(['x₁','x₂','y<sub>in</sub>','y'],q.map(r=>({d:r})))+`<p>${m.length?'This neuron realises <b>'+m.join(', ')+'</b>.':'It matches none of the listed gates; adjust the weights or θ.'} Negative weights act as inhibitory inputs. XOR never appears: it needs two layers.</p>`})})();
+// Hebb
+function hebb(id,data,bin){let w=[0,0],b=0,r=[];data.forEach(([x1,x2,t])=>{const o=[...w,b];w=[w[0]+x1*t,w[1]+x2*t];b+=t;r.push({d:[x1,x2,t,...o,...w,b]})});const cls=z=>bin?(z>0?1:0):(z>0?1:-1),chk=data.map(([x1,x2,t])=>{const z=w[0]*x1+w[1]*x2+b,y=cls(z);return{c:y==t?'':'bad',d:[x1,x2,t,z,y,y==t?'✓':'✗']}});
+$(id).innerHTML=T(['x₁','x₂','t','w₁ old','w₂ old','b old','w₁ new','w₂ new','b new'],r)+`<p class="res">w₁ = ${w[0]}, w₂ = ${w[1]}, b = ${b}</p>`+T(['x₁','x₂','t','y<sub>in</sub> = w₁x₁ + w₂x₂ + b','y','Check'],chk);return[w,b]}
+hebb('hb1',[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,-1]]);hebb('hb2',[[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,-1]]);hebb('hb3',[[1,1,-1],[1,-1,1],[-1,1,1],[-1,-1,1]]);hebb('hb4',[[1,1,1],[1,0,0],[0,1,0],[0,0,0]],true);
+(()=>{const X=[1,-1,1,-1,1,-1,1,-1,1],O=[1,1,1,1,-1,1,1,1,1],w=X.map((v,i)=>v-O[i]),N=[...X];N[0]=-1;N[4]=-1;const net=p=>p.reduce((s,v,i)=>s+v*w[i],0),gr=p=>{let s='<svg viewBox="0 0 66 66" style="width:80px;margin:2px">';p.forEach((v,i)=>s+=`<rect x="${(i%3)*22}" y="${Math.floor(i/3)*22}" width="22" height="22" fill="${v>0?'#222':'#fff'}" stroke="#888" stroke-width=".5"/>`);return s+'</svg>'};
+$('hb5').innerHTML=`<div class="cv" style="text-align:center">${gr(X)}${gr(O)}${gr(N)}</div><ul><li>Training: w = 1·X + (−1)·O, b = 1 − 1 = 0, so w = ${fv(w)}.</li><li>X: y<sub>in</sub> = <b>${net(X)}</b> (&gt; 0 → X). O: y<sub>in</sub> = <b>${net(O)}</b> (&lt; 0 → O).</li><li>Noisy X (first and centre pixels flipped, right image): y<sub>in</sub> = <b>${net(N)}</b> (&gt; 0) → still recognised as X: the network tolerates noise, a typical soft-computing property.</li></ul>`})();
+(()=>{const D={AND:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,-1]],OR:[[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,-1]],NAND:[[1,1,-1],[1,-1,1],[-1,1,1],[-1,-1,-1]],XOR:[[1,1,-1],[1,-1,1],[-1,1,1],[-1,-1,-1]]};let st;const bn=()=>$('hd').value=='bin',data=()=>D[$('hf').value].map(([a,b,t])=>bn()?[(a+1)/2,(b+1)/2,(t+1)/2]:[a,b,t]);
+const dr=()=>{const [w1,w2]=st.w,b=st.b,bi=bn(),X=v=>20+(v+2)/4*260,Y=v=>280-(v+2)/4*260;let s='<svg viewBox="0 0 300 300" style="max-width:300px"><line class="ax" x1="20" x2="280" y1="'+Y(0)+'" y2="'+Y(0)+'"/><line class="ax" x1="'+X(0)+'" x2="'+X(0)+'" y1="20" y2="280"/>';
+if(w2!=0)s+=`<line class="c1" x1="${X(-2)}" y1="${Y(-(w1*-2+b)/w2)}" x2="${X(2)}" y2="${Y(-(w1*2+b)/w2)}"/>`;else if(w1!=0)s+=`<line class="c1" x1="${X(-b/w1)}" x2="${X(-b/w1)}" y1="20" y2="280"/>`;
+data().forEach((p,i)=>{s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="7" class="${p[2]>0?'pt0':'pt1'}"/>`;if(i===st.cur)s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="12" class="ring"/>`});$('hv').innerHTML=s+'</svg>';
+const ok=data().filter(([x1,x2,t])=>{const z=w1*x1+w2*x2+b;return(bi?(z>0?1:0):(z>0?1:-1))==t}).length;$('hl2').innerHTML=`<b>w₁ = ${w1}, w₂ = ${w2}, b = ${b}</b> &nbsp; correctly classified: ${ok} / 4<br>${st.log}`};
+const rs=()=>{st={w:[0,0],b:0,i:0,cur:-1,log:'Press “Next pattern”. Filled = target −1 (or 0), hollow = target +1 (or 1).'};dr()};
+$('hs1').onclick=()=>{const D_=data(),[x1,x2,t]=D_[st.i%4];st.w=[st.w[0]+x1*t,st.w[1]+x2*t];st.b+=t;st.cur=st.i%4;st.log=`Pattern (${x1}, ${x2}), t = ${t}: Δw = (${x1*t}, ${x2*t}), Δb = ${t}.`+(st.i==3?' <b>All four patterns used.</b>':'');st.i=Math.min(st.i+1,4);if(st.i>=4)st.i=4;dr()};
+$('hs1').onclick=(o=>()=>{if(st.i>=4)return;o()})($('hs1').onclick);$('hr').onclick=rs;$('hf').onchange=$('hd').onchange=rs;rs()})();
+// separability
+(()=>{const FN={AND:[[-1,-1,-1],[-1,1,-1],[1,-1,-1],[1,1,1]],OR:[[-1,-1,-1],[-1,1,1],[1,-1,1],[1,1,1]],XOR:[[-1,-1,-1],[-1,1,1],[1,-1,1],[1,1,-1]],XNOR:[[-1,-1,1],[-1,1,-1],[1,-1,-1],[1,1,1]]},vals=[];for(let v=-3;v<=3;v+=.5)vals.push(v);
+const best=k=>{let m=0,arg;vals.forEach(a=>vals.forEach(b=>vals.forEach(c=>{const n=FN[k].filter(([x1,x2,t])=>((a*x1+b*x2+c)>0?1:-1)==t).length;if(n>m){m=n;arg=[a,b,c]}})));return[m,arg]};
+$('sp1').innerHTML=T(['Function','Best number correct','Example line (w₁, w₂, b)','Separable?'],Object.keys(FN).map(k=>{const[m,a]=best(k);return{d:[k,m+' / 4',fv(a),m==4?'yes':'no (at most 3 / 4)']}}))+'<p>AND and OR reach 4/4; XOR and XNOR never exceed 3/4 for any line, matching the inequality proof.</p>';
+const run=ctl('sl',[['w₁',-3,3,1,.1],['w₂',-3,3,1,.1],['b',-3,3,-1,.1]],v=>{const k=$('sf').value,X=u=>20+(u+2)/4*260,Y=u=>280-(u+2)/4*260;let s='<svg viewBox="0 0 300 300" style="max-width:300px"><line class="ax" x1="20" x2="280" y1="150" y2="150"/><line class="ax" x1="150" x2="150" y1="20" y2="280"/>';
+if(v['w₂']!=0)s+=`<line class="c1" x1="${X(-2)}" y1="${Y(-(v['w₁']*-2+v.b)/v['w₂'])}" x2="${X(2)}" y2="${Y(-(v['w₁']*2+v.b)/v['w₂'])}"/>`;else if(v['w₁']!=0)s+=`<line class="c1" x1="${X(-v.b/v['w₁'])}" x2="${X(-v.b/v['w₁'])}" y1="20" y2="280"/>`;let ok=0;
+FN[k].forEach(([x1,x2,t])=>{const good=((v['w₁']*x1+v['w₂']*x2+v.b)>0?1:-1)==t;ok+=good;s+=`<circle cx="${X(x1)}" cy="${Y(x2)}" r="9" fill="${t>0?'var(--card)':'var(--ac)'}" stroke="${good?'var(--ac2)':'var(--wa)'}" stroke-width="4"/>`});return `<div class="cv">${s}</svg></div>`+chips({'correct':ok+' / 4'})+'<p class="note">Hollow = target +1, filled = target −1; green ring = classified correctly, orange ring = wrong. The side with y<sub>in</sub> &gt; 0 is output +1.</p>'});$('sf').onchange=run})();
+// problems
+(()=>{const g=(w,t,id,names)=>{$(id).innerHTML=T([...names,'net input','y'],(()=>{const r=[];for(let m=0;m<2**w.length;m++){const x=w.map((_,i)=>m>>(w.length-1-i)&1),z=x.reduce((s,v,i)=>s+v*w[i],0);r.push({d:[...x,z,z>=t?1:0]})}return r})())};g([1,1,-1],2,'q6',['guard x₁','power x₂','e-stop x₃']);g([1,1,1],2,'q7',['A','B','C'])})();
+(()=>{const[w,b]=(()=>{let w=[0,0],b=0;[[1,1,1],[1,-1,1],[-1,1,-1],[-1,-1,-1]].forEach(([x1,x2,t])=>{w=[w[0]+x1*t,w[1]+x2*t];b+=t});return[w,b]})();$('q8').innerHTML=`<p class="res">w₁ = ${w[0]}, w₂ = ${w[1]}, b = ${b}</p><p>Boundary: ${w[0]}x₁ + ${w[1]}x₂ + ${b} = 0.</p>`})();
+(()=>{const z=.8;$('q9').innerHTML=T(['Activation','Output'],[['Identity',z],['Binary step, θ = 0.5',ACT['Binary step'](z,.5)],['Bipolar step, θ = 1',ACT['Bipolar step'](z,1)],['Binary sigmoid, λ = 2',f(ACT['Binary sigmoid'](z,0,2))],['Bipolar sigmoid, λ = 0.5',f(ACT['Bipolar sigmoid'](z,0,.5))],['ReLU',z]].map(r=>({d:r})))})();
+(()=>{const q='suneel',r=NM.map(n=>{const d=lev(q,n.toLowerCase());return{n,d,s:1-d/Math.max(q.length,n.length)}}).sort((a,b)=>b.s-a.s);$('q13').innerHTML=T(['Name','Edit distance','Similarity'],r.map(x=>({d:[x.n,x.d,f(x.s*100,0)+'%']})))+`<p class="res">Closest: ${r[0].n} (${f(r[0].s*100,0)}%)</p><p>“Suneel” → “Sunil”: replace one letter (e → i) and delete one: distance 2, over the longer length 6: similarity 1 − 2/6 = 67%. A hard exact search would say “Not found”.</p>`})();
+</script></body></html>
