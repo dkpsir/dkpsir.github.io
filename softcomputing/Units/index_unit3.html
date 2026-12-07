@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soft Computing – Unit III | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+</style><style>textarea{font:14px monospace;padding:6px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink);width:150px}.ctl label{font-size:13px}</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Soft Computing Unit III sections"><b>Soft Computing · Unit III</b><a href="#s1">1 Fuzzy logic</a><a href="#s2">2 Fuzzy sets</a><a href="#s3">3 Fuzzy set operations</a><a href="#s4">4 Fuzzy relations</a><a href="#s5">5 Membership functions</a><a href="#s6">6 Lambda-cuts</a><a href="#s7">7 Defuzzification</a><a href="#s8">8 Fuzzy inference systems</a><a href="#s9">9 Application problems</a><a href="#s10">10 Sample questions</a><a href="#s11">11 Quick revision</a></nav><main>
+<h1>Soft Computing – Unit III: Fuzzy Logic Systems</h1>
+<ul><li>Fuzzy logic, fuzzy sets and their operations, fuzzy relations and composition, membership functions and fuzzification, λ-cuts, defuzzification, and complete fuzzy inference examples.</li><li>Every number is computed by the page. Open a <b>Solution</b> block for the working; the interactive boxes let you change the values.</li><li>Section 9 has application problems with full solutions; section 10 answers the sample questions.</li></ul>
+
+<h2 id="s1">1. Fuzzy logic</h2>
+<ul><li>Fuzzy logic is a technique for computational “thinking” that resembles human thinking. A computer normally produces true or false (yes or no): <b>Boolean</b> or <b>crisp</b> logic.</li><li>Lotfi Zadeh introduced fuzzy logic in 1965 because humans often give answers other than yes and no. It is <b>multi-valued</b>: a form of reasoning that is approximate rather than precise.</li><li>It deals with <b>degrees of membership</b> and degrees of truth, and is based on fuzzy set theory and on how spoken language works (“fairly hot”, “very tall”).</li><li>Unlike probability, the degree says <b>to what extent</b> an item belongs to the set, not how likely it is to belong.</li></ul>
+<figure><img src="images/unit3_1.webp" alt="Boolean logic gives yes or no; fuzzy logic gives degrees such as 0.9, 0.75, 0.5, 0.25, 0.1"><figcaption>Fig 1 – “Is it hot?”: Boolean logic gives 1 or 0; fuzzy logic gives a degree.</figcaption></figure>
+<div class="sc"><table><tr><th>Crisp (Boolean) set</th><th>Fuzzy set</th></tr><tr><td>Membership is 0 or 1 (characteristic function)</td><td>Membership is any value in [0, 1]</td></tr><tr><td>Sharp boundary: “tall” means ≥ 180 cm</td><td>Gradual boundary: 175 cm is “somewhat tall”</td></tr><tr><td>An element belongs to a set or does not</td><td>An element can belong to several sets at once</td></tr><tr><td>Excluded middle and non-contradiction hold</td><td>They generally fail (section 3)</td></tr></table></div>
+<div class="box"><p><b>Fuzziness vs probability.</b> “The glass is 0.7 full” means the glass is mostly full (a degree of a vague property). “There is a 70% chance the glass is full” means that if we look, we will find it full with probability 0.7. The first is certain but vague; the second is crisp but uncertain.</p></div>
+<h3>Applications of fuzzy logic</h3>
+<div class="sc"><table><tr><th>S. No.</th><th>Application</th><th>Description</th></tr><tr><td>1</td><td>Washing Machines</td><td>Adjusts wash cycle time, water level, and detergent use based on dirt level, fabric type, and load size.</td></tr><tr><td>2</td><td>Air Conditioners</td><td>Controls temperature and fan speed smoothly based on room temperature and humidity.</td></tr><tr><td>3</td><td>Automatic Transmission in Cars</td><td>Optimizes gear shifting according to speed, acceleration, and road conditions.</td></tr><tr><td>4</td><td>Camera Autofocus</td><td>Improves focus by handling uncertainty in object distance and movement.</td></tr><tr><td>5</td><td>Elevator Control</td><td>Adjusts speed, acceleration, and stopping positions to ensure comfort and energy efficiency.</td></tr><tr><td>6</td><td>Medical Diagnosis</td><td>Helps doctors make decisions based on vague or imprecise symptoms and test results.</td></tr><tr><td>7</td><td>Traffic Light Control</td><td>Dynamically changes signal timing depending on traffic density and flow.</td></tr><tr><td>8</td><td>Weather Forecasting</td><td>Deals with uncertainty in predicting temperature, rainfall, and other weather parameters.</td></tr><tr><td>9</td><td>Stock Market Prediction</td><td>Handles uncertainty in economic data to predict market trends.</td></tr><tr><td>10</td><td>Robotics</td><td>Enables robots to make decisions in uncertain or imprecise environments, like obstacle avoidance and path planning.</td></tr></table></div>
+<h3>Steps in fuzzy logic design</h3>
+<div class="sc"><table><tr><th>Step</th><th>What it means</th><th>Washing Machine Example</th></tr><tr><td>1. Fuzzification</td><td>Convert crisp input values into fuzzy sets with degrees of membership.</td><td>Dirt sensor measures dirt level = 65%. Mapped to: Medium Dirt = 0.7, High Dirt = 0.3.</td></tr><tr><td>2. Rule Base Creation</td><td>Define IF–THEN rules using linguistic terms.</td><td>IF Dirt is Low → Wash Time is Short<br>IF Dirt is Medium → Wash Time is Normal<br>IF Dirt is High → Wash Time is Long</td></tr><tr><td>3. Rule Evaluation (Inference)</td><td>Apply rules to the fuzzy inputs to find fuzzy outputs.</td><td>From 65% dirt: Rule 2 fires with strength 0.7 (Normal Time), Rule 3 fires with strength 0.3 (Long Time).</td></tr><tr><td>4. Aggregation</td><td>Combine the fuzzy outputs from all rules into a single fuzzy set.</td><td>Combine 0.7 Normal Time and 0.3 Long Time into one fuzzy wash time shape.</td></tr><tr><td>5. Defuzzification</td><td>Convert fuzzy output back into a crisp value.</td><td>Convert the combined fuzzy output to a single wash time — e.g., 48 minutes.</td></tr><tr><td>6. Action / Output</td><td>Apply the crisp value to the system.</td><td>Washing machine runs for 48 minutes.</td></tr></table></div>
+<p>The whole chain is computed in section 8 (washing machine and fan controller).</p>
+
+<h2 id="s2">2. Fuzzy sets</h2>
+<ul><li>A fuzzy set is a set whose elements have <b>degrees of membership</b> between 0 and 1. Membership need not be complete: an element can belong to several fuzzy sets of the same universe.</li><li>A fuzzy set $\tilde A$ in the universe of discourse $U$ is a set of ordered pairs: $\tilde A=\{(x,\mu_A(x))\mid x\in U\}$, with $\mu_A(x)\in[0,1]$.</li><li><b>Discrete finite universe:</b> $\tilde A=\left\{\dfrac{\mu_A(x_1)}{x_1}+\dfrac{\mu_A(x_2)}{x_2}+\cdots\right\}$. <b>Continuous universe:</b> $\tilde A=\left\{\int\dfrac{\mu_A(x)}{x}\right\}$.</li><li>The bar is a <b>delimiter</b>, not a quotient: the numerator is the membership value of the element written below it. The “+” is a function-theoretic union (collecting elements), not addition; the integral sign is likewise a union over a continuous variable.</li><li>$\mu_A(x_i)=0$: not in the set at all; $=1$: fully in the set; anything between: partial membership.</li></ul>
+<h3>Special fuzzy sets</h3>
+<ul><li><b>Universal (whole) fuzzy set:</b> $\mu(x)=1$ for every member under consideration. <b>Empty fuzzy set:</b> $\mu(x)=0$ for all members.</li><li><b>Subset:</b> $\tilde A\subseteq\tilde B$ iff $\mu_A(x)\le\mu_B(x)$ for all $x$. <b>Equality:</b> $\tilde A=\tilde B$ iff $\mu_A(x)=\mu_B(x)$ for all $x\in U$. Equality depends on the membership values, not just on the elements: sets with the same elements but different values are not equal.</li></ul>
+<h3>Example 1 – “warm”</h3>
+<ul><li>$\tilde A=\left\{\dfrac{0.2}{20^\circ C}+\dfrac{0.5}{25^\circ C}+\dfrac{0.8}{30^\circ C}+\dfrac{1.0}{35^\circ C}\right\}$: at 20 °C “warm” is 20% true, at 25 °C 50%, at 30 °C 80%, and 35 °C is fully warm.</li></ul>
+<h3>Example 2 – “tall people” and “people of considerable height”</h3>
+<ul><li>$\mu_A(5.5)=0.2$, $\mu_A(6.0)=0.6$, $\mu_A(6.5)=0.9$, $\mu_A(7.0)=1.0$. If a second set $\tilde B$ has the same four values, then $\tilde A=\tilde B$ on this universe; changing even one value makes them unequal.</li></ul>
+<details open><summary>Solution</summary><div id="e2"></div></details>
+<h3>Linguistic variables and hedges</h3>
+<ul><li>A <b>linguistic variable</b> takes words as values (height: short, medium, tall); each word is a fuzzy set. A <b>hedge</b> modifies it: <b>very</b> squares the membership ($\mu^2$, concentration), <b>somewhat</b> takes the square root ($\sqrt\mu$, dilation), <b>not</b> complements it ($1-\mu$).</li></ul>
+<h3>Interactive: crisp “tall” vs fuzzy “tall”</h3>
+<div class="box eq" id="tl"></div><div class="grid" id="tlp"></div>
+
+<h2 id="s3">3. Fuzzy set operations</h2>
+<div class="sc"><table><tr><th>Operation</th><th>Definition</th></tr>
+<tr><td>Union $\tilde A\cup\tilde B$</td><td>$\mu_{A\cup B}(x)=\max\{\mu_A(x),\mu_B(x)\}$</td></tr>
+<tr><td>Intersection $\tilde A\cap\tilde B$</td><td>$\mu_{A\cap B}(x)=\min\{\mu_A(x),\mu_B(x)\}$</td></tr>
+<tr><td>Complement $\overline{\tilde A}$</td><td>$\mu_{\bar A}(x)=1-\mu_A(x)$</td></tr>
+<tr><td>Difference $\tilde A\,|\,\tilde B$</td><td>$\tilde A\cap\overline{\tilde B}$, i.e. $\min\{\mu_A,1-\mu_B\}$</td></tr>
+<tr><td>Algebraic sum</td><td>$\mu_A+\mu_B-\mu_A\mu_B$</td></tr>
+<tr><td>Algebraic product</td><td>$\mu_A\cdot\mu_B$</td></tr>
+<tr><td>Bounded sum</td><td>$\min\{1,\ \mu_A+\mu_B\}$</td></tr>
+<tr><td>Bounded difference</td><td>$\max\{0,\ \mu_A-\mu_B\}$</td></tr></table></div>
+<h3>Properties of fuzzy sets</h3>
+<div class="sc"><table><tr><th>Property</th><th>Statement</th></tr>
+<tr><td>Commutativity</td><td>$A\cup B=B\cup A$, $A\cap B=B\cap A$</td></tr>
+<tr><td>Associativity</td><td>$A\cup(B\cup C)=(A\cup B)\cup C$, same for $\cap$</td></tr>
+<tr><td>Distributivity</td><td>$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$, $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$</td></tr>
+<tr><td>Idempotency</td><td>$A\cup A=A$, $A\cap A=A$</td></tr>
+<tr><td>Identity</td><td>$A\cup\emptyset=A$, $A\cap U=A$, $A\cap\emptyset=\emptyset$, $A\cup U=U$</td></tr>
+<tr><td>Transitivity</td><td>If $A\subseteq B\subseteq C$ then $A\subseteq C$</td></tr>
+<tr><td>Involution</td><td>$\overline{\overline A}=A$</td></tr>
+<tr><td>De Morgan’s laws</td><td>$\overline{A\cup B}=\bar A\cap\bar B$, $\ \overline{A\cap B}=\bar A\cup\bar B$</td></tr>
+<tr><td><b>Fails for fuzzy sets</b></td><td>Excluded middle $A\cup\bar A=U$ and non-contradiction $A\cap\bar A=\emptyset$</td></tr></table></div>
+<h3>Problem 1 – operations on two sets</h3>
+<ul><li>$X=\{2,4,6,8\}$, $\tilde A=\left\{\dfrac12+\dfrac{0.3}{4}+\dfrac{0.5}{6}+\dfrac{0.2}{8}\right\}$, $\tilde B=\left\{\dfrac{0.5}{2}+\dfrac{0.4}{4}+\dfrac{0.1}{6}+\dfrac{1}{8}\right\}$. Find union, intersection, complements, differences, and the other operations.</li></ul>
+<details open><summary>Solution</summary><div id="p1"></div></details>
+<h3>Problem 2 – eleven operations on two sets</h3>
+<ul><li>$\tilde B_1=\left\{\dfrac1{1.0}+\dfrac{0.75}{1.5}+\dfrac{0.3}{2.0}+\dfrac{0.15}{2.5}+\dfrac0{3.0}\right\}$, $\tilde B_2=\left\{\dfrac1{1.0}+\dfrac{0.6}{1.5}+\dfrac{0.2}{2.0}+\dfrac{0.1}{2.5}+\dfrac0{3.0}\right\}$.</li></ul>
+<details open><summary>Solution</summary><div id="p2"></div><p>Rows (h) and (i) show that $B_1\cap\bar B_1\neq\emptyset$ and $B_1\cup\bar B_1\neq U$: the two classical laws fail.</p></details>
+<h3>Problem 3 – comparing two sensors</h3>
+<ul><li>Universe of gain settings $X=\{0,10,20,30,40,50\}$; detection levels $D_1=\{0,0.2,0.35,0.65,0.85,1\}$ and $D_2=\{0,0.35,0.25,0.8,0.95,1\}$.</li></ul>
+<details open><summary>Solution</summary><div id="p3"></div></details>
+<h3>Problem 4 – locating objects in a scene</h3>
+<ul><li>Over {train, bike, boat, plane, house}: Plane $=(0.2,0.5,0.3,0.8,0.1)$, Train $=(1,0.2,0.4,0.5,0.2)$.</li></ul>
+<details open><summary>Solution</summary><div id="p4"></div></details>
+<h3>Example 3 – checking the properties numerically</h3>
+<details open><summary>Solution</summary><div id="p5"></div></details>
+<h3>Interactive: operations lab</h3>
+<ul><li>Two triangular fuzzy sets on [0, 10] (dashed orange = A, green = B, solid blue = the result).</li></ul>
+<div class="box eq" id="ol"></div><div class="grid" id="olp"></div>
+
+<h2 id="s4">4. Fuzzy relations</h2>
+<ul><li>A fuzzy relation connects elements of one universe $X$ to elements of another universe $Y$ through the Cartesian product. It is a fuzzy set on the product space: everything is related to some <b>extent</b>, between 0 (unrelated) and 1 (fully related).</li><li>For $\tilde R$ on classical sets $X_1,\dots,X_n$: $\tilde R(X_1,\dots,X_n)=\int\mu_R(x_1,\dots,x_n)\,/\,(x_1,\dots,x_n)$, with $\mu_R$ the membership function of the relation.</li><li>For $X=\{x_1,\dots,x_n\}$ and $Y=\{y_1,\dots,y_m\}$ the relation is an $n\times m$ matrix with entries $\mu_R(x_i,y_j)$.</li></ul>
+<h3>Fuzzy graph</h3>
+<ul><li>Each element of $X$ and $Y$ is a node; a link is drawn between $x_i$ and $y_j$ if $\mu_R(x_i,y_j)>0$ and labelled with that value.</li><li>If $X\ne Y$ the graph is a <b>bipartite</b> fuzzy graph (nodes of the two sets are separate). If $X=Y$ it is a <b>directed</b> fuzzy graph: a node can link to itself (a self-relation) or to other nodes.</li></ul>
+<h3>Cartesian product</h3>
+<ul><li>For $\tilde A$ on $X$ and $\tilde B$ on $Y$: $\tilde A\times\tilde B=\tilde R\subset X\times Y$ with $\mu_R(x,y)=\min[\mu_A(x),\mu_B(y)]$. It is not numeric multiplication: an $m$-element $\tilde A$ and an $n$-element $\tilde B$ give an $m\times n$ matrix whose entries are minima.</li></ul>
+<h3>Example 4 – Cartesian product</h3>
+<ul><li>$\tilde A=\left\{\dfrac{0.3}{x_1}+\dfrac{0.7}{x_2}+\dfrac1{x_3}\right\}$, $\tilde B=\left\{\dfrac{0.4}{y_1}+\dfrac{0.9}{y_2}\right\}$.</li></ul>
+<details open><summary>Solution</summary><div id="r1"></div></details>
+<h3>Operations on fuzzy relations</h3>
+<div class="sc"><table><tr><th>Operation</th><th>Definition</th></tr><tr><td>Union</td><td>$\mu_{R\cup S}(x,y)=\max[\mu_R,\mu_S]$</td></tr><tr><td>Intersection</td><td>$\mu_{R\cap S}(x,y)=\min[\mu_R,\mu_S]$</td></tr><tr><td>Complement</td><td>$\mu_{\bar R}(x,y)=1-\mu_R(x,y)$</td></tr><tr><td>Containment</td><td>$R\subseteq S$ iff $\mu_R\le\mu_S$ everywhere</td></tr><tr><td>Inverse</td><td>$R^{-1}$: the transpose, $\mu_{R^{-1}}(y,x)=\mu_R(x,y)$</td></tr><tr><td>Projection (onto $X$)</td><td>$\mu(x)=\max_y\mu_R(x,y)$ (row maxima); onto $Y$: column maxima</td></tr></table></div>
+<h3>Example 5 – operations on two relations</h3>
+<details open><summary>Solution</summary><div id="r2"></div></details>
+<h3>Fuzzy composition</h3>
+<ul><li>Composition combines $\tilde R$ on $X\times Y$ and $\tilde S$ on $Y\times Z$ into $\tilde T=\tilde R\circ\tilde S$ on $X\times Z$ by chaining through the intermediate $y$.</li><li><b>Max–min:</b> $\mu_T(x,z)=\max_{y\in Y}\big[\min\big(\mu_R(x,y),\mu_S(y,z)\big)\big]$: for each $y$ take the minimum, then the maximum over $y$.</li><li><b>Max–product:</b> $\mu_T(x,z)=\max_{y\in Y}\big[\mu_R(x,y)\cdot\mu_S(y,z)\big]$: same, with multiplication in place of min.</li><li>Composition works like matrix multiplication with (max, min) or (max, ×) instead of (sum, ×).</li></ul>
+<h3>Example 6 – composition of two relations</h3>
+<ul><li>$\tilde R=\begin{bmatrix}0.6&0.3\\0.2&0.9\end{bmatrix}$ on $X\times Y$ and $\tilde S=\begin{bmatrix}1&0.5&0.3\\0.8&0.4&0.7\end{bmatrix}$ on $Y\times Z$.</li></ul>
+<details open><summary>Solution</summary><div id="r3"></div></details>
+<h3>Example 7 – medical diagnosis by composition</h3>
+<ul><li>Symptoms (fever, cough, headache) → diseases (flu, cold, migraine) by $\tilde R$; diseases → treatments (rest, antiviral, painkiller) by $\tilde S$. A patient’s symptom degrees $(0.8,0.6,0.2)$ are composed with both.</li></ul>
+<details open><summary>Solution</summary><div id="r4"></div></details>
+<h3>Interactive: composition calculator</h3>
+<div class="box eq"><div class="ctl">R <textarea id="cr" rows="3">0.6 0.3
+0.2 0.9</textarea> S <textarea id="cs" rows="3">1 0.5 0.3
+0.8 0.4 0.7</textarea> <button id="cb">Compose</button></div><div id="cc"></div></div>
+<h3>Interactive: fuzzy graph viewer</h3>
+<div class="box eq" id="fg"></div>
+
+<h2 id="s5">5. Membership functions</h2>
+<ul><li>A membership function defines the fuzziness of a fuzzy set; it is usually drawn as a graph and its values lie in [0, 1].</li></ul>
+<h3>Features of a membership function</h3>
+<ul><li><b>Core:</b> the region of the universe with complete membership, $\mu_A(x)=1$ (may be empty).</li><li><b>Support:</b> the region with non-zero membership, $\mu_A(x)>0$. A set whose support is a single point with $\mu=1$ is a <b>fuzzy singleton</b>.</li><li><b>Boundary:</b> the region with partial membership, $0<\mu_A(x)<1$.</li><li><b>Height:</b> the largest membership value. <b>Crossover points:</b> elements with $\mu_A(x)=0.5$ (there can be more than one).</li><li><b>Normal fuzzy set:</b> at least one element has membership 1 (a <b>prototypical element</b>); <b>subnormal:</b> no element reaches 1.</li><li><b>Convex fuzzy set:</b> for $x_1\lt x_2\lt x_3$, $\mu(x_2)\ge\min[\mu(x_1),\mu(x_3)]$ (one “hump”); a set violating this is <b>non-convex</b>.</li></ul>
+<div class="box eq"><svg viewBox="0 0 440 200" style="max-width:480px;width:100%;display:block;margin:auto" role="img" aria-label="Core, support and boundary of a trapezoidal membership function"><line class="ax" x1="30" x2="420" y1="170" y2="170"/><line class="ax" x1="30" x2="30" y1="20" y2="170"/><path class="c1" d="M60 170L150 40H300L390 170"/><text x="25" y="46" class="tt" style="text-anchor:end">1</text><text x="25" y="174" class="tt" style="text-anchor:end">0</text><rect x="150" y="30" width="150" height="8" fill="var(--ac2)" opacity=".5"/><text x="225" y="24" class="tt">core</text><path d="M60 182H390" stroke="var(--ink)"/><text x="225" y="196" class="tt">support</text><text x="105" y="125" class="tt">boundary</text><text x="345" y="125" class="tt">boundary</text></svg></div>
+<h3>Types of membership functions</h3>
+<div class="sc"><table><tr><th>Type</th><th>Formula</th></tr>
+<tr><td>Triangular $(a,b,c)$</td><td>$\mu(x)=\begin{cases}0&x\le a\\\dfrac{x-a}{b-a}&a\lt x\le b\\\dfrac{c-x}{c-b}&b\lt x\lt c\\0&x\ge c\end{cases}$</td></tr>
+<tr><td>Trapezoidal $(a,b,c,d)$</td><td>rises on $[a,b]$, equals 1 on $[b,c]$, falls on $[c,d]$</td></tr>
+<tr><td>Gaussian $(m,\sigma)$</td><td>$\mu(x)=e^{-(x-m)^2/(2\sigma^2)}$</td></tr>
+<tr><td>Generalised bell $(a,b,c)$</td><td>$\mu(x)=\dfrac1{1+\left|\frac{x-c}{a}\right|^{2b}}$</td></tr>
+<tr><td>Sigmoidal $(a,c)$</td><td>$\mu(x)=\dfrac1{1+e^{-a(x-c)}}$</td></tr></table></div>
+<h3>Interactive: membership function explorer</h3>
+<ul><li>Parameters: triangular $(p_1,p_2,p_3)=(a,b,c)$; trapezoidal $(p_1..p_4)=(a,b,c,d)$; Gaussian $\sigma=p_1$, $m=p_2$; bell $(a,b,c)=(p_1,p_2,p_3)$; sigmoidal slope $a=p_1$, centre $c=p_2$.</li></ul>
+<div class="box eq"><div class="ctl">Type <select id="mt"><option value="tri">triangular</option><option value="trap">trapezoidal</option><option value="gau">Gaussian</option><option value="bell">generalised bell</option><option value="sig">sigmoidal</option></select></div><div id="mx"></div><div id="mxp"></div></div>
+<h3>Example 8 – convex or not?</h3>
+<details open><summary>Solution</summary><div id="m1"></div></details>
+<h3>Fuzzification</h3>
+<ul><li>Fuzzification transforms a precise (crisp) input into a degree of membership in a fuzzy set, mapping real-world data onto fuzzy sets. Common shapes: piecewise-linear, sigmoid, triangular and trapezoidal functions.</li></ul>
+<h3>Example 9 – fuzzifying a crisp value</h3>
+<ul><li>Triangular set $(a,b,c)=(2,5,8)$, crisp input $x_0=6$: since $5\lt x_0\lt 8$ use the falling slope: $\mu_A(6)=\dfrac{8-6}{3}=0.67$.</li></ul>
+<details open><summary>Solution</summary><div id="m2"></div></details>
+<h3>Methods of assigning membership values</h3>
+<ul><li>Unlike a probability density, membership can be assigned by <b>intuition</b>, <b>inference</b> or <b>rank ordering</b> (other methods include neural networks, genetic algorithms and inductive reasoning).</li><li><b>Intuition:</b> uses human intelligence and understanding to draw a membership function from context (for example, “very light, light, normal, heavy, very heavy” over weight in kg).</li></ul>
+<figure><img src="images/unit3_2.webp" alt="Membership functions for very light, light, normal, heavy and very heavy over weight in kg"><figcaption>Fig 2 – Intuition: linguistic terms over weight in kg.</figcaption></figure>
+<details open><summary>Example 10 – fuzzifying 45 kg and 70 kg</summary><div id="m3"></div></details>
+<ul><li><b>Inference:</b> uses knowledge (for example geometry) and deductive reasoning. Example: classify triangles with angles $X\ge Y\ge Z\ge0$, $X+Y+Z=180^\circ$.</li><li>Approximate isosceles triangle: $\mu_I=1-\dfrac1{60^\circ}\min(X-Y,\,Y-Z)$ (1 if $X=Y$ or $Y=Z$). Approximate right-angle triangle: $\mu_R=1-\dfrac1{90^\circ}\lvert X-90^\circ\rvert$.</li></ul>
+<details open><summary>Example 11 – triangle membership values</summary><div id="m4"></div></details>
+<ul><li><b>Rank ordering:</b> preferences from an individual, a committee or a poll (electing a government, choosing a best student or a car). Pairwise comparisons give the order of preference, and the order gives the membership values.</li></ul>
+<details open><summary>Example 12 – ranking four cars</summary><div id="m5"></div></details>
+<div class="box eq" id="ro"></div>
+
+<h2 id="s6">6. Lambda-cuts</h2>
+<ul><li>For a fuzzy set $\tilde A$, the λ-cut (or α-cut) is the <b>crisp</b> set of elements whose membership is at least λ: $A_\lambda=\{x\mid\mu_A(x)\ge\lambda\}$, $\lambda\in[0,1]$. For a relation, $R_\lambda(x,y)=1$ if $\mu_R(x,y)\ge\lambda$, else 0.</li><li>Why: it converts a fuzzy set into an ordinary one at a chosen confidence level, so classical tools can be applied (and a fuzzy set can be rebuilt from its cuts).</li><li>Properties: cuts are nested ($\lambda_1<\lambda_2\Rightarrow A_{\lambda_2}\subseteq A_{\lambda_1}$); $(A\cup B)_\lambda=A_\lambda\cup B_\lambda$ and $(A\cap B)_\lambda=A_\lambda\cap B_\lambda$; but $(\bar A)_\lambda$ is generally <b>not</b> the complement of $A_\lambda$.</li></ul>
+<h3>Example 13 – λ-cuts of sets</h3>
+<ul><li>$\tilde S_1=\left\{\dfrac0{0}+\dfrac{0.5}{20}+\dfrac{0.65}{40}+\dfrac{0.85}{60}+\dfrac{1}{80}+\dfrac{1}{100}\right\}$, $\tilde S_2=\left\{\dfrac0{0}+\dfrac{0.45}{20}+\dfrac{0.6}{40}+\dfrac{0.8}{60}+\dfrac{0.95}{80}+\dfrac{1}{100}\right\}$; find the $\lambda=0.5$ cuts of $S_1\cup S_2$, $S_1\cap S_2$, $\bar S_1$, $\bar S_2$ and of the complements of the union and intersection.</li></ul>
+<details open><summary>Solution</summary><div id="l1"></div></details>
+<h3>Example 14 – λ-cuts of a relation</h3>
+<ul><li>$\tilde R=\begin{bmatrix}0&0.2&0.4\\0.3&0.7&0.1\\0.8&0.9&1.0\end{bmatrix}$, for $\lambda=0.1,\ 0^+,\ 0.3,\ 0.9$ ($0^+$ means “strictly greater than 0”).</li></ul>
+<details open><summary>Solution</summary><div id="l2"></div></details>
+<h3>Interactive: slide λ</h3>
+<div class="box eq" id="lc"></div>
+
+<h2 id="s7">7. Defuzzification</h2>
+<ul><li>Defuzzification converts the fuzzy output (degrees of membership) into a single crisp value.</li></ul>
+<h3>Maxima methods</h3>
+<ul><li><b>First of maxima (FOM/SOM):</b> the smallest (leftmost) $x$ where the membership is maximal. <b>Last of maxima (LOM):</b> the largest (rightmost) such $x$. <b>Mean of maxima (MOM):</b> the average of all $x$ where the maximum occurs.</li></ul>
+<h3>Example 15 – maxima methods</h3>
+<ul><li>$\mu(x)$ at $x=2,\dots,9$: $0.2,\,0.5,\,0.7,\,1,\,0.8,\,1,\,0.6,\,0.4$. The maximum 1 occurs at $x=5$ and $x=7$.</li></ul>
+<details open><summary>Solution</summary><div id="d1"></div></details>
+<h3>Weighted average method</h3>
+<ul><li>Used when the output sets are symmetric. Each output set $i$ has a peak $\bar x_i$ and a rule strength $\mu_i$: $x^*=\dfrac{\sum\mu_i\,\bar x_i}{\sum\mu_i}$.</li><li>Evaluated at the sampled points of a set, the same formula gives the <b>discrete centroid</b> $x^*=\dfrac{\sum\mu(x_i)x_i}{\sum\mu(x_i)}$.</li></ul>
+<h3>Centre of sums (COS)</h3>
+<ul><li>Adds the areas of the individual output sets as if they did not overlap (overlaps are counted more than once): $x^*=\dfrac{\sum_iA_i\,\bar x_i}{\sum_iA_i}$, with $A_i$ the area and $\bar x_i$ the centroid of the $i$-th set.</li></ul>
+<h3>Centroid (centre of gravity, COG)</h3>
+<ul><li>The most common method: the centre of gravity of the aggregated (union) shape, so an overlapping region counts <b>once</b>: $x^*=\dfrac{\int\mu(x)\,x\,dx}{\int\mu(x)\,dx}$ (or the sum form for sampled points).</li></ul>
+<h3>Example 16 – every method on one output</h3>
+<ul><li>Four triangular output sets with peaks 60, 70, 80, 90 (half-width 10), scaled by the strengths 0.6, 0.4, 0.2, 0.2 (the shape in the textbook figure).</li></ul>
+<details open><summary>Solution</summary><div id="d2"></div></details>
+<h3>Example 17 – the sampled table</h3>
+<ul><li>Points $x=60,70,80,90,100$ with $\mu=0.6,0.4,0.3,0.2,0$.</li></ul>
+<details open><summary>Solution</summary><div id="d3"></div></details>
+<h3>Interactive: defuzzification explorer</h3>
+<div class="box eq"><div class="ctl">Output shape <select id="dm"><option value="scale">scaled (h × triangle)</option><option value="clip">clipped (min(h, triangle))</option></select></div><div id="dz"></div></div>
+
+<h2 id="s8">8. Fuzzy inference systems</h2>
+<ul><li>A fuzzy inference system (FIS) turns crisp inputs into a crisp output with the six steps of section 1: fuzzify, evaluate the rules, aggregate, defuzzify. <b>Mamdani:</b> the rule output is a fuzzy set (defuzzify at the end). <b>Sugeno:</b> each rule outputs a number, and the answer is the strength-weighted average, which is faster.</li><li>Rule evaluation: AND = min of the input degrees (or product); the rule’s strength then clips (or scales) its output set; sets for the same output are combined with max.</li></ul>
+<h3>Example 18 – the washing machine, completely</h3>
+<ul><li>Dirt level (0–100%): Low (falling from 0 to 50), Medium (triangle 0–50–100), High (rising from 50 to 100). Wash time (minutes, 0–90): Short $(0,15,30)$, Normal $(20,40,60)$, Long $(50,70,90)$. Rules: Low → Short, Medium → Normal, High → Long. Input: dirt = 65%.</li></ul>
+<details open><summary>Solution</summary><div id="w1"></div></details>
+<div class="box eq" id="wm"></div>
+<h3>Example 19 – a two-input Mamdani controller (fan speed)</h3>
+<ul><li>Inputs: temperature (cold $(0,0,20)$, warm $(10,22,34)$, hot $(24,40,40)$ °C) and humidity (low $(0,0,60)$, high $(40,100,100)$ %). Output: fan speed % (slow $(0,0,50)$, medium $(20,50,80)$, fast $(50,100,100)$). Rules: (1) cold → slow; (2) warm AND low → medium; (3) warm AND high → fast; (4) hot → fast. Input: 22 °C, 50% humidity.</li></ul>
+<details open><summary>Solution</summary><div id="f1"></div></details>
+<div class="box eq" id="fn"></div>
+
+<h2 id="s9">9. Application problems</h2>
+<h3>Problem 5 – crisp or fuzzy?</h3>
+<p>Choose a crisp or a fuzzy approach: (a) is a number even; (b) “is the room comfortable” from temperature and humidity; (c) pass/fail with a 40-mark cutoff; (d) the speed of a cooling fan; (e) a bank vault door opens only with the exact code.</p>
+<details open><summary>Solution</summary><div class="sc"><table><tr><th></th><th>Approach</th><th>Reason</th></tr><tr><td>(a)</td><td>Crisp</td><td>Exactly even or odd; no gradation.</td></tr><tr><td>(b)</td><td>Fuzzy</td><td>“Comfortable” is gradual and depends on two variables.</td></tr><tr><td>(c)</td><td>Crisp</td><td>A rule with a hard cutoff (a fuzzy “borderline” grade could be added if wanted).</td></tr><tr><td>(d)</td><td>Fuzzy</td><td>A smooth response avoids abrupt speed changes.</td></tr><tr><td>(e)</td><td>Crisp</td><td>Security needs an exact yes or no.</td></tr></table></div></details>
+<h3>Problem 6 – operations</h3>
+<p>$\tilde A=\left\{\dfrac{0.2}{1}+\dfrac{0.6}{2}+\dfrac1{3}+\dfrac{0.4}{4}\right\}$, $\tilde B=\left\{\dfrac{0.5}{1}+\dfrac{0.3}{2}+\dfrac{0.8}{3}+\dfrac{0.9}{4}\right\}$. Find $A\cup B$, $A\cap B$, $\bar A$, $A|B$, and the algebraic product.</p>
+<details><summary>Solution</summary><div id="q6"></div></details>
+<h3>Problem 7 – composition for a recommendation</h3>
+<p>$\tilde R$ (customers → products) $=\begin{bmatrix}0.9&0.2\\0.4&0.7\\0.1&0.8\end{bmatrix}$ and $\tilde S$ (products → shops) $=\begin{bmatrix}0.6&0.3&0.8\\0.5&0.9&0.2\end{bmatrix}$. Find $R\circ S$ by max–min and max–product, and say which shop suits customer 2.</p>
+<details><summary>Solution</summary><div id="q7"></div></details>
+<h3>Problem 8 – design membership functions</h3>
+<p>An air conditioner reads room temperature. Define Cool $(15,15,22)$, Comfortable $(18,24,30)$, Warm $(26,34,34)$ (left and right shoulders at the ends) and fuzzify 20, 25, 28 °C.</p>
+<details><summary>Solution</summary><div id="q8"></div></details>
+<h3>Problem 9 – defuzzify and compare</h3>
+<p>An aggregated output has $\mu=(0,0.4,0.8,0.8,0.5,0.2)$ at $x=10,20,30,40,50,60$. Find FOM, LOM, MOM and the sampled centroid.</p>
+<details><summary>Solution</summary><div id="q9"></div></details>
+<h3>Problem 10 – λ-cut of a relation</h3>
+<p>$\tilde R=\begin{bmatrix}0.2&0.6&0.9\\0.5&0.1&0.7\end{bmatrix}$. Find the crisp relation at $\lambda=0.4$ and $\lambda=0.8$.</p>
+<details><summary>Solution</summary><div id="q10"></div></details>
+<h3>Problem 11 – rank ordering</h3>
+<p>Fractions of voters preferring the first to the second: A over B 0.7, A over C 0.4, B over C 0.6. Find the membership values for A, B and C.</p>
+<details><summary>Solution</summary><div id="q11"></div></details>
+<h3>Problem 12 – traffic light (Sugeno style)</h3>
+<p>Queue length (short, long) with triangular sets short $(0,0,20)$ and long $(10,30,30)$ cars. Rules: short → green 15 s; long → green 45 s. Find the green time for a queue of 14 cars.</p>
+<details><summary>Solution</summary><div id="q12"></div></details>
+<h3>Problem 13 – do the classical laws hold?</h3>
+<p>For $\tilde A=\left\{\dfrac{0.3}{a}+\dfrac{0.5}{b}+\dfrac{0.9}{c}\right\}$ compute $A\cup\bar A$ and $A\cap\bar A$.</p>
+<details><summary>Solution</summary><div id="q13"></div></details>
+
+<h2 id="s10">10. Sample questions</h2>
+<ol><li><b>Explain the concept of fuzzy logic with applications.</b> Section 1.</li><li><b>List the steps in solving problems with fuzzy systems.</b> Section 1 (six steps), computed in section 8.</li><li><b>Fuzzy sets and operations on fuzzy sets; properties.</b> Sections 2 and 3.</li><li><b>Fuzzy relations, their representation and operations.</b> Section 4.</li><li><b>Fuzzy composition and its two techniques.</b> Section 4 (max–min, max–product).</li><li><b>Membership functions and their characteristics.</b> Section 5.</li><li><b>Fuzzification and methods of assigning membership values.</b> Section 5 (intuition, inference, rank ordering).</li><li><b>Defuzzification and its methods.</b> Section 7.</li><li><b>The need for the λ-cut.</b> Section 6: it converts a fuzzy set or relation into a crisp one at a chosen confidence level.</li><li><b>Numerical problems:</b> operations (Problems 1–4, 6), relations (Examples 4, 5), composition (Examples 6, 7), defuzzification (Examples 15–17), λ-cuts (Examples 13, 14).</li></ol>
+
+<h2 id="s11">11. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key points</th></tr>
+<tr><td>Fuzzy set</td><td>$\mu\in[0,1]$; $\tilde A=\{\mu(x_i)/x_i\}$; equal iff all memberships equal.</td></tr>
+<tr><td>Operations</td><td>Union max; intersection min; complement $1-\mu$; excluded middle and non-contradiction fail.</td></tr>
+<tr><td>Relations</td><td>Matrix of $\mu_R(x,y)$; Cartesian product uses min; composition max–min or max–product.</td></tr>
+<tr><td>Membership functions</td><td>Core $\mu=1$, support $\mu>0$, boundary $0<\mu<1$; normal, convex, crossover 0.5.</td></tr>
+<tr><td>Assignment</td><td>Intuition, inference, rank ordering.</td></tr>
+<tr><td>λ-cut</td><td>$A_\lambda=\{x\mid\mu\ge\lambda\}$; crisp; nested.</td></tr>
+<tr><td>Defuzzification</td><td>FOM, LOM, MOM; weighted average (peaks); COS (areas); centroid (centre of gravity).</td></tr>
+<tr><td>FIS</td><td>Fuzzify → rules (min) → aggregate (max) → defuzzify; Sugeno uses a weighted average of rule constants.</td></tr></table></div>
+</main>
+</div>
+
+<script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+    });
+
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+
+const fv=v=>'('+v.map(x=>f(x,3)).join(', ')+')';
+function ctl(id,spec,cb){const c=$(id);c.innerHTML='<div class="ctl">'+spec.map(([n,a,b,v,s])=>`${n} <input type="range" min="${a}" max="${b}" step="${s||.05}" value="${v}" data-n="${n}"> <b>${v}</b>`).join(' &nbsp; ')+'</div><div class="out"></div>';
+const run=()=>{const v={};c.querySelectorAll('input').forEach(e=>{v[e.dataset.n]=+e.value;e.nextElementSibling.textContent=e.value});c.querySelector('.out').innerHTML=cb(v)};c.querySelectorAll('input').forEach(e=>e.oninput=run);run();return run}
+const chips=o=>'<p>'+Object.entries(o).map(([k,v])=>`<span class="chip">${k} = <b>${typeof v=='number'?f(v,3):v}</b></span>`).join('')+'</p>';
+const tri=(a,b,c)=>x=>x<a||x>c?0:x==b?1:x<b?(x-a)/(b-a):(c-x)/(c-b),trap=(a,b,c,d)=>x=>x<a||x>d?0:x>=b&&x<=c?1:x<b?(x-a)/(b-a):(d-x)/(d-c),gau=(m,s)=>x=>Math.exp(-((x-m)**2)/(2*s*s)),bell=(a,b,c)=>x=>1/(1+Math.abs((x-c)/a)**(2*b)),sig=(a,c)=>x=>1/(1+Math.exp(-a*(x-c)));
+const ds=(U,m,fx=x=>x)=>'{'+U.map((u,i)=>f(m[i],3)+'/'+fx(u)).join(' + ')+'}',mat=(M,rl,cl)=>T(['',...cl],M.map((r,i)=>({d:[rl[i],...r.map(x=>f(x,3))]}))),mx=(a,b,o)=>a.map((v,i)=>o(v,b[i]));
+const mn=Math.min,mxx=Math.max;
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// section 2
+(()=>{const h=[5.5,6,6.5,7],A=[.2,.6,.9,1],B=[.2,.6,.9,1];$('e2').innerHTML=T(['Height (ft)','μ_A (tall)','μ_B (considerable height)','equal?'],h.map((x,i)=>({d:[x,A[i],B[i],A[i]==B[i]?'yes':'no']})))+'<p>Every value matches, so A = B on this universe. If B(6.0) were 0.65 the sets would no longer be equal even though they contain the same elements.</p>'})();
+ctl('tl',[['height cm',150,210,176,1]],v=>{const h=v['height cm'],m=Math.max(0,Math.min(1,(h-160)/30));$('tlp').innerHTML='';G('tlp',[150,210],[0,1.15],'μ_tall (solid), very tall (dashed)',(P,Pt)=>P(x=>Math.max(0,Math.min(1,(x-160)/30)),'c1')+P(x=>Math.max(0,Math.min(1,(x-160)/30))**2,'c2')+Pt(h,m,'pt1'));return chips({'crisp rule (≥ 180 cm)':h>=180?'tall':'not tall','fuzzy tall':m,'very tall (μ²)':m*m,'somewhat tall (√μ)':Math.sqrt(m),'not tall (1 − μ)':1-m})+'<p class="note">Fuzzy “tall” rises from 0 at 160 cm to 1 at 190 cm; the crisp rule jumps at 180 cm.</p>'});
+// section 3
+const opsT=(U,A,B,xl)=>{const rows=[['A ∪ B',(a,b)=>mxx(a,b)],['A ∩ B',(a,b)=>mn(a,b)],['Ā',a=>1-a],['B̄',(a,b)=>1-b],['A | B = A ∩ B̄',(a,b)=>mn(a,1-b)],['B | A = B ∩ Ā',(a,b)=>mn(b,1-a)],['algebraic sum',(a,b)=>a+b-a*b],['algebraic product',(a,b)=>a*b],['bounded sum',(a,b)=>mn(1,a+b)],['bounded difference A − B',(a,b)=>mxx(0,a-b)]];
+return T([xl,...U],[{d:['μ_A',...A]},{d:['μ_B',...B]},...rows.map(([n,fn])=>({d:[n,...A.map((a,i)=>f(fn(a,B[i]),4))]}))])};
+$('p1').innerHTML=opsT([2,4,6,8],[1,.3,.5,.2],[.5,.4,.1,1],'x')+`<p>A ∪ B = ${ds([2,4,6,8],[1,.4,.5,1])}; A ∩ B = ${ds([2,4,6,8],[.5,.3,.1,.2])}.</p>`;
+(()=>{const U=[1,1.5,2,2.5,3],B1=[1,.75,.3,.15,0],B2=[1,.6,.2,.1,0],c=x=>x.map(v=>1-v),r=[['(a) B₁ ∪ B₂',mx(B1,B2,mxx)],['(b) B₁ ∩ B₂',mx(B1,B2,mn)],['(c) B̄₁',c(B1)],['(d) B̄₂',c(B2)],['(e) B₁ | B₂',mx(B1,c(B2),mn)],['(f) complement of B₁ ∪ B₂',c(mx(B1,B2,mxx))],['(g) complement of B₁ ∩ B₂',c(mx(B1,B2,mn))],['(h) B₁ ∩ B̄₁',mx(B1,c(B1),mn)],['(i) B₁ ∪ B̄₁',mx(B1,c(B1),mxx)],['(j) B₂ ∩ B̄₂',mx(B2,c(B2),mn)],['(k) B₂ ∪ B̄₂',mx(B2,c(B2),mxx)]];
+$('p2').innerHTML=T(['',...U],r.map(([n,v])=>({d:[n,...v.map(q=>f(q,3))]})));
+const X=[0,10,20,30,40,50],D1=[0,.2,.35,.65,.85,1],D2=[0,.35,.25,.8,.95,1],e=D=>1-D;
+$('p3').innerHTML=T(['x',...X],[['(a) D₁ ∪ D₂',mx(D1,D2,mxx)],['(b) D₁ ∩ D₂',mx(D1,D2,mn)],['(c) D̄₁',D1.map(e)],['(d) D̄₂',D2.map(e)],['(e) D₁ ∪ D̄₁',mx(D1,D1.map(e),mxx)],['(f) D₁ ∩ D̄₁',mx(D1,D1.map(e),mn)],['(g) D₂ ∪ D̄₂',mx(D2,D2.map(e),mxx)],['(h) D₂ ∩ D̄₂',mx(D2,D2.map(e),mn)],['(i) D₁ | D₂',mx(D1,D2.map(e),mn)],['(j) D₂ | D₁',mx(D2,D1.map(e),mn)]].map(([n,v])=>({d:[n,...v.map(q=>f(q,3))]})));
+const N=['train','bike','boat','plane','house'],Pl=[.2,.5,.3,.8,.1],Tr=[1,.2,.4,.5,.2];
+$('p4').innerHTML=T(['',...N],[['(a) Plane ∪ Train',mx(Pl,Tr,mxx)],['(b) Plane ∩ Train',mx(Pl,Tr,mn)],['(c) complement of Plane',Pl.map(e)],['(d) complement of Train',Tr.map(e)],['(e) Plane | Train',mx(Pl,Tr.map(e),mn)],['(f) complement of Plane ∪ Train',mx(Pl,Tr,mxx).map(e)],['(g) complement of Plane ∩ Train',mx(Pl,Tr,mn).map(e)],['(h) Plane ∪ complement of Plane',mx(Pl,Pl.map(e),mxx)],['(i) Plane ∩ complement of Plane',mx(Pl,Pl.map(e),mn)]].map(([n,v])=>({d:[n,...v.map(q=>f(q,3))]})));
+$('q6').innerHTML=opsT([1,2,3,4],[.2,.6,1,.4],[.5,.3,.8,.9],'x').replace(/<tr><td>(bounded[^<]*|algebraic sum|B̄|B \| A[^<]*)<\/td>.*?<\/tr>/g,'');
+const A3=[.3,.5,.9];$('q13').innerHTML=T(['','a','b','c'],[{d:['A',...A3]},{d:['Ā',...A3.map(e)]},{d:['A ∪ Ā',...A3.map(a=>f(mxx(a,1-a)))]},{d:['A ∩ Ā',...A3.map(a=>f(mn(a,1-a)))]}])+'<p>A ∪ Ā = (0.7, 0.5, 0.9) ≠ U and A ∩ Ā = (0.3, 0.5, 0.1) ≠ ∅: both classical laws fail. They hold only when every membership is 0 or 1.</p>'})();
+(()=>{const r=rng(12),mk=()=>Array.from({length:6},()=>Math.round(r()*100)/100),A=mk(),B=mk(),C=mk(),eq=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<1e-9),c=x=>x.map(v=>1-v),U=A.map(()=>1),E=A.map(()=>0),u=(a,b)=>mx(a,b,mxx),n=(a,b)=>mx(a,b,mn);
+const laws=[['Commutativity A ∪ B = B ∪ A',eq(u(A,B),u(B,A))],['Associativity (A ∪ B) ∪ C = A ∪ (B ∪ C)',eq(u(u(A,B),C),u(A,u(B,C)))],['Distributivity A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)',eq(u(A,n(B,C)),n(u(A,B),u(A,C)))],['Distributivity A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)',eq(n(A,u(B,C)),u(n(A,B),n(A,C)))],['Idempotency A ∪ A = A',eq(u(A,A),A)],['Identity A ∩ U = A',eq(n(A,U),A)],['Identity A ∪ ∅ = A',eq(u(A,E),A)],['Involution complement of Ā = A',eq(c(c(A)),A)],['De Morgan: complement(A ∪ B) = Ā ∩ B̄',eq(c(u(A,B)),n(c(A),c(B)))],['De Morgan: complement(A ∩ B) = Ā ∪ B̄',eq(c(n(A,B)),u(c(A),c(B)))],['Excluded middle A ∪ Ā = U',eq(u(A,c(A)),U)],['Non-contradiction A ∩ Ā = ∅',eq(n(A,c(A)),E)]];
+$('p5').innerHTML=`<p>Random sets on six elements: A = ${fv(A)}, B = ${fv(B)}, C = ${fv(C)}.</p>`+T(['Law','Holds?'],laws.map(([n,h])=>({c:h?'':'bad',d:[n,h?'yes':'<b>no</b>']})))})();
+ctl('ol',[['A left',0,10,1,.5],['A peak',0,10,3,.5],['A right',0,10,6,.5],['B left',0,10,4,.5],['B peak',0,10,6,.5],['B right',0,10,9,.5]],v=>{const s=(a,b,c)=>[a,b,c].sort((p,q)=>p-q),a=s(v['A left'],v['A peak'],v['A right']),b=s(v['B left'],v['B peak'],v['B right']),A=tri(...a),B=tri(...b);$('olp').innerHTML='';
+[['A ∪ B',(p,q)=>mxx(p,q)],['A ∩ B',(p,q)=>mn(p,q)],['complement of A',p=>1-p],['algebraic product',(p,q)=>p*q],['bounded sum',(p,q)=>mn(1,p+q)],['A | B',(p,q)=>mn(p,1-q)]].forEach(([n,fn])=>G('olp',[0,10],[0,1.15],n,P=>P(A,'c2')+P(B,'c3')+P(x=>fn(A(x),B(x)),'c1')));return '<p class="note">Orange dashed: A. Green: B. Blue: the result of each operation.</p>'});
+// section 4
+(()=>{const A=[.3,.7,1],B=[.4,.9];$('r1').innerHTML=mat(A.map(a=>B.map(b=>mn(a,b))),['x₁','x₂','x₃'],['y₁','y₂'])+'<p>Each entry is min(μ_A(x), μ_B(y)); e.g. μ_R(x₂, y₁) = min(0.7, 0.4) = 0.4.</p>';
+const R=[[.2,.5,.8],[.6,.1,.9]],S=[[.4,.3,.8],[.7,.5,.6]],rl=['x₁','x₂'],cl=['y₁','y₂','y₃'],op=fn=>R.map((r,i)=>r.map((v,j)=>fn(v,S[i][j])));
+$('r2').innerHTML=`<div class="grid"><div><b>R</b>${mat(R,rl,cl)}</div><div><b>S</b>${mat(S,rl,cl)}</div></div><div class="grid"><div><b>R ∪ S</b>${mat(op(mxx),rl,cl)}</div><div><b>R ∩ S</b>${mat(op(mn),rl,cl)}</div><div><b>complement of R</b>${mat(R.map(r=>r.map(v=>1-v)),rl,cl)}</div></div><div class="grid"><div><b>R⁻¹ (transpose)</b>${mat(R[0].map((_,j)=>R.map(r=>r[j])),cl,rl)}</div><div><b>projection of R onto X (row maxima)</b>${T(['x','μ'],R.map((r,i)=>({d:[rl[i],f(mxx(...r))]})))}</div><div><b>projection onto Y (column maxima)</b>${T(['y','μ'],cl.map((c,j)=>({d:[c,f(mxx(...R.map(r=>r[j])))]})))}</div></div><p>R ⊆ S? ${R.every((r,i)=>r.every((v,j)=>v<=S[i][j]))?'yes':'no (for example R(x₁, y₂) = 0.5 > S(x₁, y₂) = 0.3)'}</p>`})();
+function comp(R,S,mode){const T_=R.map(()=>[]),st=[];R.forEach((r,i)=>S[0].forEach((_,j)=>{const t=r.map((v,l)=>mode=='min'?mn(v,S[l][j]):v*S[l][j]),v=mxx(...t);T_[i].push(v);st.push(`T(x${i+1}, z${j+1}) = max[${t.map((q,l)=>(mode=='min'?'min':'')+'('+r[l]+', '+S[l][j]+')').join(', ')}] = max[${t.map(q=>f(q,3)).join(', ')}] = <b>${f(v,3)}</b>`)}));return{T:T_,st}}
+(()=>{const R=[[.6,.3],[.2,.9]],S=[[1,.5,.3],[.8,.4,.7]],a=comp(R,S,'min'),b=comp(R,S,'prod'),zl=['z₁','z₂','z₃'];
+$('r3').innerHTML=`<p><b>(a) Max–min</b></p><ul>${a.st.map(s=>'<li>'+s+'</li>').join('')}</ul>${mat(a.T,['x₁','x₂'],zl)}<p><b>(b) Max–product</b></p><ul>${b.st.map(s=>'<li>'+s+'</li>').join('')}</ul>${mat(b.T,['x₁','x₂'],zl)}<p>The two compositions differ: min keeps the weaker link of a chain, the product multiplies the strengths (so it is never larger).</p>`;
+const Rm=[[.9,.3,.1],[.4,.8,.2],[.3,.2,.7]],Sm=[[.8,.2,.1],[.3,.7,.4],[.1,.3,.9]],P=[.8,.6,.2],vm=(v,M)=>M[0].map((_,j)=>mxx(...v.map((x,i)=>mn(x,M[i][j])))),d=vm(P,Rm),t=vm(d,Sm);
+$('r4').innerHTML=`<p>R (symptoms → diseases) and S (diseases → treatments):</p><div class="grid"><div>${mat(Rm,['fever','cough','headache'],['flu','cold','migraine'])}</div><div>${mat(Sm,['flu','cold','migraine'],['rest','antiviral','painkiller'])}</div></div><ul><li>Patient symptoms P = (fever 0.8, cough 0.6, headache 0.2).</li><li>Diseases = P ∘ R (max–min): flu = max[min(0.8,0.9), min(0.6,0.3), min(0.2,0.1)] = ${f(d[0])}; cold = ${f(d[1])}; migraine = ${f(d[2])}.</li><li>Treatments = (P ∘ R) ∘ S = (rest ${f(t[0])}, antiviral ${f(t[1])}, painkiller ${f(t[2])}).</li></ul><p class="res">Suggested: rest (degree ${f(mxx(...t))})</p>`;
+const R7=[[.9,.2],[.4,.7],[.1,.8]],S7=[[.6,.3,.8],[.5,.9,.2]],a7=comp(R7,S7,'min'),b7=comp(R7,S7,'prod');$('q7').innerHTML=`<p>Max–min:</p>${mat(a7.T,['c₁','c₂','c₃'],['s₁','s₂','s₃'])}<p>Max–product:</p>${mat(b7.T,['c₁','c₂','c₃'],['s₁','s₂','s₃'])}<p>Customer 2: max–min gives (${a7.T[1].map(x=>f(x)).join(', ')}) and max–product (${b7.T[1].map(x=>f(x,3)).join(', ')}): shop s₂ is the best match in both (degree ${f(a7.T[1][1])} and ${f(b7.T[1][1],2)}).</p>`})();
+{const pm=t=>t.trim().split('\n').map(r=>r.trim().split(/[\s,]+/).map(Number)),run=()=>{try{const R=pm($('cr').value),S=pm($('cs').value);if(R[0].length!=S.length)throw 0;const a=comp(R,S,'min'),b=comp(R,S,'prod'),cl=S[0].map((_,j)=>'z'+(j+1)),rl=R.map((_,i)=>'x'+(i+1));$('cc').innerHTML=`<div class="grid"><div><b>max–min</b>${mat(a.T,rl,cl)}</div><div><b>max–product</b>${mat(b.T,rl,cl)}</div></div>`}catch(e){$('cc').innerHTML='<p class="note">Check the matrices: columns of R must equal rows of S, entries in [0, 1].</p>'}};$('cb').onclick=run;run()}
+{const R=[[.2,.5,0,.1],[0,.3,.7,.6],[.4,0,.5,.9]];ctl('fg',[['threshold',0,.9,0,.05]],v=>{let s='<svg viewBox="0 0 360 200" style="max-width:380px;width:100%;display:block;margin:auto" role="img" aria-label="Bipartite fuzzy graph">';const px=i=>[60,40+i*50],py=j=>[300,25+j*50];R.forEach((r,i)=>r.forEach((m,j)=>{if(m>0&&m>=v.threshold)s+=`<line x1="${px(i)[0]}" y1="${px(i)[1]}" x2="${py(j)[0]}" y2="${py(j)[1]}" stroke="var(--ac)" stroke-width="${1+m*3}" opacity=".7"/><text x="${(px(i)[0]*(1-.3)+py(j)[0]*.3)}" y="${(px(i)[1]*.7+py(j)[1]*.3)-2}" class="tt" style="font-size:9px">${m}</text>`}));
+R.forEach((_,i)=>s+=`<circle cx="60" cy="${px(i)[1]}" r="13" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/><text x="60" y="${px(i)[1]+4}" class="tt">x${i+1}</text>`);[0,1,2,3].forEach(j=>s+=`<circle cx="300" cy="${py(j)[1]}" r="13" fill="var(--hl)" stroke="var(--ac2)" stroke-width="2"/><text x="300" y="${py(j)[1]+4}" class="tt">y${j+1}</text>`);return s+'</svg>'+'<p class="note">Links with μ below the threshold are hidden; thicker links mean stronger relation. Matrix R rows x₁..x₃, columns y₁..y₄: (0.2, 0.5, 0, 0.1), (0, 0.3, 0.7, 0.6), (0.4, 0, 0.5, 0.9).</p>'})}
+// section 5
+{const mf=(t,p)=>{const s=[...p].sort((a,b)=>a-b);return t=='tri'?tri(s[0],s[1],s[2]):t=='trap'?trap(...s):t=='gau'?gau(p[1],Math.max(.1,p[0])):t=='bell'?bell(Math.max(.1,p[0]),Math.max(.5,p[1]),p[2]):sig(p[0],p[1])};
+const run=ctl('mx',[['p1',0,10,2,.1],['p2',0,10,5,.1],['p3',0,10,8,.1],['p4',0,10,9,.1],['x',0,10,6,.1]],v=>{const t=$('mt').value,F=mf(t,[v.p1,v.p2,v.p3,v.p4]),xs=Array.from({length:1001},(_,i)=>i/100),m=xs.map(F),h=Math.max(...m),core=xs.filter((_,i)=>m[i]>=.9999),sup=xs.filter((_,i)=>m[i]>1e-4),cr=xs.filter((_,i)=>i&&(m[i]-.5)*(m[i-1]-.5)<=0&&m[i]!=m[i-1]);$('mxp').innerHTML='';G('mxp',[0,10],[0,1.2],t,(P,Pt)=>P(F,'c1')+Pt(v.x,F(v.x),'pt1'));
+return chips({'μ(x)':F(v.x),height:h,core:core.length?f(core[0],2)+' … '+f(core[core.length-1],2):'empty',support:sup.length?f(sup[0],2)+' … '+f(sup[sup.length-1],2):'empty','crossover points':cr.length?cr.map(x=>f(x,2)).join(', '):'none','normal?':h>=.9999?'yes':'no (subnormal)'})});$('mt').onchange=run}
+(()=>{const cv=m=>{for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++)for(let k=j+1;k<m.length;k++)if(m[j]<mn(m[i],m[k])-1e-9)return[i,j,k];return null},S={'A (single hump)':[0,.4,.8,1,.7,.3,0],'B (two humps)':[0,.6,.3,.9,.2]};
+$('m1').innerHTML=T(['Set','Membership values','First violation of μ(x₂) ≥ min(μ(x₁), μ(x₃))','Convex?'],Object.entries(S).map(([n,m])=>{const v=cv(m);return{d:[n,m.join(', '),v?`x₁=${v[0]}, x₂=${v[1]}, x₃=${v[2]}: ${m[v[1]]} < min(${m[v[0]]}, ${m[v[2]]}) = ${mn(m[v[0]],m[v[2]])}`:'none','<b>'+(v?'no':'yes')+'</b>']}}));
+const F=tri(2,5,8);$('m2').innerHTML=T(['x₀','Slope used','Calculation','μ'],[[3,'rising','(3 − 2)/3',F(3)],[5,'peak','1',F(5)],[6,'falling','(8 − 6)/3',F(6)],[9,'outside','0',F(9)]].map(r=>({d:[r[0],r[1],r[2],f(r[3],3)]})));
+const W={'very light':trap(0,0,15,35),light:tri(15,28,45),normal:tri(35,50,70),heavy:tri(55,70,85),'very heavy':trap(75,90,130,130)};$('m3').innerHTML='<p>One possible choice of shapes (like the figure): very light trapezoid (0, 0, 15, 35), light triangle (15, 28, 45), normal (35, 50, 70), heavy (55, 70, 85), very heavy (75, 90, 130, 130).</p>'+T(['Weight','very light','light','normal','heavy','very heavy'],[45,70].map(w=>({d:[w+' kg',...Object.values(W).map(g=>f(g(w),3))]})))+'<p>45 kg is mostly “normal” (0.5) and partly “light” (0 here); 70 kg is fully “heavy” and also a little “normal” (0): one value can belong to two terms at once.</p>';
+const iso=(X,Y,Z)=>1-mn(X-Y,Y-Z)/60,rt=X=>1-Math.abs(X-90)/90;$('m4').innerHTML=T(['(X, Y, Z)','μ isosceles = 1 − min(X−Y, Y−Z)/60','μ right-angle = 1 − |X − 90|/90'],[[120,60,0],[70,60,50],[90,45,45],[100,40,40],[85,50,45]].map(t=>({d:['('+t.join(', ')+')',f(iso(...t),3),f(rt(t[0]),3)]})))+'<p>For (120, 60, 0) the isosceles value is 1 − 60/60 = 0; (90, 45, 45) is exactly isosceles and right-angled, so both are 1.</p>'})();
+(()=>{const calc=P=>{const n=['A','B','C','D'],M=n.map((_,i)=>n.map((_,j)=>i==j?0:P[i][j])),sc=M.map(r=>r.reduce((a,b)=>a+b,0)),mxs=Math.max(...sc);return{n,M,sc,mu:sc.map(s=>s/mxs)}},pr=[[0,.7,.6,.8],[.3,0,.4,.65],[.4,.6,0,.55],[.2,.35,.45,0]];const r=calc(pr);
+$('m5').innerHTML=`<p>Fraction of voters preferring the row car to the column car:</p>`+mat(pr,r.n,r.n)+T(['Car','Sum of row','Membership = row sum / largest row sum'],r.n.map((c,i)=>({d:[c,f(r.sc[i],3),f(r.mu[i],3)]})))+'<p>The car with the highest total preference gets membership 1; the others are scaled to it, giving the ordering A, C, B, D (a fuzzy set “preferred car”).</p>';
+ctl('ro',[['A>B',0,1,.7,.05],['A>C',0,1,.4,.05],['A>D',0,1,.8,.05],['B>C',0,1,.6,.05],['B>D',0,1,.65,.05],['C>D',0,1,.55,.05]],v=>{const P=[[0,v['A>B'],v['A>C'],v['A>D']],[0,0,v['B>C'],v['B>D']],[0,0,0,v['C>D']],[0,0,0,0]];for(let i=0;i<4;i++)for(let j=0;j<i;j++)P[i][j]=1-P[j][i];const q=calc(P);return T(['Car','Row sum','Membership'],q.n.map((c,i)=>({d:[c,f(q.sc[i],3),`<div class="bar"><i style="width:${q.mu[i]*100}%"></i></div>${f(q.mu[i],3)}`]})))});
+const q=calc([[0,.7,.4],[.3,0,.6],[.6,.4,0]].map(r=>[...r,0]).concat([[0,0,0,0]])),m3=[0,1,2].map(i=>q.sc[i]);const mm=Math.max(...m3);$('q11').innerHTML=T(['Item','Row sum','Membership'],['A','B','C'].map((c,i)=>({d:[c,f(m3[i],3),f(m3[i]/mm,3)]})))+'<p>Preference matrix: A over B 0.7, A over C 0.4, B over C 0.6 (and the reverses 0.3, 0.6, 0.4). Row sums: A = 1.1, B = 0.9, C = 1.0, so memberships A = 1, B = 0.82, C = 0.91: the ranking is A, C, B.</p>'})();
+// section 6
+(()=>{const U=[0,20,40,60,80,100],S1=[0,.5,.65,.85,1,1],S2=[0,.45,.6,.8,.95,1],c=x=>x.map(v=>1-v),cut=(m,l)=>'{'+U.filter((_,i)=>m[i]>=l-1e-9).join(', ')+'}',U_=mx(S1,S2,mxx),I_=mx(S1,S2,mn);
+$('l1').innerHTML=T(['Set','Membership over 0, 20, 40, 60, 80, 100','λ = 0.5 cut'],[['S₁ ∪ S₂',U_,cut(U_,.5)],['S₁ ∩ S₂',I_,cut(I_,.5)],['S̄₁',c(S1),cut(c(S1),.5)],['S̄₂',c(S2),cut(c(S2),.5)],['complement of S₁ ∪ S₂',c(U_),cut(c(U_),.5)],['complement of S₁ ∩ S₂',c(I_),cut(c(I_),.5)]].map(([n,m,k])=>({d:[n,fv(m),k]})))+`<p>Check: the cut of the union equals the union of the cuts (${cut(S1,.5)} ∪ ${cut(S2,.5)}). The cut of the complement of S₁ is ${cut(c(S1),.5)}, which is not the complement of ${cut(S1,.5)} within {0, …, 100}: the cut of a complement is not the complement of a cut.</p>`;
+const R=[[0,.2,.4],[.3,.7,.1],[.8,.9,1]],cr=(l,s)=>R.map(r=>r.map(v=>(s?v>l:v>=l-1e-9)?1:0));
+$('l2').innerHTML=`<div class="grid">${[[.1,0,'λ = 0.1'],[0,1,'λ = 0⁺'],[.3,0,'λ = 0.3'],[.9,0,'λ = 0.9']].map(([l,s,n])=>`<div><b>${n}</b>${mat(cr(l,s),['x₁','x₂','x₃'],['y₁','y₂','y₃'])}</div>`).join('')}</div><p>Raising λ removes weaker links: ${cr(.3).flat().reduce((a,b)=>a+b)} of the 9 entries are 1 at λ = 0.3 and ${cr(.9).flat().reduce((a,b)=>a+b)} at λ = 0.9; every 1 at λ = 0.9 is also a 1 at λ = 0.3 (nested cuts).</p>`;
+const Rq=[[.2,.6,.9],[.5,.1,.7]];$('q10').innerHTML=`<div class="grid">${[.4,.8].map(l=>`<div><b>λ = ${l}</b>${mat(Rq.map(r=>r.map(v=>v>=l?1:0)),['x₁','x₂'],['y₁','y₂','y₃'])}</div>`).join('')}</div>`;
+const X=[1,2,3,4,5,6,7,8],A=[.1,.3,.5,.6,.9,1,.7,.2];ctl('lc',[['λ',0,1,.5,.05]],v=>{const sel=X.filter((_,i)=>A[i]>=v['λ']-1e-9);return T(['x',...X],[{d:['μ_A',...A]},{d:['in A_λ?',...A.map(a=>a>=v['λ']-1e-9?'<b>1</b>':'0')]}])+`<p>A<sub>λ</sub> = {${sel.join(', ')}} (crisp). Relation R from Example 14 at this λ:</p>`+mat(cr(v['λ']),['x₁','x₂','x₃'],['y₁','y₂','y₃'])})})();
+// section 7
+const dfz=(xs,m)=>{const mxv=Math.max(...m),idx=xs.filter((_,i)=>m[i]>=mxv-1e-9),S=m.reduce((a,b)=>a+b,0);return{fom:idx[0],lom:idx[idx.length-1],mom:idx.reduce((a,b)=>a+b,0)/idx.length,cen:xs.reduce((a,x,i)=>a+x*m[i],0)/S}};
+(()=>{const xs=[2,3,4,5,6,7,8,9],m=[.2,.5,.7,1,.8,1,.6,.4],d=dfz(xs,m);$('d1').innerHTML=T(['x',...xs],[{d:['μ(x)',...m]}])+`<ul><li>Maximum = 1 at x = 5 and x = 7.</li><li>FOM (smallest) = <b>${d.fom}</b>; LOM (largest) = <b>${d.lom}</b>; MOM = (5 + 7)/2 = <b>${d.mom}</b>.</li><li>Note that μ(6) = 0.8 is not a maximum, so MOM = 6 is a value that is not itself a maximiser; that is a known weakness of the mean-of-maxima method.</li></ul>`})();
+const AGG=(h,mode)=>{const xs=Array.from({length:2001},(_,i)=>50+i*.025),C=[60,70,80,90],sets=C.map((c,i)=>xs.map(x=>mode=='scale'?h[i]*tri(c-10,c,c+10)(x):mn(h[i],tri(c-10,c,c+10)(x)))),agg=xs.map((_,k)=>Math.max(...sets.map(s=>s[k]))),dx=.025,areas=sets.map(s=>s.reduce((a,b)=>a+b,0)*dx),S=agg.reduce((a,b)=>a+b,0),cen=xs.reduce((a,x,k)=>a+x*agg[k],0)/S,cos=areas.reduce((a,A,i)=>a+A*C[i],0)/areas.reduce((a,b)=>a+b,0),wa=h.reduce((a,v,i)=>a+v*C[i],0)/h.reduce((a,b)=>a+b,0),mm=dfz(xs,agg);return{xs,agg,cen,cos,wa,...mm,areas,C}};
+(()=>{const a=AGG([.6,.4,.2,.2],'scale');$('d2').innerHTML=T(['Method','x*','How'],[['FOM',f(a.fom,2),'leftmost maximum (the tallest peak is at 60)'],['LOM',f(a.lom,2),'rightmost maximum'],['MOM',f(a.mom,2),'mean of maxima'],['Weighted average',f(a.wa,2),'(0.6·60 + 0.4·70 + 0.2·80 + 0.2·90)/1.4 = 98/1.4'],['Centre of sums',f(a.cos,2),'areas '+a.areas.map(x=>f(x,1)).join(', ')+' with peaks 60, 70, 80, 90'],['Centroid',f(a.cen,2),'centre of gravity of the aggregated (max) shape']].map(r=>({d:r})))+`<p>COS counts overlapping areas twice, the centroid once, which is why they differ (${f(a.cos,2)} vs ${f(a.cen,2)}).</p>`;
+const x=[60,70,80,90,100],m=[.6,.4,.3,.2,0];$('d3').innerHTML=T(['xᵢ','μ(xᵢ)','xᵢ·μ(xᵢ)'],[...x.map((v,i)=>({d:[v,m[i],f(v*m[i])]})),{d:['Σ',f(m.reduce((a,b)=>a+b),2),f(x.reduce((s,v,i)=>s+v*m[i],0),2)]}])+`<p class="res">x* = 106 / 1.5 = ${f(106/1.5,2)}</p><p>This is the sampled (discrete) centroid, or the weighted average taken over the sample points. The figure in Example 16 uses heights (0.6, 0.4, 0.2, 0.2), not (0.6, 0.4, 0.3, 0.2), so the answer there is 70.00, not 70.67.</p>`;
+const q=dfz([10,20,30,40,50,60],[0,.4,.8,.8,.5,.2]);$('q9').innerHTML=chips({FOM:q.fom,LOM:q.lom,MOM:q.mom,'sampled centroid':q.cen})+'<p>Maximum 0.8 at x = 30 and 40: FOM 30, LOM 40, MOM 35. Centroid = (0·10 + 0.4·20 + 0.8·30 + 0.8·40 + 0.5·50 + 0.2·60)/(0 + 0.4 + 0.8 + 0.8 + 0.5 + 0.2) = 101/2.7 = 37.41.</p>'})();
+{const run=ctl('dz',[['h60',0,1,.6,.05],['h70',0,1,.4,.05],['h80',0,1,.2,.05],['h90',0,1,.2,.05]],v=>{const h=[v.h60,v.h70,v.h80,v.h90];if(h.every(q=>q==0))return '<p class="note">Give at least one set a non-zero strength.</p>';const a=AGG(h,$('dm').value),W=520,H=230,X=x=>30+(x-50)/50*(W-40),Y=y=>H-30-y*(H-50);let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="30" x2="${W-10}" y1="${H-30}" y2="${H-30}"/><path d="M${X(50)} ${Y(0)}${a.xs.filter((_,i)=>i%10==0).map((x,i)=>'L'+X(x).toFixed(1)+' '+Y(a.agg[i*10]).toFixed(1)).join('')}" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/>`;const mk=[['FOM',a.fom,'#be123c'],['LOM',a.lom,'#7c3aed'],['MOM',a.mom,'#0284c7'],['WA',a.wa,'#15803d'],['COS',a.cos,'#b45309'],['Centroid',a.cen,'#0f766e']];mk.forEach(([n,x,c],i)=>s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(1)}" y2="${H-30}" stroke="${c}" stroke-width="2" stroke-dasharray="${i%2?'5 3':'0'}"/>`);[50,60,70,80,90,100].forEach(x=>s+=`<text x="${X(x)}" y="${H-14}" class="tt">${x}</text>`);
+return s+'</svg>'+'<p>'+mk.map(([n,x,c])=>`<span class="chip"><b style="color:${c}">■</b> ${n} = <b>${f(x,2)}</b></span>`).join('')+'</p>'});$('dm').onchange=run}
+// section 8
+const dirt={Low:x=>mxx(0,(50-x)/50),Medium:tri(0,50,100),High:x=>mxx(0,(x-50)/50)},tm={Short:tri(0,15,30),Normal:tri(20,40,60),Long:tri(50,70,90)};
+const wash=d=>{const mu=[dirt.Low(d),dirt.Medium(d),dirt.High(d)],nm=['Short','Normal','Long'],xs=Array.from({length:901},(_,i)=>i/10),agg=xs.map(x=>Math.max(...nm.map((n,i)=>mn(mu[i],tm[n](x))))),S=agg.reduce((a,b)=>a+b,0),cen=S?xs.reduce((a,x,i)=>a+x*agg[i],0)/S:0,pk=[15,40,70],wa=mu.reduce((a,v,i)=>a+v*pk[i],0)/mu.reduce((a,b)=>a+b,0);return{mu,xs,agg,cen,wa}};
+(()=>{const w=wash(65),n=['Low','Medium','High'];$('w1').innerHTML=`<ul><li><b>1. Fuzzify</b> dirt = 65%: Low = ${f(w.mu[0])}, Medium = (100 − 65)/50 = <b>${f(w.mu[1])}</b>, High = (65 − 50)/50 = <b>${f(w.mu[2])}</b>.</li><li><b>2–3. Rules:</b> Low → Short fires at ${f(w.mu[0])}; Medium → Normal fires at <b>${f(w.mu[1])}</b>; High → Long fires at <b>${f(w.mu[2])}</b>.</li><li><b>4. Aggregation:</b> clip Normal at 0.7 and Long at 0.3, then take the maximum.</li><li><b>5. Defuzzification:</b> centroid of the aggregated shape = <b>${f(w.cen,1)} minutes</b>; the weighted average of the peaks (Short 15, Normal 40, Long 70) gives (0.7·40 + 0.3·70)/1 = <b>${f(w.wa,1)} minutes</b>.</li><li><b>6. Action:</b> the machine runs for about ${f(w.cen,0)} minutes. (The illustrative “48 minutes” depends on the chosen output sets; with these sets the answer is ${f(w.cen,1)}.)</li></ul>`;
+ctl('wm',[['dirt %',0,100,65,1]],v=>{const w=wash(v['dirt %']),W=420,H=170,X=x=>25+x/90*(W-35),Y=y=>H-25-y*(H-45);let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="25" x2="${W-5}" y1="${H-25}" y2="${H-25}"/>`;['Short','Normal','Long'].forEach((n,i)=>s+=`<path d="${Array.from({length:91},(_,x)=>(x?'L':'M')+X(x).toFixed(1)+' '+Y(tm[n](x)).toFixed(1)).join('')}" fill="none" stroke="var(--bd)" stroke-width="1.5"/>`);s+=`<path d="M${X(0)} ${Y(0)}${w.xs.filter((_,i)=>i%10==0).map((x,i)=>'L'+X(x).toFixed(1)+' '+Y(w.agg[i*10]).toFixed(1)).join('')}" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/><line x1="${X(w.cen)}" x2="${X(w.cen)}" y1="${Y(1)}" y2="${H-25}" stroke="var(--wa)" stroke-width="2"/>`;return s+'</svg>'+chips({Low:w.mu[0],Medium:w.mu[1],High:w.mu[2],'centroid (min)':w.cen,'weighted average (min)':w.wa})})})();
+const fan=(T_,H_)=>{const t={cold:tri(0,0,20)(T_),warm:tri(10,22,34)(T_),hot:tri(24,40,40)(T_)},h={low:tri(0,0,60)(H_),high:tri(40,100,100)(H_)},r=[['cold → slow',t.cold,'slow'],['warm AND low → medium',mn(t.warm,h.low),'medium'],['warm AND high → fast',mn(t.warm,h.high),'fast'],['hot → fast',t.hot,'fast']],O={slow:tri(0,0,50),medium:tri(20,50,80),fast:tri(50,100,100)},xs=Array.from({length:1001},(_,i)=>i/10),agg=xs.map(x=>Math.max(...r.map(q=>mn(q[1],O[q[2]](x))))),S=agg.reduce((a,b)=>a+b,0),cen=S?xs.reduce((a,x,i)=>a+x*agg[i],0)/S:0,z={slow:20,medium:50,fast:80},sw=r.reduce((a,q)=>a+q[1],0),sug=sw?r.reduce((a,q)=>a+q[1]*z[q[2]],0)/sw:0;return{t,h,r,xs,agg,cen,sug}};
+(()=>{const F=fan(22,50);$('f1').innerHTML=`<ul><li><b>Fuzzify temperature 22 °C:</b> cold ${f(F.t.cold)}, warm ${f(F.t.warm)}, hot ${f(F.t.hot)}. <b>Humidity 50%:</b> low = (60 − 50)/60 = ${f(F.h.low)}, high = (50 − 40)/60 = ${f(F.h.high)}.</li></ul>`+T(['Rule','Strength (AND = min)','Output set'],F.r.map(q=>({d:[q[0],f(q[1]),q[2]]})))+`<ul><li><b>Aggregate:</b> medium clipped at ${f(F.r[1][1])} and fast clipped at ${f(F.r[2][1])} (the “hot” rule adds 0), combined by max.</li><li><b>Defuzzify (centroid):</b> fan speed = <b>${f(F.cen,1)}%</b>.</li><li><b>Sugeno comparison</b> (rule outputs slow = 20, medium = 50, fast = 80): (${f(F.r[1][1])}·50 + ${f(F.r[2][1])}·80)/(${f(F.r[1][1]+F.r[2][1])}) = <b>${f(F.sug,1)}%</b>, with no integration needed.</li></ul>`;
+ctl('fn',[['temp °C',0,40,26,1],['humidity %',0,100,60,1]],v=>{const F=fan(v['temp °C'],v['humidity %']),W=420,H=170,X=x=>25+x/100*(W-35),Y=y=>H-25-y*(H-45);let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="25" x2="${W-5}" y1="${H-25}" y2="${H-25}"/><path d="M${X(0)} ${Y(0)}${F.xs.filter((_,i)=>i%10==0).map((x,i)=>'L'+X(x).toFixed(1)+' '+Y(F.agg[i*10]).toFixed(1)).join('')}" fill="var(--hl)" stroke="var(--ac)" stroke-width="2"/><line x1="${X(F.cen)}" x2="${X(F.cen)}" y1="${Y(1)}" y2="${H-25}" stroke="var(--wa)" stroke-width="2"/></svg>`;return s+T(['Rule','Strength'],F.r.map(q=>({d:[q[0],f(q[1],3)]})))+chips({'Mamdani centroid (%)':F.cen,'Sugeno (%)':F.sug})})})();
+// application problems
+(()=>{const w=wash(65),A=[.2,.6,1,.4],B=[.5,.3,.8,.9];$('q8').innerHTML=T(['Temperature','Cool','Comfortable','Warm'],[20,25,28].map(t=>({d:[t+' °C',f(tri(15,15,22)(t)),f(tri(18,24,30)(t)),f(t<=26?0:t>=34?1:(t-26)/8)]})))+'<p>20 °C is mostly cool and mostly comfortable; 25 °C is almost fully comfortable; 28 °C is comfortable (0.33) and a little warm (0.25).</p>';
+const q=(x)=>{const sh=tri(0,0,20)(x),lg=tri(10,30,30)(x);return{sh,lg,g:(sh*15+lg*45)/(sh+lg)}},r=q(14);$('q12').innerHTML=`<ul><li>Short = (20 − 14)/20 = ${f(r.sh)}; long = (14 − 10)/20 = ${f(r.lg)}.</li><li>Green time = (${f(r.sh)}·15 + ${f(r.lg)}·45)/(${f(r.sh+r.lg)}) = <b>${f(r.g,1)} s</b>.</li></ul>`})();
+</script></body></html>
