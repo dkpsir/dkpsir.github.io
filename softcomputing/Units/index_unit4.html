@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soft Computing – Unit IV | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:230px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:4px 6px;text-align:center;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff}tr:nth-child(even) td{background:var(--zb)}tr.bad td{background:var(--bad)}
+.ap td:first-child,.ap td:nth-child(n+2){text-align:left}.ap td:first-child{font-weight:600;color:var(--ac)}
+#pa table,#po table,#px table{font-size:clamp(9px,1.25vw,12.5px)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pl{margin:0}.pl svg{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.ax{stroke:var(--mut);stroke-width:1}.c1{fill:none;stroke:var(--ac);stroke-width:2.4}.c2{fill:none;stroke:var(--wa);stroke-width:1.8;stroke-dasharray:4 3}
+.tt{font:11px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}.pt1{fill:var(--ac)}.pt0{fill:var(--card);stroke:var(--ac);stroke-width:2}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif}.ctl button,.ctl select,.ctl input{font:inherit;padding:5px 12px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--ink)}.ctl button{background:var(--ac);color:var(--card);border-color:var(--ac);cursor:pointer}.ctl input{width:70px}
+.ring{fill:none;stroke:var(--wa);stroke-width:3}#pv svg{max-width:340px;display:block;margin:8px auto;background:var(--card);border:1px solid var(--bd);border-radius:6px}
+.bar{height:10px;min-width:60px;background:var(--hl);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.c3{fill:none;stroke:var(--ac2);stroke-width:2.4}.ln{fill:none;stroke-width:2.2}.lc svg,.cv svg,.cv canvas{width:100%;max-width:520px;background:var(--card);border:1px solid var(--bd);border-radius:6px;display:block;margin:6px auto}
+.stg{display:none}.stg.on{display:block}.chip{display:inline-block;min-width:54px;padding:4px 8px;margin:2px;border:1px solid var(--bd);border-radius:6px;background:var(--card);font:14px system-ui}.chip.off{opacity:.35;text-decoration:line-through}
+td[colspan]{text-align:center}input[type=range]{vertical-align:middle;width:150px}
+</style><style>textarea{font:14px monospace}.ctl label{font-size:13px}</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Soft Computing Unit IV sections"><b>Soft Computing · Unit IV</b><a href="#s1">1 Linguistic variables</a><a href="#s2">2 Fuzzy propositions</a><a href="#s3">3 Representing propositions</a><a href="#s4">4 Fuzzy rules</a><a href="#s5">5 Fuzzy inference systems</a><a href="#s6">6 Neuro-fuzzy systems</a><a href="#s7">7 Application problems</a><a href="#s8">8 Sample questions</a><a href="#s9">9 Quick revision</a></nav><main>
+<h1>Soft Computing – Unit IV: Fuzzy Rule-Based Systems</h1>
+<ul><li>Linguistic variables and hedges, fuzzy propositions and truth tables, quantifiers and qualifiers, forming and decomposing rules, aggregation, Mamdani and Sugeno inference systems, and neuro-fuzzy hybrids.</li><li>Every number is computed by the page. Open a <b>Solution</b> block for the working; the interactive boxes let you change the values. All diagrams are drawn by the page, so this file needs no image folder.</li><li>Section 7 has application problems with full solutions; section 8 answers the sample questions.</li></ul>
+
+<h2 id="s1">1. Linguistic variables</h2>
+<ul><li>A <b>linguistic variable</b> is a variable whose values are words (not numbers) of a natural or artificial language. Temperature: {cold, warm, hot}; Speed: {slow, medium, fast}; Height: {short, average, tall}.</li><li>It is characterised by five components: (1) the <b>name</b> $X$ (“Temperature”), (2) the <b>term set</b> $T(X)$, (3) the <b>universe of discourse</b> $U$ (for example 0–40 °C) over which the numbers live, (4) the <b>syntactic rule</b> $G$ that builds valid terms, (5) the <b>semantic rule</b> $M$ that gives each term its mathematical meaning.</li></ul>
+<h3>Term set</h3>
+<ul><li>The collection of possible linguistic values; each term is modelled as a fuzzy set on $U$. It often includes <b>hedges</b> (modifiers): very, more or less, somewhat, slightly, extremely, almost, highly, quite.</li><li>Basic term set {slow, medium, fast}; with hedges {very slow, slightly fast, fairly medium, extremely fast}.</li></ul>
+<h3>Syntactic and semantic rules</h3>
+<ul><li><b>Syntactic rule (G):</b> written in words, no numbers: “IF Car Speed is Very Fast THEN Risk is High”. Based on expert knowledge or system requirements. Examples: IF Speed is Very Slow THEN Risk is Low; IF Speed is Medium THEN Risk is Medium; IF Speed is More or Less Fast THEN Risk is Medium.</li><li><b>Semantic rule (M):</b> gives each term and each hedge a membership-function operation.</li></ul>
+<div class="sc"><table><tr><th>Hedge</th><th>Operation on $\mu_A(x)$</th><th>Effect</th></tr>
+<tr><td>very A</td><td>$\mu^2$ (concentration)</td><td>smaller: more restrictive</td></tr>
+<tr><td>extremely A</td><td>$\mu^3$</td><td>much more restrictive</td></tr>
+<tr><td>more or less A, somewhat A, fairly A</td><td>$\mu^{0.5}=\sqrt\mu$ (dilation)</td><td>larger: less restrictive</td></tr>
+<tr><td>not A</td><td>$1-\mu$ (complement)</td><td>opposite meaning</td></tr>
+<tr><td>not very A</td><td>$1-\mu^2$</td><td>combination</td></tr></table></div>
+<p class="note">There are several conventions for words such as “slightly”. Here “slightly”, “more or less”, “somewhat” and “fairly” all dilate ($\sqrt\mu$), so “slightly A” is always at least as true as A.</p>
+<h3>Example 1 – the linguistic variable Temperature</h3>
+<ul><li>Name: Temperature. Universe: 0–40 °C. Term set: {cold, warm, hot} with cold = triangle (0, 0, 20), warm = triangle (10, 22, 34), hot = triangle (24, 40, 40). With hedges: very hot ($\mu_{hot}^2$), more or less warm ($\sqrt{\mu_{warm}}$).</li></ul>
+<div class="grid" id="lvp"></div>
+<details open><summary>Solution</summary><div id="lve"></div></details>
+<h3>Example 2 – hedges on speed</h3>
+<ul><li>At 100 km/h the base membership of “Fast” is 0.7: very fast $=0.7^2=0.49$, extremely fast $=0.7^3=0.343$, slightly fast $=\sqrt{0.7}\approx0.84$.</li></ul>
+<details open><summary>Solution</summary><div id="sp"></div></details>
+<h3>Interactive: hedge explorer</h3>
+<div class="box eq"><div class="ctl">Term <select id="ht"></select> Hedge <select id="hh"></select></div><div id="hx"></div><div id="hxp"></div></div>
+
+<h2 id="s2">2. Fuzzy propositions</h2>
+<ul><li>In classical logic a proposition is true (1) or false (0). A <b>fuzzy proposition</b> has a truth value anywhere in [0, 1]: “The car is fast” may be 0.7 true at 120 km/h.</li><li>Form: $P$: $X$ is $A$, where $X$ is a linguistic variable (car speed) and $A$ a fuzzy term (fast).</li></ul>
+<h3>Truth value and truth tables</h3>
+<ul><li>The truth value $tv(P)\in[0,1]$ measures the truth of “$x$ is $A$” and equals the membership degree of $x$ in $A$; it changes when propositions are combined with AND, OR, NOT, IF–THEN.</li></ul>
+<div class="sc"><table><tr><th>Connective</th><th>Definition</th></tr><tr><td>Conjunction $X\wedge Y$</td><td>$tv=\min\{tv(X),tv(Y)\}$</td></tr><tr><td>Disjunction $X\vee Y$</td><td>$tv=\max\{tv(X),tv(Y)\}$</td></tr><tr><td>Negation $\neg X$</td><td>$tv=1-tv(X)$</td></tr><tr><td>Implication $X\Rightarrow Y$</td><td>several definitions, compared below</td></tr></table></div>
+<h3>Examples of fuzzy propositions</h3>
+<ul><li>“Temperature is High”: if $\mu_{High}(30)=0.6$, the proposition is 0.6 true. “Car speed is Fast”: $\mu_{Fast}(150)=0.9$, truth 0.9.</li><li>“Room is Very Cold”: if $\mu_{Cold}(15)=0.7$, truth $=0.7^2=0.49$.</li></ul>
+<h3>Example 3 – the truth tables</h3>
+<ul><li>Rows from the classical corners (0 and 1) and two fuzzy rows $(0.3,0.7)$ and $(0.7,0.3)$. Implication shown by four common definitions.</li></ul>
+<details open><summary>Solution</summary><div id="tt1"></div><ul><li><b>Zadeh:</b> $\max\{1-a,\min(a,b)\}$. <b>Mamdani:</b> $\min(a,b)$ (used in control, not a true “if–then”: (0, 0) gives 0). <b>Kleene–Dienes:</b> $\max(1-a,b)$. <b>Łukasiewicz:</b> $\min(1,1-a+b)$.</li><li>For the corner values all except Mamdani match classical logic. The text’s table (0.3→0.7 gives 0.7; 0.7→0.3 gives 0.3) uses Zadeh’s definition, often mislabelled “Mamdani form”.</li></ul></details>
+<h3>Example 4 – implication worked</h3>
+<ul><li>$tv(X)=0.7$, $tv(Y)=0.5$: $\min(0.7,0.5)=0.5$, $1-0.7=0.3$, so $tv(X\Rightarrow Y)=\max(0.3,0.5)=0.5$ (Zadeh).</li></ul>
+<h3>Interactive: truth-value calculator</h3>
+<div class="box eq" id="tc"></div>
+
+<h2 id="s3">3. Representing fuzzy propositions</h2>
+<ul><li>To extend reasoning, fuzzy logic uses fuzzy <b>predicates</b>, predicate <b>modifiers</b>, <b>quantifiers</b> and <b>qualifiers</b>; these make fuzzy propositions differ from classical ones.</li></ul>
+<h3>1. Fuzzy predicates</h3>
+<ul><li>Predicates (descriptions of objects or situations) such as tall, short, fast, slow have no exact boundaries: they take degrees of truth in [0, 1].</li><li>“Ravi is tall” → tallness 0.7. “The car is fast” → 120 km/h has membership 0.8 in Fast. “This tea is hot” → at 60 °C hotness 0.6.</li></ul>
+<h3>2. Fuzzy-predicate modifiers (hedges)</h3>
+<ul><li>Words such as very, fairly, slightly modify a predicate by amplifying or reducing its degree: “The tea is very hot” with hotness 0.6 gives $0.6^2=0.36$; “fairly” hot gives $\sqrt{0.6}=0.77$; “not very hot” gives $1-0.36=0.64$.</li></ul>
+<h3>3. Fuzzy quantifiers</h3>
+<ul><li>Classical quantifiers (all, some, none) are crisp. Fuzzy quantifiers (many, most, several, few, often, rarely, usually) are modelled as fuzzy numbers and express approximate proportions or frequencies.</li><li><b>Absolute</b> quantifiers refer to a number (“about 10”); <b>relative</b> quantifiers refer to a proportion of a set (“most”, “few”, “many”).</li></ul>
+<h3>Example 5 – evaluating “most”</h3>
+<ul><li>Let “most” be the fuzzy set on the proportion $p$: $\mu_{most}(p)=0$ for $p\le0.5$, rising linearly to 1 at $p=0.8$; “few”: 1 at $p\le0.1$, falling to 0 at $p=0.4$; “about 10” (absolute): triangle (7, 10, 13).</li></ul>
+<details open><summary>Solution</summary><div id="qm"></div></details>
+<div class="box eq" id="qi"></div>
+<h3>4. Fuzzy qualifiers</h3>
+<ul><li>Qualifiers add degrees of certainty, probability, possibility or usuality to a proposition. Four types:</li><li><b>Truth qualification:</b> how true a proposition is (very true, not very true, somewhat true); the truth value is itself a fuzzy set; common hedges: very (squares), more or less (square root), not ($1-\mu$). “The tea is hot is very true.”</li><li><b>Probability qualification:</b> likelihood of a fuzzy proposition (likely, unlikely, very likely), with probabilities as fuzzy numbers. “It is likely that tomorrow will be hot.” Used for uncertainty handling, reliability and risk modelling.</li><li><b>Possibility qualification:</b> whether an event <i>can</i> occur at all (possible, quite possible, almost impossible), from possibility theory. Probability says how often; possibility says whether it can happen. “It is almost impossible for humans to live on Venus.”</li><li><b>Usuality qualification:</b> what usually happens (introduced by Zadeh); “usually” is roughly “probability is high but not certain”. “Usually, buses in this city are crowded.”</li></ul>
+<h3>Example 6 – possibility is not probability</h3>
+<ul><li>Number of eggs a person can eat for breakfast (possibility) vs the number they actually eat (probability).</li></ul>
+<details open><summary>Solution</summary><div id="qp"></div></details>
+<div class="sc"><table><tr><th>Category</th><th>Example</th></tr><tr><td>Fuzzy predicate</td><td>The car is fast.</td></tr><tr><td>Predicate modifier</td><td>The car is very fast.</td></tr><tr><td>Quantifier</td><td>Most cars are fast.</td></tr><tr><td>Truth qualification</td><td>“The car is fast” is very true.</td></tr><tr><td>Probability qualification</td><td>The car being fast is likely.</td></tr><tr><td>Possibility qualification</td><td>The car being fast is quite possible.</td></tr><tr><td>Usuality qualification</td><td>Usually, cars are fast on highways.</td></tr></table></div>
+
+<h2 id="s4">4. Fuzzy rules</h2>
+<ul><li>Human knowledge is represented by IF–THEN rules: IF antecedent (condition) THEN consequent (action or conclusion). They mimic human reasoning.</li></ul>
+<h3>Formation of rules: three kinds of statements</h3>
+<ul><li><b>Assignment statements:</b> set a variable to a value, <i>variable = value</i>. Washing machine: cloth dirtiness = high; load size = medium; wash time = long. Air conditioner: room temperature = hot; fan speed = medium; AC mode = cooling.</li><li><b>Conditional statements:</b> IF antecedent THEN consequent, to infer or decide. Washing machine: IF dirtiness is high THEN wash time is long; IF load is small THEN water level is low; IF fabric is delicate THEN spin speed is low. Air conditioner: IF temperature is very hot THEN fan speed is high; IF room occupancy is low THEN cooling is low; IF outside humidity is high THEN switch on dehumidifier.</li><li><b>Unconditional statements:</b> always true, <i>THEN consequent</i>; default or guaranteed actions. Always drain water after wash; always stop the motor when the lid is open; always switch off the AC when power fails.</li></ul>
+<h3>Canonical form of fuzzy rules</h3>
+<ul><li>A rule-based system is written as Rule $i$: IF condition $C_i$ THEN restriction $R_i$, for $i=1\dots n$; the basis of Mamdani and Sugeno systems.</li></ul>
+<div class="sc"><table><tr><th>Rule</th><th>Condition $C_i$ (inputs: dirtiness, weight)</th><th>Restriction $R_i$ (wash time)</th></tr><tr><td>1</td><td>Dirtiness is Low AND Weight is Light</td><td>Short</td></tr><tr><td>2</td><td>Dirtiness is High AND Weight is Light</td><td>Normal</td></tr><tr><td>3</td><td>Dirtiness is Medium AND Weight is Medium</td><td>Normal</td></tr><tr><td>4</td><td>Dirtiness is High AND Weight is Heavy</td><td>Long</td></tr><tr><td>5</td><td>Dirtiness is Low AND Weight is Heavy</td><td>Normal</td></tr></table></div>
+<h3>Decomposition of rules (compound rules)</h3>
+<ul><li>A compound rule is a collection of simple rules; any compound rule can be reduced to simple canonical forms.</li><li><b>Multiple conjunctive antecedents:</b> IF $x$ is $A_1$ AND $A_2$ AND … AND $A_n$ THEN $y$ is $B$ reduces to IF $x$ is $A_m$ THEN $y$ is $B$ with $A_m=A_1\cap\dots\cap A_n$ and $\mu_{A_m}(x)=\min[\mu_{A_1}(x),\dots,\mu_{A_n}(x)]$.</li><li><b>Multiple disjunctive antecedents:</b> with OR, $A_m=A_1\cup\dots\cup A_n$ and $\mu_{A_m}(x)=\max[\mu_{A_1}(x),\dots,\mu_{A_n}(x)]$: the largest degree decides the firing strength.</li><li><b>IF $A_1$ THEN ($B_1$ ELSE $B_2$)</b> becomes two rules: IF $A_1$ THEN $B_1$; IF NOT $A_1$ THEN $B_2$ (strengths $\mu_{A_1}$ and $1-\mu_{A_1}$).</li><li><b>IF $A_1$ THEN $B$ UNLESS $A_2$</b> becomes IF $A_1$ AND NOT $A_2$ THEN $B$ (strength $\min[\mu_{A_1},1-\mu_{A_2}]$): $A_2$ is the exception condition.</li><li><b>Nested IF–THEN:</b> IF $A_1$ THEN (IF $A_2$ THEN $B$) is equivalent to IF $A_1$ AND $A_2$ THEN $B$ (both conditions must hold).</li></ul>
+<h3>Example 7 – washing machine decomposition</h3>
+<ul><li>Conjunctive: dirtiness High 0.7 and weight Heavy 0.9 → Long. Disjunctive: dirtiness High 0.6 OR weight Heavy 0.8 → Long.</li></ul>
+<details open><summary>Solution</summary><div id="dc1"></div></details>
+<h3>Interactive: rule decomposer</h3>
+<div class="box eq" id="rd"></div>
+<h3>Aggregation of fuzzy rules</h3>
+<ul><li>A rule base has several rules; aggregation obtains the overall consequent from the individual consequents. <b>Conjunctive system of rules:</b> the rules must be satisfied jointly, output = fuzzy intersection $y=y_1\cap\dots\cap y_n$, $\mu_y=\min[\mu_{y_1},\dots,\mu_{y_n}]$. <b>Disjunctive system of rules:</b> at least one rule must be satisfied, output = fuzzy union, $\mu_y=\max[\mu_{y_1},\dots,\mu_{y_n}]$. (Mamdani systems use the disjunctive form.)</li></ul>
+<h3>Example 8 – air conditioner aggregation</h3>
+<ul><li>Rule 1: IF temperature is Hot THEN cooling is Strong; Rule 2: IF number of people is High THEN cooling is Strong. Degrees 0.6 and 0.8. “Strong cooling” is a triangle (50, 100, 100) % of cooling power.</li><li>The degrees are <b>clipping levels</b> of the output set, not cooling percentages: the crisp cooling comes from defuzzification.</li></ul>
+<details open><summary>Solution</summary><div id="ag"></div><div class="grid" id="agp"></div></details>
+
+<h2 id="s5">5. Fuzzy inference systems (FIS)</h2>
+<ul><li>Fuzzy rule-based systems, fuzzy models and fuzzy expert systems are generally called fuzzy inference systems. Its main job is <b>decision making</b>, using IF–THEN rules with the connectors AND and OR.</li><li>The input may be fuzzy or crisp. A <b>Mamdani</b> system outputs a fuzzy set; a <b>Sugeno</b> system outputs a crisp number. As a controller it needs crisp output, so a defuzzification unit is added.</li></ul>
+<h3>Construction and working principle</h3>
+<ul><li>Five functional blocks: (1) a <b>rule base</b> of fuzzy IF–THEN rules, (2) a <b>database</b> defining the membership functions, (3) a <b>decision-making unit</b> that operates on the rules, (4) a <b>fuzzification interface</b> (crisp → fuzzy), (5) a <b>defuzzification interface</b> (fuzzy → crisp). Rule base and database together form the knowledge base.</li></ul>
+<svg viewBox="0 0 560 230" style="max-width:600px;width:100%;display:block;margin:6px auto" role="img" aria-label="Fuzzy inference system block diagram"><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><rect x="150" y="10" width="110" height="38" rx="4"/><rect x="290" y="10" width="110" height="38" rx="4"/><rect x="30" y="95" width="120" height="60" rx="4"/><rect x="210" y="105" width="140" height="50" rx="4"/><rect x="410" y="95" width="120" height="60" rx="4"/></g><g stroke="var(--ink)" stroke-width="1.6" fill="none"><path d="M5 125H30M530 125H555"/><path d="M150 125V180H280V155M280 180H470V155"/><path d="M205 48V70H90V95M345 48V70H470V95"/><path d="M150 125H210M350 125H410"/></g><g class="tt" style="font-size:11px"><text x="205" y="33">Database</text><text x="345" y="33">Rule base</text><text x="90" y="120">Fuzzification</text><text x="90" y="135">interface</text><text x="280" y="134">Decision-making</text><text x="280" y="148" style="display:none"></text><text x="470" y="120">Defuzzification</text><text x="470" y="135">interface</text><text x="18" y="115">crisp in</text><text x="545" y="115" style="text-anchor:end">out</text><text x="180" y="118">fuzzy</text><text x="380" y="118">fuzzy</text><text x="280" y="196">(Mamdani: fuzzy output → defuzzify; Sugeno: weighted average)</text></g></svg>
+<h3>Choices inside the decision-making unit</h3>
+<div class="sc"><table><tr><th>Step</th><th>Common choices</th></tr><tr><td>AND (rule strength)</td><td>min (usual) or product</td></tr><tr><td>OR</td><td>max or probabilistic sum $a+b-ab$</td></tr><tr><td>Implication (apply strength to output set)</td><td>clip (min) or scale (product)</td></tr><tr><td>Aggregation of rules</td><td>max (union) or sum</td></tr><tr><td>Defuzzification</td><td>centroid, centre of sums, mean of maxima, weighted average (Unit III)</td></tr></table></div>
+<h3>Mamdani FIS (1975)</h3>
+<ul><li>Proposed by Mamdani to control a steam engine and boiler combination from a set of fuzzy rules obtained from people working on the system. The output membership functions are fuzzy sets, so defuzzification is needed at the output.</li><li><b>Steps:</b> (1) determine the fuzzy rules; (2) fuzzify the inputs with the input membership functions; (3) combine the fuzzified inputs by the rules to get a rule strength; (4) combine the strength with the output membership function (clip it at the strength) to get the consequent; (5) combine all consequents into one output distribution; (6) defuzzify (commonly centre of mass or mean of maximum).</li><li>Two-input, two-rule picture: the minimum operation combines the two fuzzified inputs (“and”) into the rule strength, the output set is clipped at it, and the maximum combines the outputs of the two rules (“or”).</li></ul>
+<h3>Example 9 – a two-input, two-rule Mamdani system</h3>
+<ul><li>Rule 1: IF $x$ is $A_1$ AND $y$ is $B_1$ THEN $z$ is $C_1$. Rule 2: IF $x$ is $A_2$ AND $y$ is $B_2$ THEN $z$ is $C_2$. Triangles on [0, 10]: $A_1=(0,2,6)$, $A_2=(4,8,10)$, $B_1=(0,3,7)$, $B_2=(5,8,10)$, $C_1=(0,3,6)$, $C_2=(4,7,10)$. Inputs $x=4.5$, $y=5.5$.</li></ul>
+<details open><summary>Solution</summary><div id="m1"></div></details>
+<div class="box eq" id="ms"></div><div class="grid" id="msp"></div>
+<h3>Example 10 – the washing machine, with two inputs and five rules</h3>
+<ul><li>Inputs (0–100): dirtiness Low = (0, 0, 50), Medium = (0, 50, 100), High = (50, 100, 100); weight Light, Medium, Heavy with the same shapes. Output wash time (0–60 min): Short = (0, 10, 25), Normal = (15, 30, 45), Long = (35, 60, 60). Rules as in the canonical-form table. Input: dirtiness 70, weight 80.</li></ul>
+<details open><summary>Solution</summary><div id="w1"></div></details>
+<div class="box eq" id="wm"></div><div class="grid" id="wmp"></div>
+<h3>Takagi–Sugeno (TS) fuzzy model</h3>
+<ul><li>Proposed by Takagi, Sugeno and Kang (1985). Rule: IF $x$ is $A$ AND $y$ is $B$ THEN $z=f(x,y)$, with $A$, $B$ fuzzy sets in the antecedent and $f$ a crisp function (usually a polynomial) in the consequent.</li><li><b>First-order</b> model: $f$ is first order ($z=ax+by+c$). <b>Zero-order</b>: $f$ is a constant. A zero-order Sugeno model is functionally equivalent to a radial basis function network under minor constraints.</li><li>Fuzzifying the inputs and applying the fuzzy operator are exactly as in Mamdani; the difference is that the output is a constant or linear function. The final output is the strength-weighted average $z=\dfrac{\sum_iw_iz_i}{\sum_iw_i}$, so <b>no defuzzification step</b> is needed.</li></ul>
+<svg viewBox="0 0 520 200" style="max-width:560px;width:100%;display:block;margin:6px auto" role="img" aria-label="Sugeno model: two input membership functions, AND gives rule strength w, and the linear output z"><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><rect x="10" y="20" width="60" height="34" rx="4"/><rect x="10" y="110" width="60" height="34" rx="4"/><rect x="130" y="15" width="110" height="44" rx="4"/><rect x="130" y="105" width="110" height="44" rx="4"/><rect x="290" y="62" width="60" height="44" rx="4"/><rect x="380" y="150" width="130" height="40" rx="4"/></g><g stroke="var(--ink)" stroke-width="1.6" fill="none"><path d="M70 37H130M70 127H130M240 37H265V75H290M240 127H265V95H290M350 84H470V150M40 54V170H380"/></g><g class="tt" style="font-size:11px"><text x="40" y="42">x</text><text x="40" y="132">y</text><text x="185" y="42">μ_A(x)</text><text x="185" y="132">μ_B(y)</text><text x="320" y="88">AND</text><text x="410" y="78">rule strength w</text><text x="445" y="175">z = ax + by + c</text><text x="445" y="120" style="display:none"></text></g></svg>
+<h3>Example 11 – Sugeno, zero and first order, on the same input</h3>
+<ul><li>Same sets and input as Example 9. First-order rules: $z_1=0.5x+0.2y+1$, $z_2=0.2x+0.6y+3$. Zero-order constants: $z_1=3$, $z_2=7$.</li></ul>
+<details open><summary>Solution</summary><div id="s1"></div></details>
+<div class="box eq"><div class="ctl">Order <select id="so"><option value="1">first order</option><option value="0">zero order</option></select></div><div id="ss"></div></div>
+<h3>Mamdani vs Sugeno</h3>
+<div class="sc"><table><tr><th>Aspect</th><th>Mamdani method</th><th>Sugeno method</th></tr><tr><td>Output type</td><td>Fuzzy set (membership functions)</td><td>Crisp function (linear or constant)</td></tr><tr><td>Defuzzification</td><td>Required (e.g. centroid)</td><td>Not needed (already crisp)</td></tr><tr><td>Rule consequent</td><td>Linguistic terms (output is high/medium/low)</td><td>Mathematical functions ($z=ax+by+c$)</td></tr><tr><td>Complexity</td><td>More intuitive, computationally heavier</td><td>Less intuitive, computationally efficient</td></tr><tr><td>Applications</td><td>Control where interpretability matters (washing machines, traffic lights)</td><td>Real-time systems, optimisation, adaptive control, ANFIS</td></tr></table></div>
+<p class="note">Both are universal approximators; the choice is about interpretability (Mamdani) versus efficiency and tunability (Sugeno).</p>
+
+<h2 id="s6">6. Neuro-fuzzy hybrid systems</h2>
+<ul><li>A neuro-fuzzy system combines the <b>learning</b> ability of neural networks with the <b>reasoning</b> ability of fuzzy logic: the network automatically tunes membership functions and rules, while the fuzzy part keeps decisions interpretable. Used in control, prediction and pattern recognition.</li></ul>
+<svg viewBox="0 0 560 230" style="max-width:600px;width:100%;display:block;margin:6px auto" role="img" aria-label="Neuro-fuzzy system block diagram with learning loop"><g fill="var(--hl)" stroke="var(--ac)" stroke-width="2"><rect x="20" y="95" width="120" height="50" rx="8"/><rect x="210" y="95" width="140" height="50" rx="8"/><rect x="420" y="95" width="120" height="50" rx="8"/><rect x="210" y="10" width="140" height="44" rx="8"/></g><g stroke="var(--ink)" stroke-width="1.6" fill="none"><path d="M80 60V95M140 120H210M350 120H420M280 54V95M480 95V60M280 145V190H80V145"/></g><g class="tt" style="font-size:11px"><text x="80" y="124">Fuzzification</text><text x="280" y="116">Neural network</text><text x="280" y="131">(inference + learning)</text><text x="480" y="124">Defuzzification</text><text x="280" y="36">Fuzzy rule base</text><text x="80" y="52">crisp input</text><text x="480" y="52">crisp output</text><text x="280" y="206">learning / tuning loop: error → adjust MFs, rule weights, consequents</text></g></svg>
+<h3>Working, step by step</h3>
+<ul><li><b>Crisp input:</b> sensor values (load weight, dirtiness, temperature), often normalised. <b>Fuzzification:</b> membership degrees for terms such as Small, Medium, Large.</li><li><b>Fuzzy rule base:</b> IF–THEN rules linking fuzzy conditions to consequents (fuzzy sets or functions).</li><li><b>Neural network:</b> implements the inference (layers for membership functions, rule firing, normalisation, consequents) and adapts the parameters from data.</li><li><b>Rule evaluation and aggregation:</b> AND by min or product; aggregation by max or sum; Sugeno consequents are crisp functions that are then averaged. <b>Defuzzification:</b> Mamdani needs centroid (or similar); Sugeno’s weighted average is already crisp.</li><li><b>Crisp output</b> drives the actuator (timer, motor speed, valve). <b>Learning loop</b> (offline or online): the network adjusts membership shapes, rule weights and consequent parameters to cut the error, using backpropagation, least squares or a hybrid of both.</li></ul>
+<h3>ANFIS: the five layers (first-order Sugeno)</h3>
+<div class="sc"><table><tr><th>Layer</th><th>Computes</th><th>Learned parameters</th></tr><tr><td>1 – membership</td><td>$\mu_{A_i}(x)$, $\mu_{B_i}(y)$ (e.g. Gaussian)</td><td>centres and widths (premise)</td></tr><tr><td>2 – firing strength</td><td>$w_i=\mu_{A_i}(x)\,\mu_{B_i}(y)$ (product or min)</td><td>none</td></tr><tr><td>3 – normalise</td><td>$\bar w_i=w_i/\sum_jw_j$</td><td>none</td></tr><tr><td>4 – consequent</td><td>$\bar w_i(p_ix+q_iy+r_i)$</td><td>$p_i,q_i,r_i$ (consequent)</td></tr><tr><td>5 – output</td><td>$z=\sum_i\bar w_i(p_ix+q_iy+r_i)$</td><td>none</td></tr></table></div>
+<ul><li><b>Hybrid learning:</b> a forward pass fixes the premise and solves the consequent parameters by least squares; a backward pass adjusts the premise parameters by gradient descent on the error.</li></ul>
+<h3>Traffic signal control with a neuro-fuzzy system</h3>
+<ul><li><b>Crisp inputs</b> from sensors or cameras: vehicles waiting, waiting time, pedestrian demand. <b>Fuzzification:</b> Vehicles {Low, Medium, High}, Waiting time {Short, Moderate, Long}. <b>Rules:</b> IF Vehicles High AND Waiting Long THEN Green Long; IF Vehicles Low AND Pedestrian demand High THEN Green Short.</li><li>The network learns the membership shapes, rule weights (rush hour vs midnight) and the exact consequents (for example it refines “Long green = 60 s” to 55 s from real data). Feedback adapts the next cycle: congestion still high → longer green; pedestrians waiting too long → rebalance.</li></ul>
+<h3>Example 12 – a consistent traffic example</h3>
+<ul><li>Vehicles: Medium falls from 1 at 20 to 0 at 30; High rises from 0 at 20 to 1 at 30; Low falls from 1 at 0 to 0 at 20. Waiting time: Moderate falls from 1 at 38 s to 0 at 48 s; Long rises from 0 to 1 over the same range. Pedestrian demand (0–10): High rises from 0 to 1 over 0–10. Sugeno constants: Short 20 s, Medium 40 s, Long 60 s. Rules: (1) High vehicles AND Long wait → Long; (2) Medium vehicles AND Moderate wait → Medium; (3) Low vehicles AND High pedestrians → Short. Input: 28 vehicles, 45 s, pedestrian demand 4.</li></ul>
+<details open><summary>Solution</summary><div id="tr1"></div></details>
+<div class="box eq" id="tr"></div>
+<h3>Interactive: a tiny neuro-fuzzy system learning a curve</h3>
+<ul><li>Zero-order Sugeno model with 4 Gaussian rules (the neural part) fitting $t(x)=0.5+0.4\sin(2\pi x)$ (dots). Press <b>Train</b> to run 100 epochs of gradient descent on the consequents (and, if selected, on the membership centres and widths too).</li></ul>
+<div class="box eq"><div class="ctl">Tune <select id="al_m"><option value="c">consequents only</option><option value="cp">consequents + membership functions</option></select> <button id="al_t">Train +100 epochs</button><button id="al_r">Reset</button></div><div class="cv" id="al_p"></div><div class="lc" id="al_l"></div><p class="note" id="al_n"></p></div>
+
+<h2 id="s7">7. Application problems</h2>
+<h3>Problem 1 – hedges</h3>
+<p>$\mu_{young}(25)=0.8$. Find “very young”, “extremely young”, “more or less young”, “not young” and “not very young” at 25.</p>
+<details><summary>Solution</summary><div id="q1"></div></details>
+<h3>Problem 2 – truth values</h3>
+<p>$tv(X)=0.4$, $tv(Y)=0.9$. Find $X\wedge Y$, $X\vee Y$, $\neg X$ and $X\Rightarrow Y$ (Zadeh and Kleene–Dienes).</p>
+<details><summary>Solution</summary><div id="q2"></div></details>
+<h3>Problem 3 – decompose a compound rule</h3>
+<p>IF temperature is Hot ($\mu=0.55$) AND humidity is High ($\mu=0.7$) THEN fan speed is Fast. Find the firing strength; then replace AND by OR; then write IF Hot THEN Fast UNLESS humidity is Low ($\mu_{Low}=0.2$).</p>
+<details><summary>Solution</summary><div id="q3"></div></details>
+<h3>Problem 4 – aggregation</h3>
+<p>Two rules give the same output set “Medium cooling” = triangle (30, 50, 70) clipped at 0.5 and at 0.2. Find the aggregated shape and its centroid for disjunctive and conjunctive aggregation.</p>
+<details><summary>Solution</summary><div id="q4"></div></details>
+<h3>Problem 5 – Mamdani vs Sugeno</h3>
+<p>Use the sets of Example 9 with input $x=5$, $y=6$. Find the Mamdani centroid and the first-order Sugeno output.</p>
+<details><summary>Solution</summary><div id="q5"></div></details>
+<h3>Problem 6 – “most”</h3>
+<p>7 of 9 students passed. How true is “most students passed” (with “most” as in Example 5)?</p>
+<details><summary>Solution</summary><div id="q6"></div></details>
+<h3>Problem 7 – Sugeno air conditioner</h3>
+<p>Rules: IF temperature is Hot AND people are Many THEN cooling $=30+0.5T$; IF temperature is Warm THEN cooling $=20$. With $\mu_{Hot}=0.6$, $\mu_{Many}=0.8$, $\mu_{Warm}=0.4$ and $T=32$ °C, find the cooling power.</p>
+<details><summary>Solution</summary><div id="q7"></div></details>
+<h3>Problem 8 – Mamdani or Sugeno?</h3>
+<p>Choose for: (a) a heating controller whose rules must be explained to engineers; (b) an adaptive controller tuned online from data; (c) a real-time embedded controller with tiny compute budget; (d) a rule base written entirely by a domain expert in words.</p>
+<details><summary>Solution</summary><div class="sc"><table><tr><th></th><th>Choice</th><th>Reason</th></tr><tr><td>(a)</td><td>Mamdani</td><td>Linguistic consequents are easy to explain.</td></tr><tr><td>(b)</td><td>Sugeno (ANFIS)</td><td>Crisp, differentiable consequents can be tuned from data.</td></tr><tr><td>(c)</td><td>Sugeno</td><td>Weighted average, no integration.</td></tr><tr><td>(d)</td><td>Mamdani</td><td>Outputs are linguistic sets such as “high” or “medium”.</td></tr></table></div></details>
+<h3>Problem 9 – when to add learning?</h3>
+<p>A hand-built fuzzy controller works in summer but is inaccurate in winter. What does a neuro-fuzzy version add?</p>
+<details><summary>Solution</summary><ul><li>It can re-tune membership functions and consequent values from winter data automatically, keeping the rules readable.</li><li>Collect input–output examples, train (least squares for consequents, gradient descent for membership parameters), validate on unseen data, and fall back to the hand-built rules if accuracy does not improve.</li></ul></details>
+
+<h2 id="s8">8. Sample questions</h2>
+<ol><li><b>Linguistic variables and their characteristics.</b> Section 1 (five components, term set, hedges).</li><li><b>Truth value and truth tables for fuzzy propositions.</b> Section 2.</li><li><b>Fuzzy propositions and their representation.</b> Sections 2–3 (predicates, modifiers, quantifiers, qualifiers).</li><li><b>Formation of fuzzy rules and the types of statements.</b> Section 4 (assignment, conditional, unconditional; canonical form).</li><li><b>Decomposition of rules.</b> Section 4 (conjunctive, disjunctive, ELSE, UNLESS, nested).</li><li><b>Aggregation of fuzzy rules.</b> Section 4 (conjunctive, disjunctive; Example 8).</li><li><b>Construction and working principle of a FIS.</b> Section 5 (five blocks and diagram).</li><li><b>The Mamdani FIS.</b> Section 5 (steps, Examples 9 and 10).</li><li><b>The Takagi–Sugeno model with architecture.</b> Section 5 (diagram, Example 11).</li><li><b>Neuro-fuzzy hybrid system with an example.</b> Section 6 (block diagram, ANFIS layers, traffic example).</li></ol>
+
+<h2 id="s9">9. Quick revision</h2>
+<div class="sc"><table><tr><th>Topic</th><th>Key points</th></tr>
+<tr><td>Linguistic variable</td><td>Name, term set, universe, syntactic rule, semantic rule; hedges: very $\mu^2$, extremely $\mu^3$, more or less $\sqrt\mu$, not $1-\mu$.</td></tr>
+<tr><td>Truth values</td><td>AND = min, OR = max, NOT = $1-tv$; implication has several definitions (Zadeh, Kleene–Dienes, Łukasiewicz, Mamdani).</td></tr>
+<tr><td>Representation</td><td>Predicates, modifiers, quantifiers (absolute, relative), qualifiers (truth, probability, possibility, usuality).</td></tr>
+<tr><td>Rules</td><td>Assignment, conditional, unconditional; canonical form; AND → min, OR → max, ELSE → complement, UNLESS → AND NOT, nested → AND.</td></tr>
+<tr><td>Aggregation</td><td>Conjunctive (min) and disjunctive (max); Mamdani uses max.</td></tr>
+<tr><td>Mamdani</td><td>Fuzzify → strength (min) → clip output set → aggregate (max) → defuzzify.</td></tr>
+<tr><td>Sugeno</td><td>$z_i$ constant or $ax+by+c$; output $\sum w_iz_i/\sum w_i$; no defuzzification.</td></tr>
+<tr><td>Neuro-fuzzy</td><td>Neural learning tunes membership functions, rule weights and consequents; ANFIS five layers; hybrid learning.</td></tr></table></div>
+</main>
+</div>
+
+<script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+    });
+
+const f=(x,d=4)=>String(+x.toFixed(d)),$=s=>document.getElementById(s),sg=z=>1/(1+Math.exp(-z)),rl=z=>Math.max(0,z);
+const T=(h,r)=>'<div class="sc"><table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr'+(x.c?' class="'+x.c+'"':'')+'>'+x.d.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function G(id,xr,yr,title,body){const W=250,H=180,m=26,X=x=>m+(x-xr[0])/(xr[1]-xr[0])*(W-2*m),Y=y=>H-m-(y-yr[0])/(yr[1]-yr[0])*(H-2*m);
+const P=(fn,c)=>{let d='';for(let i=0;i<=300;i++){const x=xr[0]+(xr[1]-xr[0])*i/300;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(fn(x)).toFixed(1)}return `<path d="${d}" class="${c}"/>`};
+const Pt=(x,y,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" class="${c}"/>`;
+$(id).insertAdjacentHTML('beforeend',`<figure class="pl"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><line class="ax" x1="${X(xr[0])}" x2="${X(xr[1])}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(yr[0])}" y2="${Y(yr[1])}"/>${body(P,Pt)}<text x="${W/2}" y="14" class="tt">${title}</text></svg></figure>`)}
+const PAL=['#4338ca','#0f766e','#b45309','#be123c','#0284c7','#7c3aed','#15803d'];
+function LC(id,ser,names,xl,ym){const W=520,H=250,m=34,n=ser[0].length-1,X=i=>m+i/n*(W-m-10),Y=v=>H-m-Math.min(v,ym)/ym*(H-m-14);
+let s=`<svg viewBox="0 0 ${W} ${H}"><line class="ax" x1="${m}" x2="${W-10}" y1="${H-m}" y2="${H-m}"/><line class="ax" x1="${m}" x2="${m}" y1="14" y2="${H-m}"/>`;
+ser.forEach((a,k)=>{s+=`<path class="ln" stroke="${PAL[k]}" d="${a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}"/>`});
+$(id).innerHTML=s+`<text x="${W/2}" y="${H-8}" class="tt">${xl}</text></svg><p class="note">${names.map((nm,k)=>`<b style="color:${PAL[k]}">■</b> ${nm}`).join(' &nbsp; ')}</p>`}
+
+const fv=v=>'('+v.map(x=>f(x,3)).join(', ')+')';
+function ctl(id,spec,cb){const c=$(id);c.innerHTML='<div class="ctl">'+spec.map(([n,a,b,v,s])=>`${n} <input type="range" min="${a}" max="${b}" step="${s||.05}" value="${v}" data-n="${n}"> <b>${v}</b>`).join(' &nbsp; ')+'</div><div class="out"></div>';
+const run=()=>{const v={};c.querySelectorAll('input').forEach(e=>{v[e.dataset.n]=+e.value;e.nextElementSibling.textContent=e.value});c.querySelector('.out').innerHTML=cb(v)};c.querySelectorAll('input').forEach(e=>e.oninput=run);run();return run}
+const chips=o=>'<p>'+Object.entries(o).map(([k,v])=>`<span class="chip">${k} = <b>${typeof v=='number'?f(v,3):v}</b></span>`).join('')+'</p>';
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const tri=(a,b,c)=>x=>x<a||x>c?0:x==b?1:x<b?(x-a)/(b-a):(c-x)/(c-b),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mn=Math.min,mxx=Math.max;
+const cen=(F,lo,hi,n=2000)=>{let a=0,b=0;for(let i=0;i<=n;i++){const x=lo+(hi-lo)*i/n,m=F(x);a+=x*m;b+=m}return b?a/b:0};
+const mat=(M,rl,cl_)=>T(['',...cl_],M.map((r,i)=>({d:[rl[i],...r.map(x=>f(x,3))]})));
+// 1. linguistic variables
+const TEMP={cold:tri(0,0,20),warm:tri(10,22,34),hot:tri(24,40,40)},HED={none:m=>m,very:m=>m**2,extremely:m=>m**3,'more or less':m=>Math.sqrt(m),not:m=>1-m,'not very':m=>1-m*m,'very very':m=>m**4};
+G('lvp',[0,40],[0,1.15],'cold (solid), warm (green), hot (dashed)',P=>P(TEMP.cold,'c1')+P(TEMP.warm,'c3')+P(TEMP.hot,'c2'));
+G('lvp',[0,40],[0,1.15],'hot and very hot',P=>P(TEMP.hot,'c2')+P(x=>TEMP.hot(x)**2,'c1'));
+G('lvp',[0,40],[0,1.15],'warm and more or less warm',P=>P(TEMP.warm,'c2')+P(x=>Math.sqrt(TEMP.warm(x)),'c1'));
+$('lve').innerHTML=T(['T (°C)','cold','warm','hot','very hot','more or less warm','not cold'],[5,15,22,28,34].map(t=>({d:[t,f(TEMP.cold(t),3),f(TEMP.warm(t),3),f(TEMP.hot(t),3),f(TEMP.hot(t)**2,3),f(Math.sqrt(TEMP.warm(t)),3),f(1-TEMP.cold(t),3)]})))+'<p>For example at 28 °C: hot = (28 − 24)/16 = 0.25, so very hot = 0.0625; warm = (34 − 28)/12 = 0.5, so more or less warm = 0.707.</p>';
+(()=>{const sp=[80,100,120,140],m=[.2,.7,1,.6];$('sp').innerHTML=T(['Speed (km/h)','Fast','Very fast (μ²)','Extremely fast (μ³)','Slightly fast (√μ)','Not fast (1 − μ)'],sp.map((s,i)=>({d:[s,m[i],f(m[i]**2,3),f(m[i]**3,3),f(Math.sqrt(m[i]),3),f(1-m[i],3)]})))+'<p>The hedges leave 0 and 1 unchanged and move only the in-between values: very and extremely shrink them, slightly raises them.</p>'})();
+Object.keys(TEMP).forEach(k=>$('ht').add(new Option(k)));Object.keys(HED).forEach(k=>$('hh').add(new Option(k)));
+{const run=ctl('hx',[['temp °C',0,40,28,1]],v=>{const t=v['temp °C'],b=TEMP[$('ht').value],h=HED[$('hh').value],m=b(t);$('hxp').innerHTML='';G('hxp',[0,40],[0,1.15],$('hh').value+' '+$('ht').value,(P,Pt)=>P(b,'c2')+P(x=>h(b(x)),'c1')+Pt(t,h(m),'pt1'));return chips({'base μ':m,['μ after “'+$('hh').value+'”']:h(m)})+'<p class="note">Dashed: the base term. Solid: the hedged term.</p>'});$('ht').onchange=$('hh').onchange=run}
+// 2. truth tables
+const IMP={Zadeh:(a,b)=>mxx(1-a,mn(a,b)),Mamdani:(a,b)=>mn(a,b),'Kleene–Dienes':(a,b)=>mxx(1-a,b),'Łukasiewicz':(a,b)=>mn(1,1-a+b)};
+$('tt1').innerHTML=T(['tv(X)','tv(Y)','X ∧ Y','X ∨ Y','¬X',...Object.keys(IMP).map(k=>'X ⇒ Y ('+k+')')],[[1,1],[1,0],[0,1],[0,0],[.3,.7],[.7,.3]].map(([a,b])=>({d:[a,b,mn(a,b),mxx(a,b),f(1-a),...Object.values(IMP).map(g=>f(g(a,b),3))]})));
+ctl('tc',[['tv(X)',0,1,.7,.05],['tv(Y)',0,1,.5,.05]],v=>{const a=v['tv(X)'],b=v['tv(Y)'];return chips({'X ∧ Y':mn(a,b),'X ∨ Y':mxx(a,b),'¬X':1-a,'¬Y':1-b,...Object.fromEntries(Object.entries(IMP).map(([k,g])=>['X ⇒ Y ('+k+')',g(a,b)]))})});
+// 3. quantifiers
+const most=p=>cl((p-.5)/.3),few=p=>cl((.4-p)/.3),about10=tri(7,10,13);
+(()=>{const P=[.1,.3,.5,.72,.9,1];$('qm').innerHTML=T(['Proportion p','most','few'],P.map(p=>({d:[p,f(most(p),3),f(few(p),3)]})))+`<p>“Most students passed” when 18 of 25 passed: p = 0.72, so the truth is (0.72 − 0.5)/0.3 = <b>${f(most(.72),3)}</b>. Absolute quantifier: 9 people attended, “about 10” = ${f(about10(9),3)}; 12 attended: ${f(about10(12),3)}; 16 attended: ${f(about10(16),3)}.</p>`;
+const H=[168,172,175,180,183,186,190,165,178,195],mt=H.map(h=>cl((h-160)/30)),pr=mt.reduce((a,b)=>a+b)/10;
+$('qi').innerHTML='<p><b>“Most students are tall.”</b> With tall = (h − 160)/30 clipped to [0, 1]: heights '+H.join(', ')+' cm give memberships '+mt.map(v=>f(v,2)).join(', ')+`. Proportion (sigma-count / 10) = ${f(pr,3)}, so the truth of the statement is μ<sub>most</sub>(${f(pr,3)}) = <b>${f(most(pr),3)}</b>.</p>`;
+const E=[1,2,3,4,5,6,7,8],pos=[1,1,1,1,.8,.6,.4,.2],prob=[.1,.8,.1,0,0,0,0,0];$('qp').innerHTML=T(['Eggs n','Possibility π(n) (could eat)','Probability P(n) (does eat)'],E.map((n,i)=>({d:[n,pos[i],prob[i]]})))+'<p>For n = 4 the possibility is 1 (it is quite possible) but the probability is 0 (the person never does). A high probability always needs a high possibility, but not the other way round: possible ≠ probable.</p>'})();
+// 4. rules
+(()=>{$('dc1').innerHTML=`<ul><li><b>Conjunctive:</b> A₁ = “Dirtiness is High” (0.7), A₂ = “Weight is Heavy” (0.9): μ<sub>A<sub>m</sub></sub> = min(0.7, 0.9) = <b>0.7</b>, so “Washing time is Long” fires at 0.7.</li><li><b>Disjunctive:</b> (0.6, 0.8): μ<sub>A<sub>m</sub></sub> = max(0.6, 0.8) = <b>0.8</b>: the largest antecedent decides.</li></ul>`;
+ctl('rd',[['μ(A1)',0,1,.7,.05],['μ(A2)',0,1,.4,.05]],v=>{const a=v['μ(A1)'],b=v['μ(A2)'];return T(['Rule form','Firing strength'],[['IF A1 AND A2 THEN B','min = '+f(mn(a,b),3)],['IF A1 OR A2 THEN B','max = '+f(mxx(a,b),3)],['IF A1 THEN B1 ELSE B2','B1 at '+f(a,3)+', B2 at '+f(1-a,3)],['IF A1 THEN B UNLESS A2 (= A1 AND NOT A2)','min(μ(A1), 1 − μ(A2)) = '+f(mn(a,1-b),3)],['IF A1 THEN (IF A2 THEN B) (= A1 AND A2)','min = '+f(mn(a,b),3)]].map(r=>({d:r})))});
+const S=tri(50,100,100),dis=mxx(.6,.8),con=mn(.6,.8),cD=cen(x=>mn(dis,S(x)),0,100),cC=cen(x=>mn(con,S(x)),0,100);
+$('ag').innerHTML=T(['Aggregation','Combined clipping level','Centroid of the clipped “Strong cooling” set'],[{d:['Disjunctive (max): at least one rule',f(dis),f(cD,1)+' % cooling power']},{d:['Conjunctive (min): both rules',f(con),f(cC,1)+' % cooling power']}])+`<p>Both rules recommend “Strong cooling”, so the disjunctive result is the set clipped at max(0.6, 0.8) = 0.8 and the conjunctive result is clipped at min(0.6, 0.8) = 0.6. The degrees are clipping levels; the crisp power comes from the centroid (about ${f(cD,0)} % and ${f(cC,0)} %), not from 0.8 or 0.6 themselves.</p>`;
+G('agp',[0,100],[0,1.15],'disjunctive (clipped at 0.8)',P=>P(S,'c2')+P(x=>mn(dis,S(x)),'c1'));G('agp',[0,100],[0,1.15],'conjunctive (clipped at 0.6)',P=>P(S,'c2')+P(x=>mn(con,S(x)),'c1'))})();
+// 5. Mamdani
+const A1=tri(0,2,6),A2=tri(4,8,10),B1=tri(0,3,7),B2=tri(5,8,10),C1=tri(0,3,6),C2=tri(4,7,10);
+const mam=(x,y)=>{const r1=mn(A1(x),B1(y)),r2=mn(A2(x),B2(y)),agg=z=>mxx(mn(r1,C1(z)),mn(r2,C2(z)));return{r1,r2,agg,c:cen(agg,0,10),a:[A1(x),B1(y),A2(x),B2(y)]}},sug=(x,y,ord)=>{const m=mam(x,y),z1=ord?.5*x+.2*y+1:3,z2=ord?.2*x+.6*y+3:7,s=m.r1+m.r2;return{z1,z2,out:s?(m.r1*z1+m.r2*z2)/s:0,m}};
+(()=>{const m=mam(4.5,5.5);$('m1').innerHTML=`<ul><li><b>Fuzzify:</b> A₁(4.5) = (6 − 4.5)/4 = ${f(m.a[0],3)}; B₁(5.5) = (7 − 5.5)/4 = ${f(m.a[1],3)}; A₂(4.5) = (4.5 − 4)/4 = ${f(m.a[2],3)}; B₂(5.5) = (5.5 − 5)/3 = ${f(m.a[3],3)}.</li><li><b>Rule strengths (AND = min):</b> R₁ = min(${f(m.a[0],3)}, ${f(m.a[1],3)}) = <b>${f(m.r1,3)}</b>; R₂ = min(${f(m.a[2],3)}, ${f(m.a[3],3)}) = <b>${f(m.r2,3)}</b>.</li><li><b>Clip and aggregate:</b> C₁ clipped at ${f(m.r1,3)}, C₂ clipped at ${f(m.r2,3)}, combined with max.</li><li><b>Defuzzify (centroid):</b> z = <b>${f(m.c,3)}</b>.</li></ul>`;
+ctl('ms',[['x',0,10,4.5,.1],['y',0,10,5.5,.1]],v=>{const m=mam(v.x,v.y);$('msp').innerHTML='';const R=[[A1,B1,C1,m.r1],[A2,B2,C2,m.r2]];R.forEach((q,i)=>{G('msp',[0,10],[0,1.15],'A'+(i+1)+'(x)',(P,Pt)=>P(q[0],'c1')+Pt(v.x,q[0](v.x),'pt1'));G('msp',[0,10],[0,1.15],'B'+(i+1)+'(y)',(P,Pt)=>P(q[1],'c1')+Pt(v.y,q[1](v.y),'pt1'));G('msp',[0,10],[0,1.15],'C'+(i+1)+' clipped at '+f(q[3],2),P=>P(q[2],'c2')+P(z=>mn(q[3],q[2](z)),'c1'))});G('msp',[0,10],[0,1.15],'aggregated output',(P,Pt)=>P(m.agg,'c1')+Pt(m.c,m.agg(m.c),'pt1'));return chips({'R1':m.r1,'R2':m.r2,'Mamdani output (centroid)':m.c})+'<p class="note">Rows: rule 1 then rule 2 (input membership for x, for y, then the clipped output). The last plot is the union; the dot is the centroid.</p>'})})();
+const PC={Low:x=>x<=0?1:x>=50?0:(50-x)/50,Medium:tri(0,50,100),High:x=>x>=100?1:x<=50?0:(x-50)/50},WS={Light:PC.Low,Medium:PC.Medium,Heavy:PC.High},WT={Short:tri(0,10,25),Normal:tri(15,30,45),Long:tri(35,60,60)};
+const WR=[['Low','Light','Short'],['High','Light','Normal'],['Medium','Medium','Normal'],['High','Heavy','Long'],['Low','Heavy','Normal']],wmx=(d,w)=>{const st=WR.map(([a,b,o])=>mn(PC[a](d),WS[b](w))),agg=z=>mxx(...WR.map((r,i)=>mn(st[i],WT[r[2]](z)))),pk={Short:10,Normal:30,Long:60},sw=st.reduce((a,b)=>a+b,0);return{st,agg,c:cen(agg,0,60,1200),wa:sw?st.reduce((a,s,i)=>a+s*pk[WR[i][2]],0)/sw:0}};
+(()=>{const w=wmx(70,80);$('w1').innerHTML=`<ul><li><b>Fuzzify:</b> dirtiness 70: Low 0, Medium (100 − 70)/50 = ${f(PC.Medium(70),2)}, High (70 − 50)/50 = ${f(PC.High(70),2)}. Weight 80: Light 0, Medium ${f(PC.Medium(80),2)}, Heavy ${f(PC.High(80),2)}.</li></ul>`+T(['Rule','Condition','Strength = min','Output'],WR.map((r,i)=>({c:w.st[i]>0?'':'',d:[i+1,`Dirt ${r[0]} AND Weight ${r[1]}`,f(w.st[i],2),r[2]]})))+`<ul><li><b>Aggregate:</b> Normal clipped at 0.4 (rule 3) and Long clipped at 0.4 (rule 4); the others fire at 0.</li><li><b>Defuzzify:</b> centroid = <b>${f(w.c,1)} minutes</b>; weighted average of the peaks (30 and 60) = (0.4·30 + 0.4·60)/0.8 = <b>${f(w.wa,1)} minutes</b>.</li></ul>`;
+ctl('wm',[['dirt',0,100,70,1],['weight',0,100,80,1]],v=>{const w=wmx(v.dirt,v.weight);$('wmp').innerHTML='';G('wmp',[0,60],[0,1.15],'aggregated wash time',(P,Pt)=>P(w.agg,'c1')+Pt(w.c,w.agg(w.c),'pt1'));return T(['Rule','Condition','Strength','Output'],WR.map((r,i)=>({d:[i+1,`Dirt ${r[0]} AND Weight ${r[1]}`,f(w.st[i],3),r[2]]})))+chips({'centroid (min)':w.c,'weighted average (min)':w.wa})})})();
+(()=>{const m=mam(4.5,5.5),a=sug(4.5,5.5,1),b=sug(4.5,5.5,0);$('s1').innerHTML=`<ul><li>Rule strengths from Example 9: w₁ = ${f(m.r1,3)}, w₂ = ${f(m.r2,3)} (same fuzzification, same AND).</li><li><b>First order:</b> z₁ = 0.5(4.5) + 0.2(5.5) + 1 = ${f(a.z1,3)}; z₂ = 0.2(4.5) + 0.6(5.5) + 3 = ${f(a.z2,3)}; output = (${f(m.r1,3)}·${f(a.z1,3)} + ${f(m.r2,3)}·${f(a.z2,3)})/${f(m.r1+m.r2,3)} = <b>${f(a.out,4)}</b>.</li><li><b>Zero order:</b> (${f(m.r1,3)}·3 + ${f(m.r2,3)}·7)/${f(m.r1+m.r2,3)} = <b>${f(b.out,3)}</b>.</li><li><b>Compare with Mamdani</b> (Example 9): ${f(m.c,3)}. No integration was needed for Sugeno.</li></ul>`;
+ctl('ss',[['x',0,10,4.5,.1],['y',0,10,5.5,.1]],v=>{const o=+$('so').value,s=sug(v.x,v.y,o);return chips({w1:s.m.r1,w2:s.m.r2,z1:s.z1,z2:s.z2,'Sugeno output':s.out,'Mamdani output (centroid)':s.m.c})});$('so').onchange=()=>$('ss').querySelector('input').oninput()})();
+// 6. neuro-fuzzy
+const VEH={Low:x=>cl((20-x)/20),Medium:x=>x<=20?(x>=10?1:0)+0*x:cl((30-x)/10),High:x=>cl((x-20)/10)},WAIT={Moderate:x=>cl((48-x)/10),Long:x=>cl((x-38)/10)},PED={High:x=>cl(x/10)};
+const traffic=(v,w,p)=>{const st=[mn(VEH.High(v),WAIT.Long(w)),mn(VEH.Medium(v),WAIT.Moderate(w)),mn(VEH.Low(v),PED.High(p))],z=[60,40,20],s=st.reduce((a,b)=>a+b,0);return{st,z,out:s?st.reduce((a,q,i)=>a+q*z[i],0)/s:0}};
+(()=>{const t=traffic(28,45,4);$('tr1').innerHTML=`<ul><li><b>Fuzzify:</b> vehicles 28: Low 0, Medium (30 − 28)/10 = ${f(VEH.Medium(28),2)}, High (28 − 20)/10 = ${f(VEH.High(28),2)}. Waiting 45 s: Moderate (48 − 45)/10 = ${f(WAIT.Moderate(45),2)}, Long (45 − 38)/10 = ${f(WAIT.Long(45),2)}. Pedestrians 4: High 0.4.</li></ul>`+T(['Rule','Strength (min)','Consequent (s)'],[['1  High vehicles AND Long wait → Long',f(t.st[0],2),60],['2  Medium vehicles AND Moderate wait → Medium',f(t.st[1],2),40],['3  Low vehicles AND High pedestrians → Short',f(t.st[2],2),20]].map(r=>({d:r})))+`<p class="res">Green time = (${f(t.st[0],2)}·60 + ${f(t.st[1],2)}·40 + ${f(t.st[2],2)}·20)/${f(t.st[0]+t.st[1]+t.st[2],2)} = ${f(t.out,1)} s</p><p>Rule 3 has strength 0 because 28 vehicles is not Low: a rule can only fire as strongly as its weakest condition.</p>`;
+ctl('tr',[['vehicles',0,50,28,1],['waiting s',0,90,45,1],['pedestrians',0,10,4,.5]],v=>{const t=traffic(v.vehicles,v['waiting s'],v.pedestrians);return T(['Rule','Strength','Consequent (s)'],t.st.map((s,i)=>({d:[i+1,f(s,3),t.z[i]]})))+chips({'green time (s)':t.out})})})();
+(()=>{const D=Array.from({length:21},(_,i)=>{const x=i/20;return[x,.5+.4*Math.sin(2*Math.PI*x)]});let M,L=[];const mk=()=>({m:[0,1/3,2/3,1],s:[.2,.2,.2,.2],c:[.5,.5,.5,.5]}),fw=(M,x)=>{const w=M.m.map((m,i)=>Math.exp(-((x-m)**2)/(2*M.s[i]**2))),S=w.reduce((a,b)=>a+b);return{w,S,y:w.reduce((a,q,i)=>a+q*M.c[i],0)/S}};
+const dr=()=>{const X=v=>20+v*260,Y=v=>260-v*240;let s='<svg viewBox="0 0 300 280" style="max-width:300px"><line class="ax" x1="20" x2="280" y1="260" y2="260"/><line class="ax" x1="20" x2="20" y1="20" y2="260"/>';M.m.forEach((m,i)=>{s+=`<path d="${Array.from({length:61},(_,k)=>{const x=k/60;return(k?'L':'M')+X(x).toFixed(1)+' '+(260-Math.exp(-((x-m)**2)/(2*M.s[i]**2))*50).toFixed(1)}).join('')}" fill="none" stroke="var(--ac2)" stroke-width="1" opacity=".6"/>`});s+=`<path class="c1" d="${Array.from({length:61},(_,k)=>{const x=k/60;return(k?'L':'M')+X(x).toFixed(1)+' '+Y(fw(M,x).y).toFixed(1)}).join('')}"/>`;D.forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="var(--ink)"/>`);$('al_p').innerHTML=s+'</svg>';LC('al_l',[L.length?L:[.1,.1]],['MSE per epoch'],'epoch ('+L.length+' trained)',.1);const mse=D.reduce((a,p)=>a+(fw(M,p[0]).y-p[1])**2,0)/D.length;$('al_n').innerHTML=`Dots: target. Blue: the model after <b>${L.length}</b> epochs (MSE ${f(mse,5)}). Green bumps: the four rule membership functions (they move and change width when tuned). Consequents start at 0.5 and learn the local output level.`};
+const ep=(tuneP)=>{let se=0;D.forEach(([x,t])=>{const o=fw(M,x),e=o.y-t;se+=e*e;M.c.forEach((c,i)=>{const g=e*o.w[i]/o.S;if(tuneP){const q=e*(c-o.y)/o.S*o.w[i];M.m[i]-=.05*q*(x-M.m[i])/M.s[i]**2;M.s[i]=Math.max(.05,M.s[i]-.02*q*((x-M.m[i])**2)/M.s[i]**3)}M.c[i]-=.5*g})});return se/D.length};
+const rs=()=>{M=mk();L=[];dr()};$('al_t').onclick=()=>{for(let e=0;e<100;e++)L.push(ep($('al_m').value=='cp'));dr()};$('al_r').onclick=rs;$('al_m').onchange=rs;rs()})();
+// 7. problems
+(()=>{const m=.8;$('q1').innerHTML=T(['Hedge','Operation','Value at 25'],[['young',' μ',m],['very young','μ²',m**2],['extremely young','μ³',m**3],['more or less young','√μ',Math.sqrt(m)],['not young','1 − μ',1-m],['not very young','1 − μ²',1-m*m]].map(r=>({d:[r[0],r[1],f(r[2],3)]})));
+const a=.4,b=.9;$('q2').innerHTML=chips({'X ∧ Y = min':mn(a,b),'X ∨ Y = max':mxx(a,b),'¬X':1-a,'X ⇒ Y (Zadeh) = max(0.6, min(0.4, 0.9))':IMP.Zadeh(a,b),'X ⇒ Y (Kleene–Dienes) = max(0.6, 0.9)':IMP['Kleene–Dienes'](a,b)});
+$('q3').innerHTML=`<ul><li>AND: min(0.55, 0.7) = <b>0.55</b>. OR: max(0.55, 0.7) = <b>0.7</b>.</li><li>IF Hot THEN Fast UNLESS humidity is Low = IF Hot AND NOT Low THEN Fast: min(0.55, 1 − 0.2) = min(0.55, 0.8) = <b>0.55</b>.</li></ul>`;
+const M3=tri(30,50,70),cd=cen(x=>mn(.5,M3(x)),0,100),cc=cen(x=>mn(.2,M3(x)),0,100),cu=cen(x=>mxx(mn(.5,M3(x)),mn(.2,M3(x))),0,100);$('q4').innerHTML=`<ul><li>Disjunctive (union): clipped at max(0.5, 0.2) = 0.5; centroid = <b>${f(cu,1)}</b> (the symmetric triangle keeps the centroid at its peak, 50).</li><li>Conjunctive (intersection): clipped at min(0.5, 0.2) = 0.2; centroid = <b>${f(cc,1)}</b>.</li><li>Clipping a symmetric set does not move its centroid; with several different output sets the clipping levels change where the centroid falls.</li></ul>`;
+const m5=mam(5,6),s5=sug(5,6,1);$('q5').innerHTML=`<ul><li>A₁(5) = ${f(A1(5),3)}, A₂(5) = ${f(A2(5),3)}, B₁(6) = ${f(B1(6),3)}, B₂(6) = ${f(B2(6),3)}.</li><li>R₁ = min(${f(A1(5),3)}, ${f(B1(6),3)}) = ${f(m5.r1,3)}; R₂ = min(${f(A2(5),3)}, ${f(B2(6),3)}) = ${f(m5.r2,3)}.</li><li><b>Mamdani:</b> clip C₁ and C₂ at ${f(m5.r1,3)} and ${f(m5.r2,3)}, take the union, centroid = <b>${f(m5.c,3)}</b>.</li><li><b>Sugeno:</b> z₁ = 0.5(5) + 0.2(6) + 1 = ${f(s5.z1,3)}, z₂ = 0.2(5) + 0.6(6) + 3 = ${f(s5.z2,3)}; output = (${f(m5.r1,3)}·${f(s5.z1,3)} + ${f(m5.r2,3)}·${f(s5.z2,3)})/${f(m5.r1+m5.r2,3)} = <b>${f(s5.out,3)}</b>.</li><li>The two systems answer in different ways (the Mamdani answer lies on the output axis of the sets C, the Sugeno answer comes from the linear formulas), so the numbers need not agree.</li></ul>`;
+$('q6').innerHTML=`<ul><li>p = 7/9 = ${f(7/9,3)}; μ<sub>most</sub> = (${f(7/9,3)} − 0.5)/0.3 = <b>${f(most(7/9),3)}</b>: the statement is true to degree ${f(most(7/9),2)} (it would be exactly 1 for p ≥ 0.8).</li></ul>`;
+const z1=30+.5*32,z2=20,w1=Math.min(.6,.8),w2=.4,out=(w1*z1+w2*z2)/(w1+w2);$('q7').innerHTML=`<ul><li>Rule 1 strength = min(0.6, 0.8) = ${f(w1)}; z₁ = 30 + 0.5·32 = ${z1}. Rule 2 strength = 0.4; z₂ = 20.</li><li>Cooling = (${f(w1)}·${z1} + 0.4·20)/(${f(w1)} + 0.4) = <b>${f(out,2)}</b> (power units).</li></ul>`})();
+</script></body></html>
