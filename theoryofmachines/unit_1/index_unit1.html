@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinematics of Machines – Unit I | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:240px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+h4{font:600 1rem system-ui,sans-serif;margin:1.2em 0 .3em;color:var(--ac)}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff;text-align:center}tr:nth-child(even) td{background:var(--zb)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box mjx-container[display="true"]{margin:.5em 0 !important}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figure img.w1{max-width:200px}figure img.w2{max-width:320px}figure img.w3{max-width:460px}figure img.w4{max-width:620px}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-items:end}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.lbl{font:600 .95rem system-ui,sans-serif;color:var(--ac)}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Kinematics of Machines Unit I sections"><b>Kinematics of Machines · Unit I</b><a href="#s0">Objective &amp; syllabus</a><a href="#s1">1 Link or element</a><a href="#s2">2 Joints</a><a href="#s3">3 Kinematic pair</a><a href="#s4">4 Kinematic chain</a><a href="#s5">5 Mechanism &amp; machine</a><a href="#s6">6 Constrained motion</a><a href="#s7">7 Grubler's criterion</a><a href="#s8">8 Inversion &amp; four bar chain</a><a href="#s9">9 Single slider crank chain</a><a href="#s10">10 Double slider crank chain</a><a href="#s11">11 Hooke's joint</a></nav><main>
+<h1>Kinematics of Machines – Unit I: Mechanisms</h1>
+
+<h2 id="s0">Objective, learning outcomes and syllabus</h2>
+<h3>Objective</h3>
+<ul><li>To introduce the concepts of mechanisms and their related terminology.</li></ul>
+<h3>Learning outcomes</h3>
+<p>Upon successful completion of the course, the students will be able to</p>
+<ul><li>select a mechanism for a given application.</li></ul>
+<h3>Syllabus</h3>
+<div class="box"><p><b>Mechanisms:</b> Link, kinematic pair, constrained motion, kinematic chain, mechanism, degrees of freedom, Kutzbach criterion for planar mechanism, Grashof’s law, inversion of mechanism, inversions of four bar, single slider and double slider mechanisms, Hooke’s Joint – single and double Hooke’s joints, polar velocity diagram.</p></div>
+
+<h2 id="s1">1. Link or element</h2>
+<ul><li>A <b>link</b> is a resistant body or assembly of resistant bodies, which constitute part or parts of a machine, connecting other parts which have motion relative to it.</li><li>A link may consist of a number of parts connected in such a way that they form one unit and have no motion relative to each other.</li><li>e.g. the piston, piston rod and cross head of a steam engine constitute one unit and are considered as one link. Similarly the crank pin, crank webs, crankshaft, flywheel etc. constitute another link known as a crank. On the other hand the crosshead, connecting rod, crank and frame of a steam engine are other links.</li></ul>
+<div class="box"><p>In the figure: <b>Link 1</b> → fixed link &nbsp;|&nbsp; <b>Link 2</b> → crank &nbsp;|&nbsp; <b>Link 3</b> → connecting rod &nbsp;|&nbsp; <b>Link 4</b> → slider</p></div>
+<figure><img class="w3" src="images/slider_crank.webp" alt="Single slider crank mechanism"><figcaption>Fig 1 – Single slider crank mechanism.</figcaption></figure>
+
+<h3>Types of links</h3>
+<h4>Classification I</h4>
+<ul><li><b>Rigid link</b> is one which does not undergo any deformation while transmitting motion. In the real sense, rigid links do not exist. However, as the deformation of the connecting rod, crank etc. of a steam or internal combustion engine is not appreciable, they can be considered as rigid.</li><li><b>Flexible link</b> is one which, while transmitting motion, is partly deformed in a manner not to affect transmission of motion. Thus it transmits motion in one direction only so as to pull or push, e.g. belts.</li><li><b>Fluid link</b> is formed by having fluid in a receptacle and the motion is transmitted through the fluid by pressure or by compression only, as in a hydraulic press.</li></ul>
+<h4>Classification II</h4>
+<ul><li><b>Binary link:</b> link which is connected to other links at two points (Fig. a).</li><li><b>Ternary link:</b> link which is connected to other links at three points (Fig. b).</li><li><b>Quaternary link:</b> link which is connected to other links at four points (Fig. c).</li></ul>
+<figure><img class="w3" src="images/link_types.webp" alt="Binary, ternary and quaternary links"><figcaption>Fig 2 – (a) Binary link, (b) Ternary link, (c) Quaternary link.</figcaption></figure>
+
+<h2 id="s2">2. Joint and types of joint</h2>
+<ul><li>A point which connects two links is called a <b>joint</b>. There are three types of joints.</li><li><b>Binary joint:</b> if a joint connects two links it is called a binary joint. In the figure, joint A is connected to two links 1 and 2.</li><li><b>Ternary joint:</b> if a joint connects three links it is called a ternary joint. In the figure, joint B is connected to links 1, 2 and 3.</li><li><b>Quaternary joint:</b> if a joint connects four links it is called a quaternary joint. In the figure, joint C is connected to links 1, 2, 3 and 4.</li></ul>
+<div class="grid"><figure><img class="w2" src="images/joint_binary.webp" alt="Binary joint A"><figcaption>Fig 3(a) – Binary joint A (links 1, 2).</figcaption></figure><figure><img class="w2" src="images/joint_ternary.webp" alt="Ternary joint B"><figcaption>Fig 3(b) – Ternary joint B (links 1, 2, 3).</figcaption></figure><figure><img class="w2" src="images/joint_quaternary.webp" alt="Quaternary joint C"><figcaption>Fig 3(c) – Quaternary joint C (links 1, 2, 3, 4).</figcaption></figure></div>
+
+<h2 id="s3">3. Kinematic pair</h2>
+<div class="box eq"><p><b>Kinematic pair:</b> a joint of two links having relative motion between them.</p></div>
+<figure><img class="w3" src="images/kin_pair.webp" alt="Kinematic pairs in a slider crank mechanism"><figcaption>Fig 4 – Kinematic pairs (1,2), (2,3), (3,4) and (1,4) of a slider crank mechanism.</figcaption></figure>
+<p>In a slider crank mechanism as shown, fixed link 1 and crank 2 form one pair, crank 2 and connecting rod 3 form another pair, connecting rod 3 and slider 4 form another pair, and finally slider 4 and frame 1 form another pair. So this has <b>4 kinematic pairs</b>.</p>
+
+<h3>Classification of kinematic pairs</h3>
+<p>A kinematic pair is classified according to the following considerations: (a) type of contact, (b) type of relative motion, (c) type of mechanical constraint.</p>
+
+<h4>(a) According to type of contact</h4>
+<p>According to this there are two types of pairs.</p>
+<ol><li><b>Lower pairs:</b> a pair having surface or area contact between the members is known as a lower pair. The contact surfaces of the two links are similar.<br>E.g. nut turning on a screw, shaft rotating in a bearing, all pairs of a slider crank mechanism, universal joint etc.</li><li><b>Higher pairs:</b> when a pair has a point or line contact between the links, it is known as a higher pair. The contact surfaces of the two links are dissimilar.<br>E.g. wheel rolling on a surface, cam and follower pair, tooth gears, ball and roller bearings etc.</li></ol>
+
+<h4>(b) According to type of relative motion</h4>
+<p>According to this there are five types of pairs.</p>
+<ol>
+<li><b>Sliding pair:</b> if two links have a sliding motion relative to each other, they form a sliding pair.<br>E.g. a rectangular rod in a rectangular hole in a prism.
+<figure><img class="w2" src="images/sliding_pair.webp" alt="Sliding pair"><figcaption>Fig 5 – Sliding pair.</figcaption></figure></li>
+<li><b>Turning pair:</b> when one link has a turning or revolving motion relative to the other, they constitute a turning or revolving pair.<br>E.g. a circular shaft revolving inside a bearing is a turning pair. All pairs except the slider and guide pair are turning pairs in a single slider crank mechanism.
+<figure><img class="w2" src="images/turning_pair.webp" alt="Turning pair"><figcaption>Fig 6 – Turning pair (revolution of shaft in a bearing).</figcaption></figure></li>
+<li><b>Rolling pair:</b> when the links of a pair have a rolling motion relative to each other, they form a rolling pair, e.g. a rolling pulley over a belt, a ball and rolling bearings etc. In a ball bearing, the ball and the shaft constitute one rolling pair whereas the ball and the bearing is the second rolling pair.
+<div class="grid"><figure><img class="w2" src="images/rolling_belt.webp" alt="Pulleys A and B with a belt"><figcaption>Fig 7(a) – Pulleys with a belt.</figcaption></figure><figure><img class="w2" src="images/rolling_ball.webp" alt="Ball bearing with inner race, outer race, rolling element and cage"><figcaption>Fig 7(b) – Ball bearing: inner race, outer race, rolling element, cage or separator.</figcaption></figure></div></li>
+<li><b>Screw pair or helical pair:</b> if two mating links have a turning as well as sliding motion between them, they form a screw pair. This is achieved by cutting matching threads on the two links. The lead screw and the nut of a lathe, a bolt and nut are screw pairs.
+<figure><img class="w1" src="images/screw_pair.webp" alt="Screw pair"><figcaption>Fig 8 – Screw pair.</figcaption></figure></li>
+<li><b>Spherical pair:</b> when one link in the form of a sphere turns inside a fixed link, it is a spherical pair.<br>E.g. the ball and socket joint.
+<figure><img class="w2" src="images/spherical_pair.webp" alt="Spherical pair with ball element and socket element"><figcaption>Fig 9 – Spherical pair (ball and socket).</figcaption></figure></li>
+</ol>
+
+<h4>(c) According to nature of mechanical constraint</h4>
+<p>According to this there are two types of pairs.</p>
+<ol>
+<li><b>Closed pair:</b> when the elements of a pair are held together mechanically, it is known as a closed pair. The contact between the two can be broken only by destruction of at least one of the members. All the lower pairs and some of the higher pairs are closed pairs.
+<figure><img class="w2" src="images/closed_pair.webp" alt="Closed pair"><figcaption>Fig 10 – Closed pair.</figcaption></figure></li>
+<li><b>Unclosed pair (open pair):</b> when two links of a pair are in contact either due to the force of gravity or some spring action, they constitute an unclosed pair. In this, the links are not held together mechanically, e.g. cam and follower pair.
+<figure><img class="w1" src="images/open_pair.webp" alt="Cam and follower"><figcaption>Fig 11 – Unclosed pair (cam and follower).</figcaption></figure></li>
+</ol>
+
+<h2 id="s4">4. Kinematic chain</h2>
+<div class="box eq"><p><b>Kinematic chain:</b> an assembly of links in which the relative motions of the links are possible and the motion of each relative to the others is definite.</p></div>
+<div class="grid"><figure><img class="w3" src="images/chain_triangle.webp" alt="Three link assembly"><figcaption>Fig 12(a) – Three link assembly.</figcaption></figure><figure><img class="w3" src="images/chain_six_link.webp" alt="Six link assembly"><figcaption>Fig 12(b) – Six link assembly.</figcaption></figure></div>
+<ul><li>If the links are connected in such a way that no motion is possible, it results in a <b>locked chain or structure</b>.</li><li>If each link is assumed to form two pairs with two adjacent links, then the relation between the number of pairs ($p$) forming a kinematic chain and the number of links ($l$) may be expressed in the form of an equation:</li></ul>
+<div class="box eq">$$l = 2p - 4 \qquad\text{… (i)}$$</div>
+<ul><li>If each link is assumed to form two pairs with two adjacent links, then the relation between the number of links ($l$) and the number of joints ($j$) may be expressed in the form of an equation:</li></ul>
+<div class="box eq">$$j = \tfrac{3}{2}\,l - 2 \qquad\text{… (ii)}$$</div>
+<ul><li>The equations (i) and (ii) are applicable only to kinematic chains in which lower pairs are used. These equations may also be applied to kinematic chains in which higher pairs are used. In that case each higher pair may be taken as equivalent to two lower pairs with an additional element or link.</li></ul>
+
+<h2 id="s5">5. Mechanism or linkage</h2>
+<ul><li>When any one link is fixed, the kinematic chain becomes a <b>mechanism</b>.</li></ul>
+<div class="grid"><figure><img class="w3" src="images/mech_slider_crank.webp" alt="Slider crank mechanism"><figcaption>Fig 13(a) – Slider crank mechanism.</figcaption></figure><figure><img class="w3" src="images/mech_four_bar.webp" alt="Four bar mechanism"><figcaption>Fig 13(b) – Four bar mechanism.</figcaption></figure></div>
+<p>If, for a particular position of a link of the chain, the positions of each of the other links of the chain cannot be predicted, then it is called an <b>unconstrained kinematic chain</b> and it is not a mechanism.</p>
+<figure><img class="w4" src="images/unconstrained_chain.webp" alt="Unconstrained kinematic chain"><figcaption>Fig 14 – Unconstrained kinematic chain.</figcaption></figure>
+
+<h3>Difference between mechanism and machine</h3>
+<div class="sc"><table><tr><th>Mechanism</th><th>Machine</th></tr>
+<tr><td>1. A mechanism is an assemblage of links, the motion of one of them producing definite motions of others.</td><td>1. A machine is an assemblage of links having relative motion and capable of transforming available energy into certain useful work.</td></tr>
+<tr><td>2. A mechanism is not necessarily a machine. It is meant to produce definite motion between various links constituting it.</td><td>2. A machine is constituted of a mechanism or a number of mechanisms meant for transmitting energy to do useful work.</td></tr>
+<tr><td>3. A mechanism is a part of a machine.</td><td>3. A machine is a practical development of any mechanism.</td></tr>
+<tr><td>e.g. a watch, wiper mechanism</td><td>e.g. steam engine</td></tr></table></div>
+
+<h2 id="s6">6. Types of constrained motion</h2>
+<p>There are three types of constrained motions.</p>
+<h3>a. Completely constrained motion</h3>
+<ul><li>It is one in which the motion takes place in a definite direction.</li><li>e.g. a rectangular bar moving in a rectangular hole, and a shaft with collars at each end rotating in a round hole.</li></ul>
+<figure><img class="w4" src="images/completely_constrained.webp" alt="Completely constrained motion examples"><figcaption>Fig 15 – Completely constrained motion: rectangular bar in a rectangular hole; shaft with collars in a round hole.</figcaption></figure>
+<h3>b. Incompletely constrained motion</h3>
+<ul><li>If the links are so connected that motion can take place in more than one direction, it is called incompletely constrained motion.</li><li>e.g. a circular bar moving in a round hole, because the bar can rotate or reciprocate, both motions being independent of one another.</li></ul>
+<figure><img class="w3" src="images/incompletely_constrained.webp" alt="Circular bar in a round hole"><figcaption>Fig 16 – Incompletely constrained motion (circular hole and shaft).</figcaption></figure>
+<h3>c. Partially constrained motion (successfully constrained motion)</h3>
+<ul><li>When the constrained motion is not completed by itself but by some other means (i.e. by applying some external force), it is partially constrained or successfully constrained motion.</li><li>e.g. a foot step bearing and rotor of a vertical turbine.</li></ul>
+<figure><img class="w2" src="images/partially_constrained.webp" alt="Foot step bearing with shaft and load"><figcaption>Fig 17 – Partially constrained motion (foot step bearing).</figcaption></figure>
+
+<h2 id="s7">7. Grubler's criterion (degrees of freedom)</h2>
+<p>Let</p>
+<ul><li>$n$ = total number of links in a mechanism</li><li>$F$ = degrees of freedom</li><li>$P_1$ = number of pairs having one degree of freedom</li><li>$P_2$ = number of pairs having two degrees of freedom</li></ul>
+<p>Total number of movable links $= n-1$.</p>
+<ul><li>Number of degrees of freedom of the $(n-1)$ movable links is $3(n-1)$.</li><li>Each pair having one degree of freedom imposes 2 restrictions. So the number of restrictions because of $P_1$ pairs is $2P_1$.</li><li>Each pair having two degrees of freedom imposes 1 restriction. So the number of restrictions because of $P_2$ pairs is $1\cdot P_2$.</li></ul>
+<p>Hence, total degrees of freedom for the mechanism:</p>
+<div class="box eq">$$F = 3(n-1) - 2P_1 - P_2$$<p>This equation is known as <b>Grueblers criterion</b>.</p><p>If all the pairs are of one degree of freedom, then $P_2=0$ and</p>$$F = 3(n-1) - 2P_1$$</div>
+<ul><li><b>F = 0</b> means there is no relative motion between the links and it is called a locked chain or structure.</li><li><b>F = 1</b> means one input is necessary for definite motion of the other links.</li><li><b>F = 2</b> means two inputs are necessary for definite motion of the other links.</li><li><b>F = −1</b> then the mechanism is called a super structure.</li></ul>
+
+<h3>Examples</h3>
+<div class="box"><p class="lbl">Example 1</p><div class="grid"><div>$F=3(n-1)-2P_1$<br>Here, $n=3$, $P_1=3$<br>$F = 3(3-1)-2(3) = \mathbf{0}$</div><figure style="margin:0"><img class="w2" src="images/dof_triangle.webp" alt="Three link chain A B C"></figure></div></div>
+<div class="box"><p class="lbl">Example 2</p><div class="grid"><div>$F=3(n-1)-2P_1$<br>Here, $n=4$, $P_1=4$<br>$F = 3(4-1)-2(4) = \mathbf{1}$</div><figure style="margin:0"><img class="w2" src="images/dof_four_bar.webp" alt="Four bar chain"></figure></div></div>
+<div class="box"><p class="lbl">Example 3</p><div class="grid"><div>$F = 3(n-1)-2l-h$<br>Here, $n_2=4$, $n_3=2$, $n=6$, $l=7$ and $h=0$.<br>$F = 3(6-1)-2(7) = \mathbf{1}$<br>I.e., one input to any one link will result in definite motion of all the links.</div><figure style="margin:0"><img class="w2" src="images/dof_six_link.webp" alt="Six link mechanism"></figure></div></div>
+
+<h3>Crank</h3>
+<p>Any link which can rotate about a hinge point completely is called a <b>crank</b>. In the figure, the link rotates completely about hinge point O, so it is a crank.</p>
+<figure><img class="w2" src="images/crank_link.webp" alt="Crank rotating about O"><figcaption>Fig 18 – Crank.</figcaption></figure>
+<h3>Lever or rocker</h3>
+<p>Any link which oscillates between two extreme positions is called a <b>lever or rocker</b>. In the figure, the link can only oscillate between OO¹ and OO¹¹, so it is a rocker or lever.</p>
+<figure><img class="w2" src="images/rocker_link.webp" alt="Rocker oscillating between O O1 and O O11"><figcaption>Fig 19 – Lever or rocker.</figcaption></figure>
+
+<h2 id="s8">8. Inversion; inversions of the four bar chain</h2>
+<h3>Inversion</h3>
+<ul><li>A mechanism is one in which one of the links of a kinematic chain is fixed. Different mechanisms can be obtained by fixing different links of the same kinematic chain. These are called <b>inversions</b> of the mechanism.</li><li>By changing the fixed link, the number of mechanisms which can be obtained is equal to the number of links. Excepting the original mechanism, all other mechanisms will be known as inversions of the original mechanism. The inversion of a mechanism does not change the motion of its links relative to each other.</li></ul>
+<div class="grid"><figure><img class="w2" src="images/inv_four_bar.webp" alt="Inversion of four bar chain mechanism"><figcaption>Fig 20(a) – Inversion of four bar chain mechanism.</figcaption></figure><figure><img class="w3" src="images/inv_slider_chain.webp" alt="Four inversions a, b, c, d"><figcaption>Fig 20(b) – Fixing each link in turn (a, b, c, d).</figcaption></figure></div>
+
+<h3>Inversions of the four bar kinematic chain (quadric cycle kinematic chain)</h3>
+<p>There are four inversions of the four bar chain.</p>
+<ol><li>When the link adjacent to the shortest link is fixed (i.e. link ‘l’ or ‘q’), then the shortest link (i.e. link ‘s’) acts as a crank and the link parallel to the shortest link (i.e. link ‘p’) acts as a lever or rocker. This mechanism is called the <b>crank rocker mechanism</b> (fig a and fig b).</li><li>When the shortest link is fixed (i.e. link ‘s’), then the links adjacent to the shortest link (i.e. link ‘l’ and link ‘q’) act as cranks. This mechanism is called the <b>double crank mechanism</b> (fig c).</li><li>When the link opposite to the shortest link is fixed (i.e. link ‘p’), then the links adjacent to the shortest link (i.e. link ‘l’ and link ‘q’) act as levers or rockers. This mechanism is called the <b>double rocker mechanism</b> (fig d).</li></ol>
+<figure><img class="w4" src="images/grashof_inversions.webp" alt="Crank rocker, double crank and double rocker mechanisms"><figcaption>Fig 21 – (a), (b) crank rocker; (c) double crank; (d) double rocker mechanism.</figcaption></figure>
+
+<h3>Grashof's law</h3>
+<div class="box eq"><p><b>Grashof law</b> states that a four bar mechanism has at least one revolving link if the sum of the lengths of the largest and the shortest links is less than the sum of the lengths of the other two links.</p><p>For the four bar mechanism as shown,</p>$$c + d < a + b$$</div>
+<figure><img class="w2" src="images/grashof_link_labels.webp" alt="Four bar mechanism with links a, b, c, d"><figcaption>Fig 22 – Four bar mechanism with link lengths a, b, c, d.</figcaption></figure>
+
+<h3>Applications</h3>
+<h4>1. Beam engine</h4>
+<ul><li>A part of the mechanism of a beam engine (also known as crank and lever mechanism), which consists of four links, is shown in the figure.</li><li>In this mechanism, when the crank 2 rotates about the fixed centre O, the lever 4 oscillates about a fixed centre. The end of the lever is connected to a piston rod which reciprocates due to the rotation of the crank. In other words, the purpose of this mechanism is to convert rotary motion into reciprocating motion.</li></ul>
+<figure><img class="w3" src="images/beam_engine.webp" alt="Beam engine mechanism"><figcaption>Fig 23 – Beam engine.</figcaption></figure>
+<h4>2. Parallel crank mechanism</h4>
+<ul><li>In this mechanism, the links $O_2B$ and $O_4C$ (having equal length) act as cranks and are connected to the respective wheels.</li><li>The link $BC$ acts as a coupling rod and the link $O_2O_4$ is fixed in order to maintain a constant centre to centre distance between them. This mechanism is meant for transmitting rotary motion from one wheel to the other wheel.</li></ul>
+<figure><img class="w4" src="images/parallel_crank.webp" alt="Parallel crank mechanism"><figcaption>Fig 24 – Parallel crank mechanism.</figcaption></figure>
+<h4>3. Watt straight line motion mechanism</h4>
+<ul><li>It is a crossed four bar chain mechanism and was used by Watt for his early steam engines to guide the piston rod in a cylinder to have an approximate straight line motion. When links AB and CD oscillate, the point P traces an approximate straight line.</li></ul>
+<figure><img class="w2" src="images/watt_straight_line.webp" alt="Watt straight-line motion"><figcaption>Fig 25 – Watt straight-line motion.</figcaption></figure>
+
+<h2 id="s9">9. Inversions and applications of the single slider crank kinematic chain</h2>
+<div class="box"><p><b>Slider crank chain:</b> a kinematic chain having four links. It has one sliding pair and three turning pairs.</p><p>Link 2 has rotary motion and is called the <b>crank</b>. Link 3 has combined rotary and reciprocating motion and is called the <b>connecting rod</b>. Link 4 has reciprocating motion and is called the <b>slider</b>. This mechanism is used to convert rotary motion to reciprocating and vice versa.</p></div>
+<h3>Inversions of the slider crank chain</h3>
+<p>Inversions of the slider crank mechanism are obtained by fixing links 2, 3 and 4.</p>
+<div class="grid">
+<figure><img class="w3" src="images/slider_crank_pair.webp" alt="Link 1 fixed"><figcaption>(a) Link 1 is fixed.</figcaption></figure>
+<figure><img class="w3" src="images/inv_crank_fixed.webp" alt="Crank fixed"><figcaption>(b) Crank fixed.</figcaption></figure>
+<figure><img class="w3" src="images/inv_slider_fixed.webp" alt="Connecting rod fixed"><figcaption>(c) Connecting rod fixed.</figcaption></figure>
+<figure><img class="w1" src="images/inv_conrod_fixed.webp" alt="Slider fixed"><figcaption>(d) Slider fixed.</figcaption></figure></div>
+
+<h3>Applications</h3>
+<h4>1. Rotary engine (Gnome engine)</h4>
+<ul><li>It consists of seven cylinders in one plane and all revolve about a fixed centre D, as shown in the figure, while the crank (link 2) is fixed.</li><li>In this mechanism, when the connecting rod (link 3) rotates, the piston (link 4) reciprocates inside the cylinders forming link 1.</li></ul>
+<figure><img class="w3" src="images/gnome_engine.webp" alt="Rotary (Gnome) engine"><figcaption>Fig 26 – Rotary engine (Gnome engine).</figcaption></figure>
+<h4>2. Oscillating cylinder engine</h4>
+<ul><li>The arrangement of the oscillating cylinder engine mechanism, as shown in the figure, is used to convert reciprocating motion into rotary motion.</li><li>In this mechanism, the link 3 forming the turning pair is fixed. When the crank (link 1) rotates, the piston attached to the piston rod (link 4) reciprocates and the cylinder (link 3) oscillates about a pin pivoted to the fixed link.</li></ul>
+<figure><img class="w3" src="images/oscillating_cylinder.webp" alt="Oscillating cylinder engine"><figcaption>Fig 27 – Oscillating cylinder engine.</figcaption></figure>
+<h4>3. Hand pump</h4>
+<ul><li>When the crank (link 2) rotates, the connecting rod (link 3) oscillates about a pin pivoted to the fixed link 4 at A and the piston attached to the piston rod (link 1) reciprocates.</li><li>The duplex pump, which is used to supply feed water to boilers, has two pistons attached to link 1, as shown in the figure.</li></ul>
+<figure><img class="w2" src="images/hand_pump.webp" alt="Hand pump / duplex pump"><figcaption>Fig 28 – Hand pump (duplex pump).</figcaption></figure>
+<h4>4. Whitworth quick return motion mechanism</h4>
+<ul><li>This mechanism is mostly used in shaping and slotting machines. In this mechanism, the link CD (link 2) forming the turning pair is fixed, as shown in the figure.</li><li>The time taken during the cutting stroke (or forward stroke) is more than the time taken during the return stroke. In other words, the mean speed of the ram during the cutting stroke is less than the mean speed during the return stroke. The ratio between the time taken during the cutting and return strokes is given by</li></ul>
+<div class="box eq">$$\frac{\text{Time of cutting stroke}}{\text{Time of return stroke}}=\frac{\alpha}{\beta}=\frac{\alpha}{360^\circ-\alpha}$$</div>
+<figure><img class="w4" src="images/whitworth.webp" alt="Whitworth quick return motion mechanism"><figcaption>Fig 29 – Whitworth quick return motion mechanism.</figcaption></figure>
+<h4>5. Crank and slotted lever mechanism</h4>
+<ul><li>This mechanism is mostly used in shaping machines and slotting machines.</li><li>In this mechanism, the link AC (i.e. link 3) forming the turning pair is fixed, as shown in the figure. The link 3 corresponds to the connecting rod of a reciprocating steam engine. The driving crank CB revolves with uniform angular speed about the fixed centre C.</li><li>A sliding block attached to the crank pin at B slides along the slotted bar AP and thus causes AP to oscillate about the pivoted point A. A short link PR transmits the motion from AP to the ram which carries the tool and reciprocates along the line of stroke $R_1R_2$. The line of stroke of the ram (i.e. $R_1R_2$) is perpendicular to AC produced.</li></ul>
+<div class="grid"><figure><img class="w4" src="images/slotted_lever_a.webp" alt="Crank and slotted lever mechanism"><figcaption>Fig 30(a) – Crank and slotted lever mechanism.</figcaption></figure><figure><img class="w4" src="images/slotted_lever_b.webp" alt="Geometry of the slotted lever mechanism"><figcaption>Fig 30(b) – Geometry of the extreme positions.</figcaption></figure></div>
+<ul><li>In the extreme positions, $AP_1$ and $AP_2$ are tangential to the circle and the cutting tool is at the end of the stroke. The forward or cutting stroke occurs when the crank rotates from the position $CB_1$ to $CB_2$ (or through an angle $\beta$) in the clockwise direction. The return stroke occurs when the crank rotates from the position $CB_2$ to $CB_1$ (or through angle $\alpha$) in the clockwise direction. Since the crank has uniform angular speed, therefore,</li></ul>
+<div class="box eq">$$\frac{\text{Time of cutting stroke}}{\text{Time of return stroke}}=\frac{\beta}{\alpha}=\frac{\beta}{360^\circ-\beta}$$</div>
+<div class="box">
+<ul><li>$AC$ = length of fixed link</li><li>$AP_1$ = slotted lever length</li><li>$CB_1$ = crank length</li></ul>
+$$\tan\left(90^\circ-\frac{\alpha}{2}\right)=\frac{QP_1}{AP_1}\qquad \cos\frac{\alpha}{2}=\frac{B_1C}{AC}\qquad \text{Stroke length}=2\,(QP_1)$$</div>
+
+<h2 id="s10">10. Inversions and applications of the double slider crank kinematic chain</h2>
+<h3>1. Elliptical trammel</h3>
+<p>This is a device which is used for generating an elliptical profile. When the sliders reciprocate, the point C traces an elliptical path.</p>
+<figure><img class="w2" src="images/elliptical_trammel.webp" alt="Elliptical trammel with point C(x,y)"><figcaption>Fig 31 – Elliptical trammel.</figcaption></figure>
+<p>Let $(x,y)$ be the coordinates of the point C.</p>
+<div class="box eq">$$x = BC\cos\theta \;\Rightarrow\; \cos\theta=\frac{x}{BC}\qquad\quad y = AC\sin\theta \;\Rightarrow\; \sin\theta=\frac{y}{AC}$$
+$$\cos^2\theta+\sin^2\theta=1\;\Rightarrow\;\left(\frac{x}{BC}\right)^2+\left(\frac{y}{AC}\right)^2=1$$</div>
+<p>This is the equation of an ellipse. Hence the point C traces an elliptical path.</p>
+
+<h3>2. Scotch yoke mechanism</h3>
+<ul><li>This mechanism is used for converting rotary motion into a reciprocating motion. The inversion is obtained by fixing either the link 1 or link 3. In the figure, link 1 is fixed.</li><li>In this mechanism, when the link 2 (which corresponds to the crank) rotates about B as centre, the link 4 (which corresponds to a frame) reciprocates. The fixed link 1 guides the frame.</li></ul>
+<figure><img class="w3" src="images/scotch_yoke.webp" alt="Scotch yoke mechanism"><figcaption>Fig 32 – Scotch yoke mechanism: crank (link 2), slider (link 3), link 1 fixed, frame (link 4).</figcaption></figure>
+
+<h3>3. Oldham coupling</h3>
+<ul><li>An Oldham's coupling is used for connecting two parallel shafts whose axes are at a small distance apart. The shafts are coupled in such a way that if one shaft rotates, the other shaft also rotates at the same speed. This inversion is obtained by fixing the link 2, as shown in the figure.</li><li>If the distance between the axes of the shafts is constant, the centre of the intermediate piece will describe a circle of radius equal to the distance between the axes of the two shafts.</li><li>Therefore, the maximum sliding speed of each tongue along its slot is equal to the peripheral velocity of the centre of the disc along its circular path.</li></ul>
+<div class="grid"><figure><img class="w4" src="images/oldham_a.webp" alt="Oldham coupling: links 1, 3, 4 and slots"><figcaption>Fig 33(a) – Links 1, 3, 4 with their slots and tongues.</figcaption></figure><figure><img class="w3" src="images/oldham_b.webp" alt="Oldham coupling assembly"><figcaption>Fig 33(b) – Oldham coupling: flange (link 1), intermediate piece (link 4), flange (link 3), supporting frame (link 2).</figcaption></figure></div>
+<div class="box eq"><p>Let $\omega$ = angular velocity of each shaft in rad/s, and $r$ = distance between the axes of the shafts in metres.</p><p>Maximum sliding speed of each tongue (in m/s):</p>$$v=\omega\,r$$</div>
+
+<h2 id="s11">11. Universal or Hooke's joint</h2>
+<p>A Hooke’s joint is used to connect two shafts which are intersecting at a small angle, as shown in the figure. The end of each shaft is forked to a U-type and each fork provides two bearings for the arms of a cross. The arms of the cross are perpendicular to each other. The motion is transmitted from the driving shaft to the driven shaft through a cross. The inclination of the two shafts may be constant, but in actual practice it varies when the motion is transmitted.</p>
+<p>The main application of the universal or Hooke’s joint is found in the transmission from the gear box to the differential or back axle of automobiles. It is also used for transmission of power to different spindles of a multiple drilling machine. It is also used as a knee joint in milling machines.</p>
+<figure><img class="w2" src="images/hooke_joint.webp" alt="Hooke's joint: top view and front view"><figcaption>Fig 34 – Hooke’s joint: top view and front view.</figcaption></figure>
+<p>In case of automobiles, we use two Hooke’s joints, one at each end of the propeller shaft, connecting the gear box on one end and the differential on the other end. The top and front views connecting the two shafts by a universal joint are shown in the figure. Let the initial position of the cross be such that both arms lie in the plane of the paper in front view, while the arm AB attached to the driving shaft lies in the plane containing the axes of the two shafts.</p>
+<p>Let the driving shaft rotate through an angle $\theta$, so that the arm AB moves in a circle to a new position $A_1B_1$ as shown in front view. A little consideration will show that the arm CD will also move in a circle of the same size. This circle, when projected in the plane of paper, appears to be an ellipse. Therefore the arm CD takes a new position $C_1D_1$ on the ellipse, at an angle $\theta$. But the true angle must be on the circular path. To find the true angle, project the point $C_1$ horizontally to intersect the circle at $C_2$. Therefore the angle $COC_2$ (equal to $\varphi$) is the true angle turned by the driven shaft. Thus when the driving shaft turns through an angle $\theta$, the driven shaft turns through an angle $\varphi$. It may be noted that it is not necessary that $\varphi$ be greater than $\theta$ or less than $\theta$. At a particular point, it may be equal to $\theta$.</p>
+<p>The relation between the angular displacements of the driving and driven shafts is given from the above diagram:</p>
+<div class="box eq">$$\tan\theta=\cos\alpha\,\tan\varphi$$</div>
+
+<h3>Maximum and minimum speeds of the driven shaft</h3>
+<ol><li>For one complete revolution of the driven shaft, there are two points, i.e. at 0° and 180° (points 1 and 2 in the figure), where the speed of the driven shaft is <b>maximum</b>, and there are two points, i.e. at 90° and 270° (points 3 and 4), where the speed of the driven shaft is <b>minimum</b>.</li><li>Since there are two maximum and two minimum speeds of the driven shaft, there are four points when the speeds of the driven and driver shafts are the same. This is shown by points 5, 6, 7 and 8 in the figure.</li><li>Since the angular velocity of the driving shaft is usually constant, it is represented by a circle of radius $\omega$. The driven shaft has a variation in angular velocity, the maximum value being $\omega/\cos\alpha$ and the minimum value $\omega\cos\alpha$. Thus it is represented by an ellipse of semi-major axis $\omega/\cos\alpha$ and semi-minor axis $\omega\cos\alpha$, as shown in the figure.</li></ol>
+<figure><img class="w3" src="images/hooke_speed_ellipse.webp" alt="Polar velocity diagram of a Hooke's joint"><figcaption>Fig 35 – Polar velocity diagram: circle for the driving shaft (ω), ellipse for the driven shaft (ω₁ max, ω₁ min).</figcaption></figure>
+<div class="box eq">$$\frac{\omega_2}{\omega_1}=\frac{\cos\alpha}{1-\sin^2\alpha\,\cos^2\theta}$$</div>
+<p>The relations between the driving and driven shaft angular velocities are:</p>
+<ol type="i"><li>If $\dfrac{\omega_2}{\omega_1}=1$, then $\;\tan\theta=\mp\sqrt{\cos\alpha}$</li><li>If $\dfrac{\omega_2}{\omega_1}$ is minimum, then $\;\dfrac{\omega_2}{\omega_1}=\cos\alpha$</li><li>If $\dfrac{\omega_2}{\omega_1}$ is maximum, then $\;\dfrac{\omega_2}{\omega_1}=\dfrac{1}{\cos\alpha}$</li></ol>
+<p>For maximum angular acceleration of the driven shaft, the condition is</p>
+<div class="box eq">$$\cos 2\theta=\frac{2\sin^2\alpha}{2-2\sin^2\alpha}$$</div>
+</main>
+</div>
+<script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+    });
+</script></body></html>
