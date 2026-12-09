@@ -157,6 +157,67 @@ nav a:hover{text-decoration:underline}
     transform:translateY(-1px);
 }
 
+.resource-table-wrap{
+    overflow-x:auto;
+}
+
+.resource-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#ffffff;
+    border-radius:8px;
+    overflow:hidden;
+    font-size:15px;
+}
+
+.resource-table th{
+    background:#0b3d91;
+    color:#ffffff;
+    text-align:left;
+    padding:12px 15px;
+    font-weight:600;
+}
+
+.resource-table td{
+    padding:12px 15px;
+    border-bottom:1px solid #dce5ee;
+    vertical-align:middle;
+}
+
+.resource-table tr:last-child td{
+    border-bottom:none;
+}
+
+.resource-table tr:nth-child(even) td{
+    background:#f9fcff;
+}
+
+.resource-table td:first-child{
+    font-weight:600;
+    color:#073b70;
+    white-space:nowrap;
+}
+
+.resource-table td:last-child{
+    white-space:nowrap;
+}
+
+.table-link{
+    display:inline-block;
+    background:#0b3d91;
+    color:#ffffff;
+    padding:7px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+    transition:0.2s;
+}
+
+.table-link:hover{
+    background:#0f6ab4;
+}
+
 .project-number{
     color:#0b3d91;
     font-size:18px;
@@ -230,6 +291,7 @@ footer{
     .info-header{font-size:16px}
     .resource-buttons{flex-direction:column}
     .resource-btn{text-align:center}
+    .resource-table td:first-child{white-space:normal}
 }
 </style>
 </head>
@@ -308,13 +370,48 @@ footer{
             </div>
             <div class="resources">
                 <h3>📚 Project Resources</h3>
-                <div class="resource-buttons">
-                    <a class="resource-btn" href="https://customer-churn-ann-app-xqgvswiljhpojvzylejc7w.streamlit.app/" target="_blank" rel="noopener noreferrer">🚀 Churn Predictor App</a>
-                    <a class="resource-btn" href="https://github.com/dkpsir/customer-churn-ann-streamlit" target="_blank" rel="noopener noreferrer">💻 GitHub Repository</a>
-                    <a class="resource-btn" download="customer_churn.ipynb" href="project1/customer_churn.ipynb">📥 Download Python Code</a>
-                    <a class="resource-btn" href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn" target="_blank">📊 Dataset – Kaggle</a>
-                    <a class="resource-btn" href="project1/new_customer_data.csv">📥 New Customer Data</a>
-                    <a class="resource-btn" download="customer_churn_ppt.pdf" href="project1/customer_churn_ppt.pdf">📑 Project Presentation</a>
+                <div class="resource-table-wrap">
+                    <table class="resource-table">
+                        <thead>
+                            <tr>
+                                <th>Resource</th>
+                                <th>Description</th>
+                                <th>Link</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🚀 Churn Predictor App</td>
+                                <td>Interactive Streamlit web application powered by the trained ANN model to enter customer details and predict churn probability in real time.</td>
+                                <td><a class="table-link" href="https://customer-churn-ann-app-xqgvswiljhpojvzylejc7w.streamlit.app/" target="_blank" rel="noopener noreferrer">Click here to open</a></td>
+                            </tr>
+                            <tr>
+                                <td>💻 GitHub App Repository</td>
+                                <td>Complete Streamlit app source code and model files (<code>app.py</code>, <code>churn_utils.py</code>, <code>churn_model.keras</code>, <code>scaler.joblib</code>, <code>model_info.json</code>, <code>requirements.txt</code>).</td>
+                                <td><a class="table-link" href="https://github.com/dkpsir/customer-churn-ann-streamlit" target="_blank" rel="noopener noreferrer">Click here to open</a></td>
+                            </tr>
+                            <tr>
+                                <td>📥 Python Code (Notebook)</td>
+                                <td>Jupyter Notebook (<code>customer_churn.ipynb</code>) containing data preprocessing, ANN model training, and evaluation metrics.</td>
+                                <td><a class="table-link" download="customer_churn.ipynb" href="project1/customer_churn.ipynb">Click here to download</a></td>
+                            </tr>
+                            <tr>
+                                <td>📊 Dataset – Kaggle</td>
+                                <td>Original Telco Customer Churn dataset (7,043 customer records with demographic, service, and billing features).</td>
+                                <td><a class="table-link" href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn" target="_blank" rel="noopener noreferrer">Click here to open</a></td>
+                            </tr>
+                            <tr>
+                                <td>📥 New Customer Data</td>
+                                <td>Sample test dataset (<code>new_customer_data.csv</code>) for testing churn predictions on unseen customer records.</td>
+                                <td><a class="table-link" download="new_customer_data.csv" href="project1/new_customer_data.csv">Click here to download</a></td>
+                            </tr>
+                            <tr>
+                                <td>📑 Project Presentation</td>
+                                <td>Slide deck (<code>customer_churn_ppt.pdf</code>) summarizing project workflow, ANN architecture, and classification results.</td>
+                                <td><a class="table-link" download="customer_churn_ppt.pdf" href="project1/customer_churn_ppt.pdf">Click here to download</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
@@ -507,4 +604,3 @@ function toggleSection(header){
 
 </body>
 </html>
-```[cite: 7]
