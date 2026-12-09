@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinematics of Machines – Unit II | D. Kiran Prasad</title>
+<script>MathJax={tex:{inlineMath:[['$','$']]}}</script><script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+<style>
+:root{--bg:#f3f5fb;--card:#fff;--ink:#1e2433;--mut:#5f6b85;--ac:#4338ca;--ac2:#0f766e;--wa:#b45309;--bd:#d9def0;--bad:#ffe4e6;--hl:#e8eafd;--th:#4338ca;--zb:#f6f7ff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c2e;--ink:#e8ebf7;--mut:#9aa4c4;--ac:#9aa5ff;--ac2:#5eead4;--wa:#fbbf24;--bd:#2b3150;--bad:#4a1d2a;--hl:#222849;--th:#3a3f8f;--zb:#1d2238;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Georgia,'Times New Roman',serif}
+
+/* Common Top Header & Navigation */
+.site-header{background:linear-gradient(135deg,#0b3d91,#0f6ab4);color:#fff;padding:18px 8%;font-family:"Segoe UI",Arial,sans-serif}
+.site-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.site-brand h1{margin:0;font-size:38px;color:#fff}
+.site-brand p{margin:6px 0 0;font-size:18px;color:#fff}
+.site-header nav{margin-top:18px;display:flex;flex-wrap:wrap;gap:22px}
+.site-header nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.site-header nav a:hover{text-decoration:underline}
+
+.workspace{display:flex}
+.unit-nav{position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;width:240px;flex:none;padding:20px 16px;background:var(--card);border-right:1px solid var(--bd);font:14px/1.5 system-ui,sans-serif}
+.unit-nav b{display:block;margin-bottom:10px;font-size:15px;color:var(--ac)}.unit-nav a{display:block;padding:4px 8px;margin:1px 0;color:var(--mut);text-decoration:none;border-radius:4px}.unit-nav a:hover{color:var(--ac);background:var(--hl)}
+main{max-width:880px;width:100%;padding:24px 28px 80px;min-width:0}
+h1{font:700 2rem/1.2 system-ui,sans-serif;margin:.2em 0;color:var(--ac)}
+h2{font:700 1.4rem/1.3 system-ui,sans-serif;margin:2.2em 0 .6em;padding:.45em .8em;background:var(--hl);border-left:6px solid var(--ac);border-radius:0 6px 6px 0}
+h3{font:600 1.08rem system-ui,sans-serif;margin:1.5em 0 .4em;color:var(--ac2);border-bottom:2px solid var(--bd);padding-bottom:2px}
+h4{font:600 1rem system-ui,sans-serif;margin:1.2em 0 .3em;color:var(--ac)}
+p{max-width:78ch}
+main ul{list-style:none;padding-left:.2em;margin:.5em 0}main ul li{position:relative;padding-left:1.5em;margin:.4em 0}
+main ul li::before{content:"";position:absolute;left:.3em;top:.62em;width:.48em;height:.48em;border-radius:2px;background:var(--ac2);transform:rotate(45deg)}
+main ol{padding-left:1.7em}main ol li{margin:.4em 0;padding-left:.3em}main ol li::marker{color:var(--ac);font-weight:700}
+table{width:100%;table-layout:auto;border-collapse:collapse;font:clamp(11px,1.6vw,14px)/1.4 system-ui,sans-serif;margin:.6em 0;background:var(--card)}
+th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:var(--th);color:#fff;text-align:center}tr:nth-child(even) td{background:var(--zb)}
+.sc{overflow-x:auto}
+.box{background:color-mix(in srgb,var(--ac2) 8%,var(--card));border:1px solid var(--bd);border-left:5px solid var(--ac2);padding:10px 16px;margin:1em 0;border-radius:6px}
+.box.fix{border-left-color:var(--wa);background:color-mix(in srgb,var(--wa) 10%,var(--card))}.box.eq{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box mjx-container[display="true"]{margin:.5em 0 !important}
+details{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:6px;margin:1em 0;padding:4px 14px}
+summary{cursor:pointer;font:600 15px system-ui,sans-serif;padding:8px 0;color:var(--ac)}summary:focus-visible{outline:2px solid var(--ac)}
+figure{margin:1em 0;text-align:center}figure img{max-width:100%;height:auto;background:#fff;border-radius:6px;border:1px solid var(--bd)}
+figure img.w1{max-width:200px}figure img.w2{max-width:320px}figure img.w3{max-width:460px}figure img.w4{max-width:620px}
+figcaption{font:13px system-ui,sans-serif;color:var(--mut);margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;align-items:end}
+.res{font-weight:700;color:var(--ac2);background:color-mix(in srgb,var(--ac2) 12%,transparent);display:inline-block;padding:2px 10px;border-radius:4px}
+.note{font:13px system-ui,sans-serif;color:var(--mut)}
+.lbl{font:600 .95rem system-ui,sans-serif;color:var(--ac)}
+@media(max-width:900px){.site-brand h1{font-size:30px}}
+@media(max-width:820px){.workspace{display:block}.unit-nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--bd)}main{padding:16px}}
+</style></head><body>
+
+<header class="site-header">
+    <div class="site-top">
+        <div class="site-brand">
+            <h1>D. KIRAN PRASAD</h1>
+            <p>Educational Portal • Lecture Videos • Projects • Notes • Source Code</p>
+        </div>
+    </div>
+
+    <!-- Dynamic Navigation Bar Placeholder -->
+    <div id="nav-placeholder"></div>
+</header>
+
+<div class="workspace">
+<nav class="unit-nav" aria-label="Kinematics of Machines Unit II sections"><b>Kinematics of Machines · Unit II</b><a href="#s1">1 Absolute &amp; relative velocity</a><a href="#s2">2 Velocity vector &amp; graphical method</a><a href="#s3">3 Velocity of rubbing</a><a href="#s4">4 Instantaneous centre method</a><a href="#s5">5 Klein's construction</a></nav><main>
+<h1>Kinematics of Machines – Unit II: Velocity Analysis</h1>
+
+<h2 id="s1">1. Absolute and relative velocity</h2>
+<ul><li><b>Absolute velocity:</b> velocity of a point with respect to a fixed point (zero velocity point).</li></ul>
+<figure><img class="w2" src="images/va_formula.webp" alt="Crank O2A rotating with angular velocity omega 2"><figcaption>Fig 1 – Absolute velocity of A: $V_a=\omega_2\times r$, i.e. $V_a=\omega_2\times O_2A$.</figcaption></figure>
+<ul><li><b>Relative velocity:</b> velocity of a point with respect to another point ‘x’.</li></ul>
+<figure><img class="w3" src="images/rel_vel_fourbar.webp" alt="Four bar mechanism O2 A B O4"><figcaption>Fig 2 – Example: $V_{ba}$ → velocity of point B with respect to A.</figcaption></figure>
+<div class="grid"><div class="box eq"><p>$V_{ba}$ and $V_{ab}$ are equal in magnitude but opposite in direction.</p></div><figure style="margin:0"><img class="w3" src="images/link_ab.webp" alt="Link 3 with points A and B"></figure></div>
+<div class="grid"><div class="box eq"><p>$V_b$ → <b>absolute velocity</b> is the velocity of B with respect to $O_4$ (fixed point, zero velocity point).</p></div><figure style="margin:0"><img class="w1" src="images/abs_vel_b.webp" alt="Point B on a link rotating about O4"></figure></div>
+<div class="box fix"><p><b>Note:</b> Capital letters are used for the configuration diagram. Small letters are used for the velocity vector diagram.</p></div>
+
+<h2 id="s2">2. Velocity vector and graphical method</h2>
+<p>Velocity analysis of any mechanism can be carried out by various methods:</p>
+<ol><li>By graphical method</li><li>By relative velocity method</li><li>By instantaneous method</li></ol>
+<h3>Velocity vector</h3>
+<figure><img class="w2" src="images/vel_crank.webp" alt="Crank O2A with angular velocity omega 2"><figcaption>Fig 3 – Crank $O_2A$ rotating with $\omega_2$.</figcaption></figure>
+<div class="sc"><table><tr><th>Velocity</th><th>Line of action</th><th>Direction</th><th>Magnitude</th></tr><tr><td>$V_{ao_2}$ ($o_2a$)</td><td>Perpendicular to OA through ‘o’</td><td style="text-align:center">↘</td><td>$(\omega_{O_2A}\times O_2A)$</td></tr></table></div>
+<figure><img class="w2" src="images/vec_oa.webp" alt="Velocity vector o2 a"><figcaption>Fig 4 – Velocity vector $V_{ao_2}$ drawn from $o_2$ to $a$.</figcaption></figure>
+
+<h3>Graphical method</h3>
+<p>The following points are to be considered while solving problems by this method.</p>
+<ol><li>Draw the configuration diagram to a suitable scale.</li><li>Locate all fixed points in a mechanism as a common point in the velocity diagram.</li><li>Choose a suitable scale for the vector diagram of velocity.</li><li>The velocity vector of each rotating link is perpendicular ($\perp^r$) to the link.</li><li>Velocity of each link in a mechanism has both magnitude and direction. Start from a point whose magnitude and direction are known.</li><li>The points of the velocity diagram are indicated by small letters.</li></ol>
+
+<h3>Example 1 – Four-bar mechanism</h3>
+<div class="box"><p>In a four bar chain ABCD, link AD is fixed and is 15 cm long. The crank AB is 4 cm long and rotates at 180 rpm (cw) while link CD, which rotates about D, is 8 cm long. BC = AD and ∠BAD = 60°. Find the angular velocity of link CD.</p></div>
+<figure><img class="w3" src="images/fourbar_config.webp" alt="Four bar chain ABCD configuration diagram"><figcaption>Fig 5 – Configuration diagram.</figcaption></figure>
+<h4>Velocity vector diagram</h4>
+<div class="box eq">$$V_b=\omega r=\omega_{ba}\times AB=\frac{2\pi\times120}{60}\times4=50.24\ \text{cm/sec}$$</div>
+<p>Choose a suitable scale: &nbsp;<span class="res">1 cm = 20 m/s = $\overrightarrow{ab}$</span></p>
+<figure><img class="w3" src="images/fourbar_velocity.webp" alt="Velocity vector diagram a d b c"><figcaption>Fig 6 – Velocity vector diagram.</figcaption></figure>
+<div class="box eq">$$V_{cb}=\overrightarrow{bc}\qquad V_c=\overrightarrow{dc}=38\ \text{cm/sec}=V_{cd}$$
+<p>We know that $V=\omega R$:</p>
+$$V_{cd}=\omega_{CD}\times CD\qquad\Rightarrow\qquad \omega_{CD}=\frac{V_{cd}}{CD}=\frac{38}{8}=\mathbf{4.75}\ \text{rad/sec (cw)}$$</div>
+
+<h2 id="s3">3. Velocity of rubbing</h2>
+<p>Two links of a mechanism having a turning point will be connected by pins. When the links are in motion they rub against the pin surface. The velocity of rubbing of pins depends on the angular velocity of the links relative to each other as well as direction.</p>
+<p>For example: in a four bar mechanism we have pins at points A, B, C and D.</p>
+<div class="box eq">$$V_{ra}=\omega_{ab}\times\text{radius of pin A}\ (r_{pa})$$</div>
+<ul><li>The <b>+ sign</b> is used when $\omega_{ab}$ is CW and $\omega_{bc}$ is CCW, i.e. when the angular velocities are in opposite directions use the + sign; when the angular velocities are in the same direction use the − sign.</li></ul>
+<div class="box eq">$$V_{rb}=(\omega_{ab}+\omega_{bc})\,r_{pb}$$ $$V_{rc}=(\omega_{bc}+\omega_{cd})\,r_{pc}$$ $$V_{rd}=\omega_{cd}\,r_{pd}$$</div>
+
+<h2 id="s4">4. Instantaneous centre method</h2>
+<p>To explain the instantaneous centre, let us consider a plane body P having a non-linear motion relative to another body q. Consider two points A and B on body P having velocities $V_a$ and $V_b$ respectively in the direction shown.</p>
+<figure><img class="w3" src="images/ic_fig1.webp" alt="Body P with points A and B and centre I"><figcaption>Fig 7 – Instantaneous centre I of body P.</figcaption></figure>
+<p>If a line is drawn perpendicular ($\perp^r$) to $V_a$ at A, the body can be imagined to rotate about some point on the line. Similarly, the centre of rotation of the body also lies on a line perpendicular to the direction of $V_b$ at B. If the intersection of the two lines is at I, the body P will be rotating about I at that instant. The point I is known as the <b>instantaneous centre of rotation</b> for the body P. The position of the instantaneous centre changes with the motion of the body.</p>
+<figure><img class="w3" src="images/ic_fig2.webp" alt="Perpendiculars meeting outside the body"><figcaption>Fig 8 – The perpendiculars from A and B meet outside the body P.</figcaption></figure>
+<p>In case the perpendicular lines drawn from A and B meet outside the body P, it is as shown in Fig 8.</p>
+<figure><img class="w3" src="images/ic_fig3.webp" alt="Parallel velocities, centre at infinity"><figcaption>Fig 9 – Instantaneous centre at infinity (linear motion).</figcaption></figure>
+<p>If the directions of $V_a$ and $V_b$ are parallel, the perpendiculars at A and B meet at ∞. This is the case when the body has linear motion.</p>
+
+<h3>Number of instantaneous centres</h3>
+<p>The number of instantaneous centres in a mechanism depends upon the number of links. If $N$ is the number of instantaneous centres and $n$ is the number of links:</p>
+<div class="box eq">$$N=\frac{n(n-1)}{2}$$</div>
+
+<h3>Types of instantaneous centres</h3>
+<p>There are three types of instantaneous centres, namely <b>fixed</b>, <b>permanent</b> and <b>neither fixed nor permanent</b>.</p>
+<p>Example: four bar mechanism, $n=4$.</p>
+<div class="box eq">$$N=\frac{n(n-1)}{2}=\frac{4(4-1)}{2}=6$$</div>
+<figure><img class="w3" src="images/ic_fourbar.webp" alt="Instantaneous centres of a four bar mechanism"><figcaption>Fig 10 – Instantaneous centres of a four bar mechanism.</figcaption></figure>
+<div class="sc"><table><tr><th>Type</th><th>Instantaneous centres</th></tr><tr><td>Fixed</td><td>$I_{12}$, $I_{14}$</td></tr><tr><td>Permanent</td><td>$I_{23}$, $I_{34}$</td></tr><tr><td>Neither fixed nor permanent</td><td>$I_{13}$, $I_{24}$</td></tr></table></div>
+
+<h3>Arnold Kennedy theorem of three centres</h3>
+<div class="box eq"><p><b>Statement:</b> If three bodies have motion relative to each other, their instantaneous centres should lie in a straight line.</p></div>
+<h4>Proof</h4>
+<figure><img class="w3" src="images/kennedy_proof.webp" alt="Proof of Kennedy's theorem"><figcaption>Fig 11 – Proof of Kennedy’s theorem.</figcaption></figure>
+<p>Consider a three link mechanism with link 1 being the fixed link, link 2 rotating about $I_{12}$ and link 3 rotating about $I_{13}$. Hence, $I_{12}$ and $I_{13}$ are the instantaneous centres for link 2 and link 3. Let us assume that the instantaneous centre of links 2 and 3 is at point A, i.e. $I_{23}$. Point A is a coincident point on link 2 and link 3.</p>
+<p>Considering A on link 2, the velocity of A with respect to $I_{12}$ will be a vector $V_{A2}$ perpendicular to link $AI_{12}$. Similarly for point A on link 3, the velocity of A with respect to $I_{13}$ will be perpendicular to $AI_{13}$. It is seen that the velocity vectors $V_{A2}$ and $V_{A3}$ are in different directions, which is impossible. Hence, the instantaneous centre of the two links cannot be at the assumed position.</p>
+<p>It can be seen that when $I_{23}$ lies on the line joining $I_{12}$ and $I_{13}$, $V_{A2}$ and $V_{A3}$ will be the same in magnitude and direction. Hence, for the three links to be in relative motion all three centres should lie in the same straight line.</p>
+
+<h3>Steps to locate instantaneous centres</h3>
+<ol><li><b>Step 1:</b> Draw the configuration diagram.</li><li><b>Step 2:</b> Identify the number of instantaneous centres.</li><li><b>Step 3:</b> Identify the instantaneous centres by the circle diagram.</li><li><b>Step 4:</b> Locate all the instantaneous centres by making use of Kennedy’s theorem.</li></ol>
+
+<h3>Example 2 – Slider crank mechanism</h3>
+<div class="box"><p>A slider crank mechanism has lengths of crank and connecting rod equal to 200 mm and 200 mm respectively. Locate all the instantaneous centres of the mechanism for the position of the crank when it has turned through 30° from IDC. Also find the velocity of the slider and the angular velocity of the connecting rod if the crank rotates at 40 rad/sec.</p></div>
+<p><b>Step 1:</b> Draw the configuration diagram to a suitable scale.</p>
+<p><b>Step 2:</b> Determine the number of links in the mechanism and find the number of instantaneous centres.</p>
+<div class="box eq">$$N=\frac{n(n-1)}{2},\qquad n=4\ \text{links}\qquad N=\frac{4(4-1)}{2}=6$$</div>
+<figure><img class="w4" src="images/slider_ic_config.webp" alt="Slider crank configuration with instantaneous centres"><figcaption>Fig 12 – Slider crank mechanism with its instantaneous centres.</figcaption></figure>
+<p><b>Step 3:</b> Identify the instantaneous centres.</p>
+<div class="grid"><div><ul><li>Since it is a 4-bar link, the resulting figure will be a square.</li><li>Locate the fixed and permanent instantaneous centres. To locate the neither fixed nor permanent instantaneous centres, use Kennedy’s three centres theorem.</li></ul></div><figure style="margin:0"><img class="w2" src="images/ic_square.webp" alt="Circle (square) diagram for four links"><figcaption>Fig 13 – Square diagram of the six centres.</figcaption></figure></div>
+<p><b>Step 4:</b> Velocity of different points.</p>
+<div class="box eq">$$V_a=\omega_2\,AI_{12}=40\times0.2=8\ \text{m/s}$$ <p>also $V_a=\omega_3\times AI_{13}$, therefore</p> $$\omega_3=\frac{V_a}{AI_{13}}\qquad V_b=\omega_3\times BI_{13}=\text{velocity of slider}$$</div>
+
+<h2 id="s5">5. Klein's construction</h2>
+<p>This method helps us to draw the velocity and acceleration diagrams on the construction diagram itself. The crank of the configuration diagram represents the velocity and acceleration line of the moving end (crank).</p>
+<figure><img class="w3" src="images/klein_config.webp" alt="Slider crank, crank 200, connecting rod 800, 45 degrees"><figcaption>Fig 14 – Configuration: OA = 200, AB = 800, crank angle 45°.</figcaption></figure>
+<h3>To draw the velocity vector diagram</h3>
+<ul><li>Link OA represents the velocity vector of A with respect to O.</li></ul>
+<div class="box eq">$$V_{oa}=oa=\omega r=\omega\,OA$$</div>
+<ul><li>Draw a line perpendicular at O, extend the line BA to meet this perpendicular line at b. $oab$ is the velocity vector diagram rotated through 90° opposite to the rotation of the crank.</li></ul>
+<figure><img class="w4" src="images/klein_velocity.webp" alt="Klein's velocity diagram oab"><figcaption>Fig 15 – Klein’s velocity diagram (left) and the corresponding vector diagram o-a-b (right).</figcaption></figure>
+<h3>Acceleration diagram</h3>
+<p>The line representing crank OA represents the acceleration of A with respect to O. To draw the acceleration diagram follow the steps given below.</p>
+<ul><li>Draw a circle with OA as radius and A as centre.</li><li>Draw another circle with AB as diameter.</li><li>The two circles intersect each other at two points C and D.</li><li>Join C and D to meet OB at $b_1$ and AB at E.</li></ul>
+<p>$O_1,\ a_1,\ ba_1$ and $b_1$ is the required acceleration diagram rotated through 180°.</p>
+<figure><img class="w4" src="images/klein_accel.webp" alt="Klein's acceleration diagram"><figcaption>Fig 16 – Klein’s acceleration diagram (red) and the acceleration vector polygon (blue): $f_a$, $f_b$, $f_{ab}$, $f^t_{ab}$, $f^c_{ab}$.</figcaption></figure>
+</main>
+</div>
+<script>
+// Load dynamic navbar from root folder
+fetch('/navbar.html')
+    .then(response => {
+        if (!response.ok) throw new Error('Navbar fetch failed');
+        return response.text();
+    })
+    .then(data => {
+        document.getElementById('nav-placeholder').innerHTML = data;
+    })
+    .catch(() => {
+        document.getElementById('nav-placeholder').innerHTML =
+            '<nav class="common-nav"><a href="/index.html">Home</a></nav>';
+    });
+</script></body></html>
