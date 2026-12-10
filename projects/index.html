@@ -119,6 +119,72 @@ nav a:hover{text-decoration:underline}
     margin-bottom:7px;
 }
 
+.info-content h4{
+    color:#0b3d91;
+    font-size:18px;
+    margin:16px 0 8px;
+}
+
+.info-content h4:first-child{
+    margin-top:0;
+}
+
+.info-content code{
+    background:#eef3f8;
+    padding:1px 6px;
+    border-radius:4px;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:15px;
+}
+
+.info-content p.note{
+    font-size:15.5px;
+    color:#4b6073;
+    margin:10px 0 4px;
+}
+
+/* ---------- INFO TABLES (inside expandable sections) ---------- */
+.info-table-wrap{
+    overflow-x:auto;
+    margin:10px 0 6px;
+}
+
+.info-table{
+    width:100%;
+    border-collapse:collapse;
+    background:#ffffff;
+    font-size:15px;
+    line-height:1.5;
+}
+
+.info-table th{
+    background:#0b3d91;
+    color:#ffffff;
+    text-align:left;
+    padding:11px 14px;
+    font-weight:600;
+}
+
+.info-table td{
+    padding:11px 14px;
+    border-bottom:1px solid #dce5ee;
+    vertical-align:top;
+}
+
+.info-table tr:nth-child(even) td{
+    background:#f9fcff;
+}
+
+.info-table td:first-child{
+    font-weight:600;
+    color:#073b70;
+}
+
+.info-table tr.hl td{
+    background:#e3f4e8;
+    font-weight:600;
+}
+
 /* ---------- RESOURCES ---------- */
 .resources{
     margin-top:25px;
@@ -289,6 +355,7 @@ footer{
     .project-card{padding:18px}
     .project-title{font-size:22px}
     .info-header{font-size:16px}
+    .info-content{padding:14px 14px}
     .resource-buttons{flex-direction:column}
     .resource-btn{text-align:center}
     .resource-table td:first-child{white-space:normal}
@@ -319,16 +386,21 @@ footer{
                 <div class="project-number">PROJECT 1</div>
                 <div class="project-title">Customer Churn Prediction Using Artificial Neural Network</div>
                 <div class="project-summary-description">
-                    This project develops an Artificial Neural Network (ANN) to predict whether a
-                    telecom customer is likely to churn or remain with the service. The project uses
-                    customer demographic, service, account and payment information, followed by data
-                    preprocessing, model development and performance evaluation using classification
-                    metrics.
+                    This project builds an Artificial Neural Network (ANN) to predict whether a telecom
+                    customer will leave (churn) or stay, using the Telco Customer Churn data (7,043
+                    customers). The notebook goes beyond a single model: it starts from a perceptron
+                    baseline, compares activation functions, loss functions, gradient-descent variants and
+                    optimizers, includes a backpropagation implementation written from scratch, tests
+                    regularization methods, and handles the class imbalance with class weights and a tuned
+                    decision threshold. The final model is compared with Logistic Regression, Random Forest
+                    and SVM and deployed as a live Streamlit app.
                 </div>
             </div>
             <span class="project-main-plus">+</span>
         </div>
         <div class="project-details">
+
+            <!-- 1 -->
             <div class="info-box">
                 <div class="info-header" onclick="toggleSection(this)">
                     <span>1. Project Objective &amp; Dataset</span>
@@ -336,12 +408,15 @@ footer{
                 </div>
                 <div class="info-content">
                     <ul>
-                        <li>The objective of the project is to predict whether a telecom customer is likely to <b>churn</b> or stay.</li>
-                        <li>The project uses the <b>Telco Customer Churn Dataset</b>.</li>
-                        <li>The dataset contains <b>7,043 customer records</b> with 21 original features.</li>
+                        <li>Predict whether a telecom customer is likely to <b>churn</b> or stay, using 20 customer attributes: demographics, subscribed services, contract type and billing details.</li>
+                        <li>The project uses the <b>Telco Customer Churn Dataset</b>: <b>7,043 customer records</b> with 21 columns. After removing 11 records with a blank <code>TotalCharges</code> value, <b>7,032</b> records remain.</li>
+                        <li>The data is <b>imbalanced</b>: only about <b>27 %</b> of the customers churn. A model that always predicts &ldquo;stays&rdquo; would already be about 73 % accurate, so accuracy alone is misleading. The project therefore also reports <b>precision, recall, F1-score and AUC</b>.</li>
+                        <li>Besides building the final model, the project studies <i>why</i> each design choice (activation, loss, optimizer, regularization) is made, by comparing alternatives on the same data.</li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 2 -->
             <div class="info-box">
                 <div class="info-header" onclick="toggleSection(this)">
                     <span>2. Data Preprocessing &amp; Analysis</span>
@@ -349,25 +424,143 @@ footer{
                 </div>
                 <div class="info-content">
                     <ul>
-                        <li>Unnecessary customer identification information is removed.</li>
-                        <li>Missing and inconsistent values are handled.</li>
-                        <li>Categorical variables are converted into numerical form.</li>
+                        <li><b>Cleaning:</b> the <code>customerID</code> column is removed, <code>TotalCharges</code> is converted from text to numbers, and the 11 blank records (all with tenure&nbsp;=&nbsp;0) are dropped. Records are <b>not</b> removed as &ldquo;duplicates&rdquo;, because different customers can share identical attributes.</li>
+                        <li><b>Encoding:</b> Yes/No columns and gender become 1/0; internet service, contract and payment method are one-hot encoded. This gives <b>26 numeric input features</b>.</li>
+                        <li><b>Splitting:</b> the data is split <b>70 % / 15 % / 15 %</b> into training (4,922), validation (1,055) and test (1,055) sets, keeping the same churn rate in each part.</li>
+                        <li><b>Scaling:</b> tenure, monthly charges and total charges are scaled to 0&ndash;1 using the <b>training data only</b>, so no information from the validation or test rows leaks into training.</li>
+                        <li><b>Exploration:</b> charts of tenure, monthly charges and churn rate by contract type show that short-tenure, month-to-month customers churn the most.</li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 3 -->
             <div class="info-box">
                 <div class="info-header" onclick="toggleSection(this)">
-                    <span>3. ANN Model Development</span>
+                    <span>3. How the Notebook Works &ndash; Section by Section</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <p>The notebook is organised as a step-by-step experiment. Each section changes only one thing, so the effect of that choice is easy to see.</p>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Section</th><th>What it does</th></tr></thead>
+                            <tbody>
+                                <tr><td>Setup &amp; shared module</td><td>Fixes the random seeds and writes <code>churn_utils.py</code>, which holds the cleaning and encoding steps. The notebook, the new-customer predictions and the Streamlit app all use this same file, so training and prediction always process data identically.</td></tr>
+                                <tr><td>Data exploration</td><td>Loads and cleans the data, shows the churn rate, and plots tenure, monthly charges and churn by contract type.</td></tr>
+                                <tr><td>Encode, split &amp; scale</td><td>Converts the data to 26 numeric features, creates the train / validation / test split and scales the numeric columns using training data only.</td></tr>
+                                <tr><td>Perceptron baseline</td><td>Trains a single perceptron and plots its errors per epoch. The errors never reach zero, which shows the churn classes cannot be separated by one straight line and hidden layers are needed.</td></tr>
+                                <tr><td>Activation functions &amp; architecture</td><td>Plots step, sigmoid, tanh and ReLU, prints the network summary with a hand count of the parameters, and compares ReLU, tanh and sigmoid as hidden-layer activations.</td></tr>
+                                <tr><td>Loss functions</td><td>Trains the same network with binary cross-entropy, MSE, MAE and Huber loss and compares the validation results.</td></tr>
+                                <tr><td>Gradient descent variants</td><td>Compares batch, stochastic and mini-batch gradient descent on number of updates, training time and validation loss.</td></tr>
+                                <tr><td>Backpropagation from scratch</td><td>A NumPy network with hand-written backpropagation. A gradient check compares its gradients with numerical gradients to prove the code is correct, and the network is then trained on the data.</td></tr>
+                                <tr><td>Optimizers</td><td>Compares SGD, SGD with Nesterov momentum, Adagrad, Adadelta, RMSprop and Adam, with training and validation loss curves.</td></tr>
+                                <tr><td>Regularization</td><td>Uses a larger network to show overfitting, then tests L1, L2, dropout, batch normalization and early stopping. The configuration with the best validation AUC is selected automatically.</td></tr>
+                                <tr><td>Imbalance &amp; final model</td><td>Retrains the selected configuration with class weights, then chooses the decision threshold that gives the best F1-score on the validation set.</td></tr>
+                                <tr><td>Test evaluation &amp; comparison</td><td>Evaluates on the test set once: classification report, confusion matrix and ROC curve. Logistic Regression, Random Forest and SVM are trained on the same split for a fair comparison.</td></tr>
+                                <tr><td>Deployment</td><td>Saves the model, scaler and threshold; predicts churn for new customers from a CSV file into an Excel report; and writes the Streamlit app.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>4. ANN Model Development</span>
                     <span class="plus">+</span>
                 </div>
                 <div class="info-content">
                     <ul>
-                        <li>The processed customer data is used to develop an <b>Artificial Neural Network (ANN)</b>.</li>
-                        <li>Hidden layers use the <b>ReLU</b> activation function.</li>
-                        <li>The output layer contains one neuron with <b>Sigmoid</b> activation.</li>
+                        <li>The final <b>Artificial Neural Network (ANN)</b> has <b>26 inputs</b>, two hidden layers of <b>64 and 32 neurons</b> with the <b>ReLU</b> activation, and one output neuron with <b>Sigmoid</b> activation that gives the churn probability.</li>
+                        <li>It is trained with the <b>Adam</b> optimizer and <b>binary cross-entropy</b> loss, using mini-batches of 32 samples.</li>
+                        <li><b>Class weights</b> make a missed churner count more than a missed loyal customer, and <b>early stopping</b> stops training when the validation loss stops improving and restores the best weights.</li>
+                        <li>The regularization setting was <b>not fixed in advance</b>: several options were trained and compared, and early stopping gave the best validation AUC (0.853).</li>
+                        <li>The decision threshold is tuned on the validation set (best value <b>0.58</b>) instead of always using 0.5.</li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 5 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>5. Experiments &amp; Key Findings</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <p>All the experiments below are judged on the <b>validation set</b>, so the test set stays untouched until the final evaluation.</p>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Experiment</th><th>What was observed</th></tr></thead>
+                            <tbody>
+                                <tr><td>Perceptron baseline</td><td>The number of misclassified training samples never fell below roughly 1,000 out of 4,922, so the churn classes are <b>not linearly separable</b>.</td></tr>
+                                <tr><td>Activation functions</td><td>Sigmoid hidden units gave the best result (F1 0.624, AUC 0.854), ahead of tanh (F1 0.572, AUC 0.849) and ReLU (F1 0.570, AUC 0.843).</td></tr>
+                                <tr><td>Loss functions</td><td>All four losses reached a similar AUC (0.841&ndash;0.844). MAE and Huber found more churners at the 0.5 threshold (recall 0.566 and 0.587) than cross-entropy (0.491).</td></tr>
+                                <tr><td>Gradient descent</td><td>Batch GD made only 10 updates and was still far from converged (validation loss 0.578). Stochastic GD made 49,220 updates, took 92 s and its validation loss drifted upward (0.434). Mini-batch GD reached the best validation loss (0.411) in 4.3 s.</td></tr>
+                                <tr><td>Backpropagation from scratch</td><td>The gradient check passed with a maximum relative error of 1.06&times;10<sup>&minus;7</sup>. The hand-written network reached 0.817 validation accuracy and 0.853 AUC.</td></tr>
+                                <tr><td>Optimizers</td><td>All six optimizers reached a similar best validation loss (about 0.41). Adam, RMSprop and Adadelta reached it in 8&ndash;9 epochs, Nesterov in 10, while plain SGD and Adagrad needed all 40. After that, the fast optimizers began to overfit.</td></tr>
+                                <tr><td>Regularization</td><td>Without regularization the gap between validation and training loss was large (0.373), a clear sign of overfitting. Early stopping reduced the gap to 0.026 and gave the best AUC (0.853). Batch normalization performed worst here (gap 1.123, AUC 0.760).</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>6. Final Results on the Test Set</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <h4>Effect of class weights and threshold tuning (ANN)</h4>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC</th></tr></thead>
+                            <tbody>
+                                <tr><td>No class weights, threshold 0.5</td><td>0.791</td><td>0.636</td><td>0.500</td><td>0.560</td><td>0.823</td></tr>
+                                <tr><td>Class-weighted, threshold 0.5</td><td>0.752</td><td>0.523</td><td>0.721</td><td>0.607</td><td>0.822</td></tr>
+                                <tr class="hl"><td>Class-weighted, tuned threshold 0.58 (final)</td><td>0.768</td><td>0.554</td><td>0.639</td><td>0.594</td><td>0.822</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="note">Class weights raise recall from 0.500 to 0.721 at the cost of accuracy. The threshold chosen on the validation set (0.58) trades some of that recall for precision.</p>
+
+                    <h4>ANN compared with classical machine learning models</h4>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC</th></tr></thead>
+                            <tbody>
+                                <tr><td>Random Forest</td><td>0.758</td><td>0.534</td><td>0.707</td><td>0.608</td><td>0.826</td></tr>
+                                <tr class="hl"><td>ANN (final, tuned threshold)</td><td>0.768</td><td>0.554</td><td>0.639</td><td>0.594</td><td>0.822</td></tr>
+                                <tr><td>Logistic Regression</td><td>0.721</td><td>0.484</td><td>0.764</td><td>0.593</td><td>0.821</td></tr>
+                                <tr><td>SVM (RBF)</td><td>0.722</td><td>0.485</td><td>0.761</td><td>0.592</td><td>0.798</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul>
+                        <li>For the churn class the final ANN gets <b>precision 0.55 and recall 0.64</b> (F1 0.59). Of 280 customers who actually churned in the test set, about 64 % are identified.</li>
+                        <li>The ANN performs about the <b>same as Logistic Regression and Random Forest</b> (AUC 0.82 for each). On a small table of customer attributes, a simple model is often as good as a neural network; neural networks show their strength on large or unstructured data such as images, text and sequences.</li>
+                        <li>The ANN's accuracy (0.768) is only slightly above the 73 % majority-class baseline, which is why recall, precision and F1 are reported along with it.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 7 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>7. Real-time Prediction</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><b>Streamlit web app:</b> enter a customer's details (tenure, contract, services, monthly and total charges, etc.) and click <b>Predict</b> to get the churn probability, a progress bar and a high-risk or low-risk message based on the tuned threshold.</li>
+                        <li><b>Batch prediction:</b> the notebook reads a CSV file of new customers (<code>new_customer_data.csv</code>), predicts each one and saves an Excel report with the churn probability, the prediction (0/1) and a <b>Low / Medium / High</b> risk level.</li>
+                        <li>Both use the same saved files (<code>churn_model.keras</code>, <code>scaler.joblib</code>, <code>model_info.json</code>) and the same <code>churn_utils.py</code> pre-processing as training.</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="resources">
                 <h3>📚 Project Resources</h3>
                 <div class="resource-table-wrap">
@@ -392,7 +585,7 @@ footer{
                             </tr>
                             <tr>
                                 <td>📥 Python Code (Notebook)</td>
-                                <td>Jupyter Notebook (<code>customer_churn.ipynb</code>) containing data preprocessing, ANN model training, and evaluation metrics.</td>
+                                <td>Jupyter Notebook (<code>customer_churn.ipynb</code>) with the complete workflow: preprocessing, perceptron baseline, comparison of activations, losses, gradient descent variants and optimizers, backpropagation from scratch, regularization, class-imbalance handling, comparison with classical models, and model deployment.</td>
                                 <td><a class="table-link" download="customer_churn.ipynb" href="project1/customer_churn.ipynb">Click here to download</a></td>
                             </tr>
                             <tr>
@@ -416,6 +609,7 @@ footer{
             </div>
         </div>
     </div>
+
 
     <!-- PROJECT 2 -->
     <div class="project-card">
