@@ -137,6 +137,15 @@ nav a:hover{text-decoration:underline}
     font-size:15px;
 }
 
+.info-content img{
+    max-width:100%;
+    height:auto;
+    border:1px solid #dce5ee;
+    border-radius:8px;
+    margin:6px 0 4px;
+    display:block;
+}
+
 .info-content p.note{
     font-size:15.5px;
     color:#4b6073;
@@ -616,15 +625,22 @@ footer{
         <div class="project-summary" onclick="toggleProject(this)">
             <div class="project-summary-text">
                 <div class="project-number">PROJECT 2</div>
-                <div class="project-title">Weather Prediction using Linear Regression</div>
+                <div class="project-title">Weather Prediction using an Artificial Neural Network (MLP)</div>
                 <div class="project-summary-description">
-                    This project uses historical weather records from multiple stations to predict
-                    average temperature, minimum temperature, maximum temperature and rainfall.
+                    This project uses daily records from weather stations (2015&ndash;2025) to predict
+                    average, minimum and maximum temperature and rainfall, and to decide whether it will
+                    <b>rain or not</b>. One ANN design (an MLP with ReLU, L2 regularization, the Adam
+                    optimizer and early stopping) is built for both tasks and compared with Linear
+                    Regression for the weather values and Logistic Regression for rain / no rain. The
+                    models are tested on the most recent period of data, which they never saw during
+                    training.
                 </div>
             </div>
             <span class="project-main-plus">+</span>
         </div>
         <div class="project-details">
+
+            <!-- 1 -->
             <div class="info-box">
                 <div class="info-header" onclick="toggleSection(this)">
                     <span>1. Project Objective &amp; Dataset</span>
@@ -632,15 +648,140 @@ footer{
                 </div>
                 <div class="info-content">
                     <ul>
-                        <li>Develop a <b>data-driven weather prediction system</b> using Linear Regression.</li>
-                        <li>Uses daily records from multiple weather stations.</li>
+                        <li>Develop a <b>data-driven weather prediction system</b> with an Artificial Neural Network and test whether it does better than simple linear models.</li>
+                        <li><b>Task A &ndash; Regression:</b> predict average temperature, minimum temperature, maximum temperature and rainfall (mm) for a given date and station. The ANN is compared with <b>Linear Regression</b>.</li>
+                        <li><b>Task B &ndash; Classification:</b> predict whether it will <b>rain or not</b> on a given date and station. The ANN is compared with <b>Logistic Regression</b>.</li>
+                        <li>The dataset (Excel file) contains daily records from many weather stations with the date, station name, average / minimum / maximum temperature and rainfall, from <b>1 January 2015 to 10 February 2025</b>. There are about 81,000 records; <b>59,244</b> remain after removing the 21,885 rows with a missing rainfall value.</li>
+                        <li>A day counts as a <b>rain day</b> if rainfall is more than 0.1 mm. About <b>46.5 %</b> of the days are rain days and 53.5 % are dry, so the two classes are fairly balanced and accuracy is a meaningful measure here.</li>
                     </ul>
                 </div>
             </div>
+
+            <!-- 2 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>2. Data Preprocessing &amp; Features</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><b>Cleaning:</b> records are sorted by station and date. Missing temperatures are filled by interpolation <i>within the same station</i> (gaps up to 2 days), then with that station's average. Rows with missing rainfall are removed, because a missing reading is not the same as &ldquo;no rain&rdquo;.</li>
+                        <li><b>Inputs:</b> the <b>year</b> (long-term trend), the <b>season</b> as the sine and cosine of the day of the year (so 31 December and 1 January are close together), and one <b>one-hot column per station</b> (a station number would wrongly imply an order).</li>
+                        <li><b>Chronological split:</b> the oldest 70 % of the days are used for training (29,870 rows, 2015-01-01 to 2022-09-23), the next 15 % for validation (14,756 rows, up to 2023-12-01) and the latest 15 % for testing (14,618 rows, 2023-12-02 to 2025-02-10). A random split would mix neighbouring days into both sets and give over-optimistic scores; here every model is tested on days that come <b>after</b> its training days.</li>
+                        <li><b>Scaling:</b> the year and the four targets are standardized using the training data only, so rainfall (mm) does not overpower temperature (&deg;C) during training. Predictions are converted back to the original units.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>3. ANN Model Development</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <p>The same network design is used for both tasks; only the output layer and loss change.</p>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Part</th><th>Choice</th></tr></thead>
+                            <tbody>
+                                <tr><td>Architecture</td><td>MLP with two hidden layers of <b>64 and 32</b> neurons</td></tr>
+                                <tr><td>Hidden activation</td><td><b>ReLU</b></td></tr>
+                                <tr><td>Output layer</td><td>Task A: 4 linear neurons (average, minimum, maximum temperature and rainfall at once). Task B: 1 <b>sigmoid</b> neuron giving the probability of rain</td></tr>
+                                <tr><td>Loss function</td><td>Task A: mean squared error. Task B: binary cross-entropy</td></tr>
+                                <tr><td>Regularization</td><td><b>L2</b> weight penalty (1e-3) on both hidden layers</td></tr>
+                                <tr><td>Optimizer</td><td><b>Adam</b> (learning rate 0.001), mini-batches of 32</td></tr>
+                                <tr><td>Training control</td><td><b>Early stopping</b> on validation loss (patience 15, best weights restored). Training stopped after 21 epochs (Task A) and 17 epochs (Task B)</td></tr>
+                                <tr><td>Class imbalance (Task B)</td><td>Class weights (1.04 for no-rain, 0.96 for rain); a day is predicted as rain when the probability is at least 0.5</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>4. How the Notebook Works &ndash; Step by Step</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Step</th><th>What it does</th></tr></thead>
+                            <tbody>
+                                <tr><td>Load the dataset</td><td>Reads the Excel file and prints the data types and the count of missing values.</td></tr>
+                                <tr><td>Clean the data</td><td>Sorts by station and date, fills temperature gaps within each station, removes rows with missing rainfall and creates the rain / no-rain label.</td></tr>
+                                <tr><td>Build the input features</td><td>Turns each date and station into year, season (sine and cosine) and one-hot station columns. The same function is reused for training and for new predictions.</td></tr>
+                                <tr><td>Split and scale</td><td>Splits the data by time into training, validation and test sets and scales the inputs and targets using training data only.</td></tr>
+                                <tr><td>Build the ANN</td><td>One function creates the 64 &rarr; 32 network with ReLU, L2 regularization, the Adam optimizer and early stopping.</td></tr>
+                                <tr><td>Task A: temperature and rainfall</td><td>Trains the regression ANN and Linear Regression on the same inputs and reports R&sup2;, MAE and RMSE separately for each of the four targets on the test set.</td></tr>
+                                <tr><td>Task B: rain or no rain</td><td>Trains the classifier ANN and Logistic Regression and reports accuracy, precision, recall, F1-score and AUC on the test set.</td></tr>
+                                <tr><td>Plots</td><td>Training curves of both ANNs, actual vs predicted values for every target, and the confusion matrices and ROC curves for rain / no rain.</td></tr>
+                                <tr><td>Prediction function</td><td><code>predict_weather(date, station)</code> returns the four predicted values, the rain probability and a Rain / No rain forecast, and shows the actual values too when that date exists in the data.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 -->
+            <div class="info-box">
+                <div class="info-header" onclick="toggleSection(this)">
+                    <span>5. Results &amp; Key Findings</span>
+                    <span class="plus">+</span>
+                </div>
+                <div class="info-content">
+                    <h4>Task A &ndash; Temperature and rainfall (test set)</h4>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Target</th><th>Model</th><th>R&sup2;</th><th>MAE</th><th>RMSE</th></tr></thead>
+                            <tbody>
+                                <tr><td>Average temperature</td><td>Linear Regression</td><td>0.612</td><td>1.590</td><td>2.021</td></tr>
+                                <tr class="hl"><td>Average temperature</td><td>ANN</td><td>0.792</td><td>1.172</td><td>1.481</td></tr>
+                                <tr><td>Minimum temperature</td><td>Linear Regression</td><td>0.681</td><td>1.540</td><td>1.949</td></tr>
+                                <tr class="hl"><td>Minimum temperature</td><td>ANN</td><td>0.781</td><td>1.270</td><td>1.616</td></tr>
+                                <tr><td>Maximum temperature</td><td>Linear Regression</td><td>0.513</td><td>2.087</td><td>2.648</td></tr>
+                                <tr class="hl"><td>Maximum temperature</td><td>ANN</td><td>0.732</td><td>1.537</td><td>1.963</td></tr>
+                                <tr><td>Rainfall (mm)</td><td>Linear Regression</td><td>0.082</td><td>3.643</td><td>8.554</td></tr>
+                                <tr class="hl"><td>Rainfall (mm)</td><td>ANN</td><td>0.104</td><td>3.617</td><td>8.450</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="note">MAE and RMSE are in &deg;C for the temperatures and in mm for rainfall.</p>
+
+                    <h4>Task B &ndash; Rain or no rain (test set)</h4>
+                    <div class="info-table-wrap">
+                        <table class="info-table">
+                            <thead><tr><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC</th></tr></thead>
+                            <tbody>
+                                <tr><td>Logistic Regression</td><td>0.778</td><td>0.715</td><td>0.718</td><td>0.717</td><td>0.839</td></tr>
+                                <tr class="hl"><td>ANN</td><td>0.780</td><td>0.717</td><td>0.725</td><td>0.721</td><td>0.842</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h4>Key findings</h4>
+                    <ul>
+                        <li><b>Temperature:</b> the ANN is clearly better than Linear Regression. R&sup2; rises from 0.612 to 0.792 (average), 0.681 to 0.781 (minimum) and 0.513 to 0.732 (maximum), and the average error falls by about 0.3&ndash;0.55&nbsp;&deg;C. The ANN follows the seasonal pattern better than a straight-line model.</li>
+                        <li><b>Rainfall amount:</b> both models do poorly (R&sup2; about 0.1). They predict only small values, mostly below about 10 mm, while actual daily rainfall reaches over 200 mm. The date and the station alone cannot tell how heavy a rainfall will be; inputs such as humidity, pressure and the previous day's rainfall would be needed.</li>
+                        <li><b>Rain or no rain:</b> the ANN and Logistic Regression perform almost the same (accuracy 0.780 vs 0.778, AUC 0.842 vs 0.839). The difference is too small to call the ANN better. Both are about 78 % accurate, compared with about 53 % if the model always predicted &ldquo;no rain&rdquo;.</li>
+                        <li><b>Extreme days:</b> both models tend to under-predict the hottest days, because their predictions are pulled toward typical values.</li>
+                        <li><b>Early stopping:</b> in the regression ANN the validation loss was lowest after about 5 epochs and then slowly rose while the training loss kept falling, so the best weights were restored. In the classifier the validation loss was best after only the first two epochs.</li>
+                    </ul>
+
+                    <h4>Training curves</h4>
+                    <img src="project2/weather_training_curves.webp" alt="Training and validation loss curves of the regression ANN and the rain classifier ANN" loading="lazy">
+                    <h4>Actual vs predicted values</h4>
+                    <img src="project2/weather_actual_vs_predicted.webp" alt="Actual versus predicted average, minimum and maximum temperature and rainfall for Linear Regression and the ANN" loading="lazy">
+                    <p class="note">Points on the dashed line are perfect predictions. Orange = ANN, blue = Linear Regression.</p>
+                </div>
+            </div>
+
             <div class="resources">
                 <h3>📚 Project Resources</h3>
                 <div class="resource-buttons">
-                    <a class="resource-btn" download="weather_prediction.py" href="project2/weather_prediction.py">📥 Download Python Code</a>
+                    <a class="resource-btn" download="weather_prediction.ipynb" href="project2/weather_prediction.ipynb">📥 Download Python Code (Notebook)</a>
                     <a class="resource-btn" download="weather data set.xlsx" href="project2/weather_data_set.xlsx">📊 Download Dataset</a>
                 </div>
             </div>
