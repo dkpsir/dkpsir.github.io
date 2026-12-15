@@ -460,11 +460,10 @@ fetch('/python-bar.html')
     console.error(error);
   });
 
-// All 13 Practice Programs (Manual Pages 33–35)
+// All 13 Practice Programs (Topic names only, no page numbers)
 const PROGRAMS = [
   {
     id: 1,
-    group: "Page 33 — Variables & Operators",
     title: "1. Variables & Type Casting",
     desc: "Converts string 'price' to int using int(), adds tax, and prints Total Amount.",
     inputs: [
@@ -501,7 +500,6 @@ const PROGRAMS = [
   },
   {
     id: 2,
-    group: "Page 33 — Variables & Operators",
     title: "2. Multiple Assignment & Swapping",
     desc: "Assigns x and y in one line and swaps their values without a temporary variable.",
     inputs: [
@@ -535,7 +533,6 @@ const PROGRAMS = [
   },
   {
     id: 3,
-    group: "Page 33 — Variables & Operators",
     title: "3. Arithmetic Operators (Floor & Power)",
     desc: "Uses // for floor division (discards decimal part) and ** for exponentiation.",
     inputs: [
@@ -571,7 +568,6 @@ const PROGRAMS = [
   },
   {
     id: 4,
-    group: "Page 33 — Variables & Operators",
     title: "4. Assignment Operators (+= and *=)",
     desc: "Uses compound assignment operators += and *= to update score in place.",
     inputs: [
@@ -606,7 +602,6 @@ const PROGRAMS = [
   },
   {
     id: 5,
-    group: "Page 33 — Variables & Operators",
     title: "5. Comparison & Logical Operators",
     desc: "Checks if age >= 18 and citizen is True using logical 'and'.",
     inputs: [
@@ -642,7 +637,6 @@ const PROGRAMS = [
   },
   {
     id: 6,
-    group: "Page 33 — Variables & Operators",
     title: "6. Membership Operators (in / not in)",
     desc: "Checks whether specified items exist inside a Python list.",
     inputs: [],
@@ -664,7 +658,6 @@ const PROGRAMS = [
   },
   {
     id: 7,
-    group: "Page 34 — Conditionals & Loops",
     title: "7. Nested if-else Statement",
     desc: "Tests whether num is positive first, then checks even vs. odd inside the nested block.",
     inputs: [
@@ -716,7 +709,6 @@ const PROGRAMS = [
   },
   {
     id: 8,
-    group: "Page 34 — Conditionals & Loops",
     title: "8. Ternary Conditional Expression",
     desc: "Uses a single-line if-else expression to assign 'Hot' or 'Pleasant'.",
     inputs: [
@@ -747,7 +739,6 @@ const PROGRAMS = [
   },
   {
     id: 9,
-    group: "Page 34 — Conditionals & Loops",
     title: "9. for Loop with List & Accumulator",
     desc: "Iterates over each item in 'prices' and accumulates the sum into 'total'.",
     inputs: [],
@@ -776,7 +767,6 @@ const PROGRAMS = [
   },
   {
     id: 10,
-    group: "Page 34 — Conditionals & Loops",
     title: "10. for Loop with Multiplication Table",
     desc: "Uses range(1, 4) to loop from 1 to 3 and prints the multiplication table.",
     inputs: [
@@ -807,7 +797,6 @@ const PROGRAMS = [
   },
   {
     id: 11,
-    group: "Page 34 — Conditionals & Loops",
     title: "11. while Loop (Sum of Digits)",
     desc: "Extracts last digit with % 10, adds to digit_sum, and removes last digit with //= 10.",
     inputs: [
@@ -855,7 +844,6 @@ const PROGRAMS = [
   },
   {
     id: 12,
-    group: "Page 35 — Loop Control & for-else",
     title: "12. Loop Control (break & continue)",
     desc: "Skips even numbers using 'continue' and stops the loop when i == 5 using 'break'.",
     inputs: [],
@@ -890,7 +878,6 @@ const PROGRAMS = [
   },
   {
     id: 13,
-    group: "Page 35 — Loop Control & for-else",
     title: "13. for-else Statement",
     desc: "Executes the loop's 'else' block only if the loop finishes normally without hitting 'break'.",
     inputs: [
@@ -947,18 +934,11 @@ let idx = 0;
 
 function initDropdown() {
   const sel = document.getElementById("progSelect");
-  const groups = {};
   PROGRAMS.forEach((p, index) => {
-    if (!groups[p.group]) {
-      const og = document.createElement("optgroup");
-      og.label = p.group;
-      groups[p.group] = og;
-      sel.appendChild(og);
-    }
     const opt = document.createElement("option");
     opt.value = index;
     opt.textContent = p.title;
-    groups[p.group].appendChild(opt);
+    sel.appendChild(opt);
   });
   loadProgram();
 }
