@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Python & Mechanical Learning Portal | D. Kiran Prasad</title>
+<title>Python &amp; Mechanical Learning Portal | D. Kiran Prasad</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -219,6 +219,73 @@ nav a:hover{text-decoration:underline}
 .exp-link.flow { color: #6b4ea1; background: #f3effa; }
 .exp-link.visual { color: var(--green); background: var(--green-bg); }
 .exp-link:hover { filter: brightness(0.95); }
+
+/* ---------- TAB 3: AI & ML LAB (ME) ---------- */
+.aiml-section {
+    margin-bottom: 24px;
+}
+
+.aiml-heading {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 10px;
+    padding: 13px 18px;
+    margin-bottom: 14px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.aiml-about {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--blue);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    font-size: 16px;
+    text-align: justify;
+}
+
+.aiml-prep-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.aiml-expt-title {
+    display: block;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.aiml-expt-aim {
+    display: block;
+    color: #4f6275;
+    font-style: italic;
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+
+.aiml-vis-cell {
+    text-align: center;
+}
+
+.aiml-status {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-style: italic;
+    color: var(--muted);
+}
 
 /* ---------- FOOTER ---------- */
 footer {
@@ -619,6 +686,186 @@ footer {
         </div>
     </section>
 
+    <!-- ========================================================= -->
+    <!-- TAB 3: AI & ML LAB (ME) -->
+    <!-- ========================================================= -->
+    <section id="aimlTab" class="tab-page">
+
+        <!-- About the Lab -->
+        <div class="aiml-section">
+            <div class="aiml-heading">About the Lab</div>
+            <div class="aiml-about">
+                This Artificial Intelligence and Machine Learning Laboratory is designed for III B.Tech – II Sem Mechanical Engineering students at Seshadri Rao Gudlavalleru Engineering College (2026–27). It builds practical programming skills across core Python libraries—including NumPy, Pandas, Matplotlib, Seaborn, and TensorFlow—as well as data preprocessing and cleaning. Students progress from classical supervised models like linear regression, logistic regression, decision trees, and Naïve Bayes to core machine learning techniques such as Support Vector Machines. The later experiments move into neural networks, covering artificial neural networks, convolutional neural networks, recurrent neural networks, and auto-encoders. Each experiment maps to course outcomes and program outcomes to connect algorithmic theory with hands-on implementation. Practice fundamentals and sample viva questions further support lab preparation and conceptual clarity.
+            </div>
+        </div>
+
+        <!-- Experiment 0 -->
+        <div class="aiml-section">
+            <div class="aiml-heading">Experiment 0: Python Fundamentals Practice</div>
+            <div class="aiml-prep-card">
+                <div>
+                    <span class="aiml-expt-title">Variables, Operators &amp; Control Statements</span>
+                    <span class="aiml-expt-aim">Step-by-step line-by-line practice visualiser covering type casting, swapping, operators, conditionals, loops, break/continue, and for-else.</span>
+                </div>
+                <div class="aiml-vis-cell">
+                    <a class="btn-link btn-visual" href="visualisers/expt0_visualiser.html">Click Here</a>
+                    <span class="aiml-status">Will be updated</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experiments 1 to 12 Table -->
+        <div class="aiml-section">
+            <div class="aiml-heading">Lab Experiments &amp; Visualisers</div>
+            <div class="table-container">
+                <table class="concepts-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 12%;">Expt No.</th>
+                            <th style="width: 66%;">Title of Experiment &amp; Brief Aim</th>
+                            <th style="width: 22%; text-align: center;">Visualiser</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="topic-name">Expt 1</td>
+                            <td>
+                                <span class="aiml-expt-title">Learning of Python libraries – NumPy, Pandas, Matplotlib, Seaborn &amp; TensorFlow</span>
+                                <span class="aiml-expt-aim">Introduces core Python data and ML libraries and performs array arithmetic, statistics, and basic plotting.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt1_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 2</td>
+                            <td>
+                                <span class="aiml-expt-title">Numerical examples on Python libraries</span>
+                                <span class="aiml-expt-aim">Creates tensors of different ranks and performs element-wise operations and activation functions in TensorFlow.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt2_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 3</td>
+                            <td>
+                                <span class="aiml-expt-title">Data Pre-processing and data cleaning using Python</span>
+                                <span class="aiml-expt-aim">Loads CSV data, replaces missing/NaN entries, adds records, computes totals and percentage shares, and plots charts.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt3_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 4</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for Linear regression</span>
+                                <span class="aiml-expt-aim">Fits a straight-line regression model between independent and dependent variables and inspects slope, intercept, and fit plot.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt4_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 5</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for Logistic regression</span>
+                                <span class="aiml-expt-aim">Trains a classification model on digit data using train-test splitting and evaluates prediction accuracy.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt5_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 6</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program to build a Decision tree</span>
+                                <span class="aiml-expt-aim">Builds and visualizes a tree classifier on categorical weather data to predict play decisions.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt6_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 7</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program to build a Naïve Bayes classifier</span>
+                                <span class="aiml-expt-aim">Applies probabilistic classification using Bayes' theorem to predict outcomes from weather conditions.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt7_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 8</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for SVM</span>
+                                <span class="aiml-expt-aim">Implements a Support Vector Machine classifier to separate classes using hyperplanes, margins, and kernels.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt8_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 9</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for ANN</span>
+                                <span class="aiml-expt-aim">Builds and trains a feed-forward multi-layer perceptron with ReLU and softmax layers for MNIST digit classification.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt9_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 10</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for CNN</span>
+                                <span class="aiml-expt-aim">Constructs a convolutional neural network with Conv2D, pooling, and dense layers to classify MNIST digits and plot metrics.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt10_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 11</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for RNN</span>
+                                <span class="aiml-expt-aim">Uses word embeddings, sequence padding, and an LSTM network for IMDB movie review sentiment classification.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt11_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="topic-name">Expt 12</td>
+                            <td>
+                                <span class="aiml-expt-title">Write a program for Auto-encoder</span>
+                                <span class="aiml-expt-aim">Designs an encoder-decoder neural network to compress data into a latent bottleneck and reconstruct inputs.</span>
+                            </td>
+                            <td class="aiml-vis-cell">
+                                <a class="btn-link btn-visual" href="visualisers/expt12_visualiser.html">Click Here</a>
+                                <span class="aiml-status">Will be updated</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
 </main>
 
 <!-- FOOTER -->
@@ -645,24 +892,25 @@ fetch('/python-bar.html')
         const placeholder = document.getElementById('python-bar-placeholder');
         placeholder.innerHTML = data;
 
-        // The existing python-bar.html uses links pointing to /python/index.html.
-        // Intercept those links and switch the in-page sections instead of reloading.
+        // Intercept tab clicks and switch in-page sections instead of reloading
         placeholder.querySelectorAll('.main-tab').forEach(function(tab) {
             tab.addEventListener('click', function(event) {
                 event.preventDefault();
                 const label = (tab.textContent || '').toLowerCase();
-                const targetId = label.includes('mechanical')
-                    ? 'mechanicalTab'
-                    : 'pythonTab';
+                let targetId = 'pythonTab';
+                if (label.includes('ai&ml') || label.includes('ai & ml') || label.includes('aiml')) {
+                    targetId = 'aimlTab';
+                } else if (label.includes('mechanical')) {
+                    targetId = 'mechanicalTab';
+                }
                 showTab(targetId, tab);
-                history.replaceState(null, '', targetId === 'mechanicalTab'
-                    ? '#mechanicalTab' : '#pythonTab');
+                history.replaceState(null, '', '#' + targetId);
             });
         });
 
-        // Restore the selected tab when a hash is present.
+        // Restore the selected tab when a hash is present
         const requestedTab = window.location.hash.substring(1);
-        if (requestedTab === 'mechanicalTab' || requestedTab === 'pythonTab') {
+        if (requestedTab === 'mechanicalTab' || requestedTab === 'pythonTab' || requestedTab === 'aimlTab') {
             showTab(requestedTab);
         } else {
             showTab('pythonTab');
@@ -679,8 +927,19 @@ function showTab(tabId, button){
     });
 
     document.querySelectorAll('#python-bar-placeholder .main-tab').forEach(function(tab) {
-        const isMechanical = (tab.textContent || '').toLowerCase().includes('mechanical');
-        const isActive = tabId === 'mechanicalTab' ? isMechanical : !isMechanical;
+        const label = (tab.textContent || '').toLowerCase();
+        const isAiml = label.includes('ai&ml') || label.includes('ai & ml') || label.includes('aiml');
+        const isMechanical = !isAiml && label.includes('mechanical');
+
+        let isActive = false;
+        if (tabId === 'aimlTab') {
+            isActive = isAiml;
+        } else if (tabId === 'mechanicalTab') {
+            isActive = isMechanical;
+        } else {
+            isActive = !isAiml && !isMechanical;
+        }
+
         tab.classList.toggle('active', isActive);
         tab.style.background = isActive ? '#0b3c75' : '#e0e8f0';
         tab.style.color = isActive ? '#fff' : '#0b3c75';
@@ -690,9 +949,13 @@ function showTab(tabId, button){
 
     const bannerTitle = document.querySelector('#python-bar-placeholder .page-title-banner h2');
     if (bannerTitle) {
-        bannerTitle.textContent = tabId === 'mechanicalTab'
-            ? 'MECHANICAL ENGINEERING EXPERIMENTS'
-            : 'CONCEPTS OF PYTHON AND VISUALISERS';
+        if (tabId === 'aimlTab') {
+            bannerTitle.textContent = 'ARTIFICIAL INTELLIGENCE & MACHINE LEARNING LAB (ME)';
+        } else if (tabId === 'mechanicalTab') {
+            bannerTitle.textContent = 'MECHANICAL ENGINEERING EXPERIMENTS';
+        } else {
+            bannerTitle.textContent = 'CONCEPTS OF PYTHON AND VISUALISERS';
+        }
     }
 }
 </script>
