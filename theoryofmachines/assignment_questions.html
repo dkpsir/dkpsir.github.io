@@ -1,0 +1,172 @@
+import os, re
+
+# Read the previous HTML file UNIT_1_Mechanisms_QA-v3.html
+with open("UNIT_1_Mechanisms_QA-v3.html", "r", encoding="utf-8") as f:
+    html = f.read()
+
+# 1. Update theory question 3(b) equations block
+old_3b_eq = """        <div class="eq-block">
+          <div class="eq-row">
+            cos<span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span>
+            <span>=</span>
+            <span class="frac"><span class="num">CB<sub>1</sub></span><span class="den">AC</span></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span>Time Ratio =</span>
+            <span class="frac"><span class="num">&beta;</span><span class="den">&alpha;</span></span>
+            <span>=</span>
+            <span class="frac"><span class="num">360&deg; &minus; &alpha;</span><span class="den">&alpha;</span></span>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <span>Stroke Length = 2 &times; QP<sub>1</sub> = 2 &times; AP &times;</span>
+            <span class="frac"><span class="num">CB</span><span class="den">AC</span></span>
+          </div>
+        </div>"""
+
+new_3b_eq = """        <div class="eq-block">
+          <div class="eq-row"><strong>1.</strong>&nbsp; &alpha; = Crank rotation angle corresponding to return stroke</div>
+          <div class="eq-row"><strong>2.</strong>&nbsp; &beta; = Crank rotation angle corresponding to forward / cutting stroke</div>
+          <div class="eq-row">
+            <strong>3.</strong>&nbsp; sin<span style="font-size:1.35em;">(</span>90&deg; &minus; <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span><span style="font-size:1.35em;">)</span>
+            <span>=</span>
+            <span class="frac"><span class="num">Crank Length</span><span class="den">Length of fixed link</span></span>
+          </div>
+          <div class="eq-row">
+            <strong>4.</strong>&nbsp;
+            <span class="frac"><span class="num">Time of cutting stroke</span><span class="den">Time of return stroke</span></span>
+            <span>=</span>
+            <span class="frac"><span class="num">&beta;</span><span class="den">&alpha;</span></span>
+            <span>=</span>
+            <span class="frac"><span class="num">360&deg; &minus; &alpha;</span><span class="den">&alpha;</span></span>
+          </div>
+          <div class="eq-row">
+            <strong>5.</strong>&nbsp; sin<span style="font-size:1.35em;">(</span>90&deg; &minus; <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span><span style="font-size:1.35em;">)</span>
+            <span>=</span>
+            <span class="frac"><span class="num">Stroke Length</span><span class="den">2 &middot; Slotted Lever Length</span></span>
+          </div>
+        </div>"""
+
+assert old_3b_eq in html, "Could not find old 3(b) equation block!"
+html = html.replace(old_3b_eq, new_3b_eq)
+
+# 2. Update numerical 4(a) calculation steps to use those exact equations
+old_4a_calc = """        <div class="calc-step">
+          <p><strong>1. Return (idle) stroke angle (&alpha;):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              cos<span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">CB</span><span class="den">AC</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">80</span><span class="den">220</span></span>
+              <span>= 0.363636</span>
+            </div>
+            <div class="eq-row">
+              <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span>
+              <span>= cos<sup>&minus;1</sup>(0.363636) = 68.6763&deg;</span>
+              <span>&nbsp;&rArr;&nbsp;</span>
+              <strong>&alpha; = 2 &times; 68.6763&deg; = 137.35&deg;</strong>
+            </div>
+          </div>
+
+          <p><strong>2. Cutting (forward) stroke angle (&beta;):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              &beta; = 360&deg; &minus; &alpha; = 360&deg; &minus; 137.35&deg; = <strong>222.65&deg;</strong>
+            </div>
+          </div>
+
+          <p><strong>3. Ratio of time taken (Cutting to Idle stroke):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              <span class="frac"><span class="num">t<sub>cutting</sub></span><span class="den">t<sub>idle</sub></span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">&beta;</span><span class="den">&alpha;</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">222.6474&deg;</span><span class="den">137.3526&deg;</span></span>
+              <span>= <strong>1.621</strong></span>
+            </div>
+          </div>
+
+          <p><strong>4. Effective stroke length:</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              Stroke Length = 2 &times; AP &times;
+              <span class="frac"><span class="num">CB</span><span class="den">AC</span></span>
+              <span>= 2 &times; 510 &times;</span>
+              <span class="frac"><span class="num">80</span><span class="den">220</span></span>
+              <span>= <strong>370.91 mm</strong></span>
+            </div>
+          </div>
+        </div>"""
+
+new_4a_calc = """        <div class="calc-step">
+          <p><strong>1. Return (idle) stroke angle (&alpha;):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              sin<span style="font-size:1.35em;">(</span>90&deg; &minus; <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span><span style="font-size:1.35em;">)</span>
+              <span>=</span>
+              <span class="frac"><span class="num">Crank Length</span><span class="den">Length of fixed link</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">80</span><span class="den">220</span></span>
+              <span>= 0.363636</span>
+            </div>
+            <div class="eq-row">
+              90&deg; &minus; <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span>
+              <span>= sin<sup>&minus;1</sup>(0.363636) = 21.3237&deg;</span>
+            </div>
+            <div class="eq-row">
+              <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span>
+              <span>= 90&deg; &minus; 21.3237&deg; = 68.6763&deg;</span>
+              <span>&nbsp;&rArr;&nbsp;</span>
+              <strong>&alpha; = 2 &times; 68.6763&deg; = 137.35&deg;</strong>
+            </div>
+          </div>
+
+          <p><strong>2. Cutting (forward) stroke angle (&beta;):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              &beta; = 360&deg; &minus; &alpha; = 360&deg; &minus; 137.35&deg; = <strong>222.65&deg;</strong>
+            </div>
+          </div>
+
+          <p><strong>3. Ratio of time taken (Cutting to Return / Idle stroke):</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              <span class="frac"><span class="num">Time of cutting stroke</span><span class="den">Time of return stroke</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">&beta;</span><span class="den">&alpha;</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">360&deg; &minus; &alpha;</span><span class="den">&alpha;</span></span>
+              <span>=</span>
+              <span class="frac"><span class="num">222.6474&deg;</span><span class="den">137.3526&deg;</span></span>
+              <span>= <strong>1.621</strong></span>
+            </div>
+          </div>
+
+          <p><strong>4. Effective stroke length:</strong></p>
+          <div class="eq-block">
+            <div class="eq-row">
+              sin<span style="font-size:1.35em;">(</span>90&deg; &minus; <span class="frac"><span class="num">&alpha;</span><span class="den">2</span></span><span style="font-size:1.35em;">)</span>
+              <span>=</span>
+              <span class="frac"><span class="num">Stroke Length</span><span class="den">2 &middot; Slotted Lever Length</span></span>
+            </div>
+            <div class="eq-row">
+              sin(90&deg; &minus; 68.6763&deg;) =
+              <span class="frac"><span class="num">Stroke Length</span><span class="den">2 &times; 510</span></span>
+              <span>&nbsp;&rArr;&nbsp;</span>
+              0.363636 =
+              <span class="frac"><span class="num">Stroke Length</span><span class="den">1020</span></span>
+            </div>
+            <div class="eq-row">
+              Stroke Length = 0.363636 &times; 1020 = <strong>370.91 mm</strong>
+            </div>
+          </div>
+        </div>"""
+
+assert old_4a_calc in html, "Could not find old 4(a) calculation block!"
+html = html.replace(old_4a_calc, new_4a_calc)
+
+out_path = "UNIT_1_Mechanisms_QA-v4.html"
+with open(out_path, "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Saved:", out_path, f"({os.path.getsize(out_path)/1024:.1f} KB)")
