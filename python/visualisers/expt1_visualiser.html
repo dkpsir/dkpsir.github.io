@@ -34,6 +34,27 @@ pre.code{margin:0;background:#1e1e1e;color:#ddd;padding:8px 10px;border-radius:6
 .badge-var{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
 .badge-block{background:#e0f2fe;color:#0369a1;border:1px solid #38bdf8}
 .step-counter{font-size:12px;color:#475569;font-weight:600;background:#e2e8f0;padding:2px 8px;border-radius:12px}
+
+/* ---------- PRACTICE GUARDS: DISABLE SELECTION & PRINT ---------- */
+.container{
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+  user-select:none;
+}
+.container input,
+.container select,
+.container textarea{
+  -webkit-user-select:text;
+  -moz-user-select:text;
+  -ms-user-select:text;
+  user-select:text;
+}
+@media print{
+  body{
+    display:none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -486,6 +507,66 @@ function nextStep() {
     programSelect.disabled = false;
   }
 }
+
+// ==================== COPY, PRINT & CONTEXT MENU DETERRENTS ====================
+(function enablePracticeGuard() {
+  let noticeTimer = null;
+
+  function showGuardNotice(msg) {
+    if (!explanation) return;
+    const savedHtml = explanation.innerHTML;
+    explanation.textContent = msg;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => {
+      const prog = programs[currentProgKey];
+      if (stepIndex > 0 && stepIndex <= prog.steps.length) {
+        explanation.innerHTML = prog.steps[stepIndex - 1].exp;
+      } else {
+        explanation.innerHTML = `<b>${prog.title}:</b> Click <b>Start</b>, then step through using <b>Next Step →</b>.`;
+      }
+    }, 2200);
+  }
+
+  function isEditableTarget(el) {
+    return el && el.closest && el.closest("input, textarea, select");
+  }
+
+  document.addEventListener("copy", function(e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    showGuardNotice("Copying is disabled during practice — type the code manually.");
+  });
+
+  document.addEventListener("cut", function(e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    showGuardNotice("Cutting is disabled during practice.");
+  });
+
+  document.addEventListener("contextmenu", function(e) {
+    if (isEditableTarget(e.target)) return;
+    e.preventDefault();
+    showGuardNotice("Right-click menu is disabled during practice.");
+  });
+
+  document.addEventListener("keydown", function(e) {
+    const key = (e.key || "").toLowerCase();
+    const mod = e.ctrlKey || e.metaKey;
+
+    if (mod && (key === "p" || key === "s")) {
+      e.preventDefault();
+      showGuardNotice(key === "p"
+        ? "Printing (Ctrl+P) is disabled during practice."
+        : "Saving page (Ctrl+S) is disabled during practice.");
+      return;
+    }
+
+    if (mod && (key === "c" || key === "x") && !isEditableTarget(e.target)) {
+      e.preventDefault();
+      showGuardNotice("Keyboard copy/cut is disabled — type the code manually.");
+    }
+  });
+})();
 
 programSelect.addEventListener("change", reset);
 startBtn.addEventListener("click", start);
