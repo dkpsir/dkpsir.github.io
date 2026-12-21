@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Experiment 1 - Python Libraries Visualizer</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100vh;overflow:hidden;background:#eef4f9;color:#111;font-family:Arial,sans-serif;font-size:14px}
+.container{display:grid;grid-template-columns:1.05fr 1fr;gap:12px;height:100vh;padding:10px;max-width:100%}
+.panel{background:#fff;border-radius:8px;padding:10px;box-shadow:0 1px 6px rgba(0,0,0,.08);display:flex;flex-direction:column;height:calc(100vh - 20px);overflow:hidden}
+h2{color:#0b4f86;font-size:16px;margin-bottom:6px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
+.controls{background:#f8fafc;border:1px solid #ccd8e2;border-radius:6px;padding:6px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+button{padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer;border-radius:4px;border:1px solid #0b4f86;background:#0b4f86;color:#fff;transition:background .15s}
+button:hover{background:#093e6a}
+button:disabled{opacity:.45;cursor:not-allowed;background:#718096;border-color:#718096}
+select{padding:4px 8px;font-size:12.5px;border-radius:4px;border:1px solid #ccd8e2;background:#fff;font-weight:600;color:#2d3748;flex:1;min-width:200px}
+.message{font-size:13px;margin:2px 0 6px;color:#1a365d;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.section-title{background:#0b4f86;color:#fff;padding:4px 8px;font-size:12px;font-weight:bold;border-radius:4px 4px 0 0;margin-top:4px;flex-shrink:0}
+.box-content{background:#fff;border:1px solid #ccd8e2;border-top:none;padding:6px 8px;font:12.5px/1.35 Consolas,"Courier New",monospace;white-space:pre-wrap;border-radius:0 0 4px 4px}
+#varDisplay{min-height:46px;max-height:92px;overflow-y:auto;flex-shrink:0;display:flex;flex-wrap:wrap;align-items:center;gap:5px;align-content:flex-start}
+#callStackDisplay{height:32px;overflow:hidden;flex-shrink:0;display:flex;align-items:center;background:#fafafa}
+#plotContainer{display:none;flex-direction:column;flex:1;min-height:190px;background:#fff;border:1px solid #ccd8e2;border-top:none;border-radius:0 0 4px 4px;padding:4px;align-items:center;justify-content:center}
+#plotContainer.visible{display:flex}
+#sineCanvas{width:100%;height:100%;max-height:220px;background:#fff;border-radius:4px}
+#consoleOutput{flex:1;background:#111;color:#38ef7d;min-height:85px;overflow-y:auto;line-height:1.3;font-size:12.5px}
+.explanation{background:#f7fafc;border-left:4px solid #0b5d96;padding:6px 10px;margin-top:6px;font-size:12.5px;line-height:1.35;flex-shrink:0}
+pre.code{margin:0;background:#1e1e1e;color:#ddd;padding:8px 10px;border-radius:6px;font:12.5px/1.45 Consolas,"Courier New",monospace;height:100%;overflow-y:auto;white-space:pre;display:flex;flex-direction:column;gap:2px}
+.line{display:block;padding:1px 6px;border-radius:3px}
+.line-num{display:inline-block;width:24px;color:#6b7280;user-select:none;font-size:11px}
+.active{background:#ffeb3b;color:#000;font-weight:bold}
+.active .line-num{color:#444}
+.badge{display:inline-block;padding:2px 6px;font-size:11px;border-radius:3px;background:#e2e8f0;color:#1e293b;border:1px solid #cbd5e1}
+.badge-var{background:#eff6ff;color:#1e40af;border-color:#bfdbfe}
+.badge-block{background:#e0f2fe;color:#0369a1;border:1px solid #38bdf8}
+.step-counter{font-size:12px;color:#475569;font-weight:600;background:#e2e8f0;padding:2px 8px;border-radius:12px}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- LEFT PANEL: State & Output -->
+<section class="panel">
+<h2>
+  <span>Execution State & Output</span>
+  <span class="step-counter" id="stepCounter">Step 0 / 0</span>
+</h2>
+
+<div class="controls">
+  <select id="programSelect" aria-label="Select Experiment 1 Program">
+    <option value="p1a">Program 1(a): NumPy Arithmetic Operations</option>
+    <option value="p1b">Program 1(b): NumPy Statistical Analysis</option>
+    <option value="p1c">Program 1(c): Matplotlib Sine Wave Line Plot</option>
+  </select>
+  <button id="startBtn">Start</button>
+  <button id="nextBtn" disabled>Next Step →</button>
+  <button id="resetBtn">Reset</button>
+</div>
+
+<div class="message" id="message">Select a program and click Start.</div>
+
+<!-- Variable Tracker -->
+<div class="section-title">Variable State Inspector</div>
+<div class="box-content" id="varDisplay"><i>No active variables</i></div>
+
+<!-- Active Execution Block Tracker -->
+<div class="section-title">Active Library / Operation</div>
+<div class="box-content" id="callStackDisplay"><span class="badge badge-block">Global Scope</span></div>
+
+<!-- Progressive Plot Preview (Visible only for Program 1c) -->
+<div class="section-title" id="plotTitle" style="display:none;">Matplotlib Figure Preview</div>
+<div id="plotContainer">
+  <canvas id="sineCanvas"></canvas>
+</div>
+
+<!-- Standard Python Output Console -->
+<div class="section-title">Python Console Output (stdout)</div>
+<div class="box-content" id="consoleOutput"></div>
+
+<div class="explanation" id="explanation">
+  <b>Experiment 1:</b> Choose Program 1(a), 1(b), or 1(c) and click <b>Start</b> to trace line-by-line execution.
+</div>
+</section>
+
+<!-- RIGHT PANEL: Python Program Source -->
+<section class="panel">
+<h2 id="codeTitle">Python Program — Line by Line</h2>
+<pre class="code" id="codeDisplay"></pre>
+</section>
+
+</div>
+
+<script>
+// ==================== PROGRAM DEFINITIONS ====================
+const programs = {
+  p1a: {
+    title: "Program 1(a) — NumPy Arithmetic Operations",
+    code: [
+      "# Program to perform arithmetic operations on arrays using NUMPY",
+      "import numpy as np",
+      "A = np.array([1, 2, 3, 4])",
+      "B = np.array([4, 5, 6, 7])",
+      "Esum = np.add(A, B)",
+      "Ediff = np.subtract(A, B)",
+      "Emul = np.multiply(A, B)",
+      "Ediv = np.divide(A, B)",
+      "Epow = np.power(A, 2)",
+      "Emod = np.mod(B, A)",
+      "print('Elements in array-A =', A)",
+      "print('Elements in array-B =', B)",
+      "print('Sum of the arrays, Esum =', Esum)",
+      "print('Difference between the arrays, Ediff =', Ediff)",
+      "print('Element-wise Product of the arrays, Emul =', Emul)",
+      "print('Element-wise Division of A with B, Ediv =', np.round(Ediv, 2))",
+      "print('2 power of A, Epow =', Epow)",
+      "print('Remainder matrix (B%A) =', Emod)"
+    ],
+    steps: [
+      { line: 2, scope: "Library Import", msg: "Importing NumPy as alias 'np'.", exp: "<b>import numpy as np:</b> Loads the NumPy numerical computing library for multi-dimensional array operations.", vars: { np: "<module 'numpy'>" } },
+      { line: 3, scope: "Array Creation", msg: "Creating 1D NumPy array A.", exp: "<b>A = np.array([1, 2, 3, 4]):</b> Initializes a 1D integer array with 4 elements.", vars: { A: "[1 2 3 4]" } },
+      { line: 4, scope: "Array Creation", msg: "Creating 1D NumPy array B.", exp: "<b>B = np.array([4, 5, 6, 7]):</b> Initializes a second 1D integer array with 4 elements.", vars: { B: "[4 5 6 7]" } },
+      { line: 5, scope: "Element-wise Add", msg: "Computing Esum = A + B.", exp: "<b>np.add(A, B):</b> Adds corresponding elements: [1+4, 2+5, 3+6, 4+7].", vars: { Esum: "[5 7 9 11]" } },
+      { line: 6, scope: "Element-wise Subtract", msg: "Computing Ediff = A - B.", exp: "<b>np.subtract(A, B):</b> Subtracts B from A element-wise: [1-4, 2-5, 3-6, 4-7].", vars: { Ediff: "[-3 -3 -3 -3]" } },
+      { line: 7, scope: "Element-wise Multiply", msg: "Computing Emul = A * B.", exp: "<b>np.multiply(A, B):</b> Multiplies corresponding elements: [1×4, 2×5, 3×6, 4×7].", vars: { Emul: "[4 10 18 28]" } },
+      { line: 8, scope: "Element-wise Divide", msg: "Computing Ediv = A / B.", exp: "<b>np.divide(A, B):</b> Divides each element of A by B (returns floating-point values).", vars: { Ediv: "[0.25 0.4 0.5 0.5714...]" } },
+      { line: 9, scope: "Element-wise Power", msg: "Computing Epow = A ** 2.", exp: "<b>np.power(A, 2):</b> Squares every element in array A: [1², 2², 3², 4²].", vars: { Epow: "[1 4 9 16]" } },
+      { line: 10, scope: "Element-wise Modulo", msg: "Computing Emod = B % A.", exp: "<b>np.mod(B, A):</b> Computes the remainder of B divided by A: [4%1, 5%2, 6%3, 7%4].", vars: { Emod: "[0 1 0 3]" } },
+      { line: 11, scope: "Console Output", msg: "Printing array A.", exp: "<b>print(...):</b> Outputs the elements of array A to stdout.", out: "Elements in array-A = [1 2 3 4]" },
+      { line: 12, scope: "Console Output", msg: "Printing array B.", exp: "<b>print(...):</b> Outputs the elements of array B to stdout.", out: "Elements in array-B = [4 5 6 7]" },
+      { line: 13, scope: "Console Output", msg: "Printing sum array Esum.", exp: "<b>print(...):</b> Displays element-wise sum.", out: "Sum of the arrays, Esum = [5 7 9 11]" },
+      { line: 14, scope: "Console Output", msg: "Printing difference array Ediff.", exp: "<b>print(...):</b> Displays element-wise difference.", out: "Difference between the arrays, Ediff = [-3 -3 -3 -3]" },
+      { line: 15, scope: "Console Output", msg: "Printing product array Emul.", exp: "<b>print(...):</b> Displays element-wise product.", out: "Element-wise Product of the arrays, Emul = [4 10 18 28]" },
+      { line: 16, scope: "Console Output", msg: "Rounding and printing Ediv.", exp: "<b>np.round(Ediv, 2):</b> Rounds each element of Ediv to 2 decimal places before printing.", out: "Element-wise Division of A with B, Ediv = [0.25 0.4 0.5 0.57]" },
+      { line: 17, scope: "Console Output", msg: "Printing power array Epow.", exp: "<b>print(...):</b> Displays squared elements of A.", out: "2 power of A, Epow = [1 4 9 16]" },
+      { line: 18, scope: "Console Output", msg: "Printing remainder array Emod. Done!", exp: "<b>Completed:</b> All NumPy arithmetic operations finished successfully.", out: "Remainder matrix (B%A) = [0 1 0 3]" }
+    ]
+  },
+
+  p1b: {
+    title: "Program 1(b) — NumPy Statistical Analysis",
+    code: [
+      "# Program to use the NUMPY built-in functions for statistical analysis",
+      "import numpy as np",
+      "data = np.array([1, 4, 8, 7, 5, 2, 9, 3, 6, 0])",
+      "print('Data =', data)",
+      "print('Average of the data =', round(np.mean(data), 3))",
+      "print('Median of the data =', np.median(data))",
+      "print('Variance of the data =', round(np.var(data), 3))",
+      "print('Standard deviation of the data =', round(np.std(data), 3))",
+      "print('Minimum value in the array =', np.min(data))",
+      "print('maximum value in the array =', np.max(data))",
+      "print('Position of the minimum value =', np.argmin(data))",
+      "print('Position of the maximum value =', np.argmax(data))",
+      "print('Cumulative sum of the array =', np.cumsum(data))",
+      "print('Cumulative product of the array =', np.cumprod(data))",
+      "print('Sorted array =', np.sort(data))",
+      "print('Unique values in the array =', np.unique(data))"
+    ],
+    steps: [
+      { line: 2, scope: "Library Import", msg: "Importing NumPy as alias 'np'.", exp: "<b>import numpy as np:</b> Loads NumPy for statistical analysis functions.", vars: { np: "<module 'numpy'>" } },
+      { line: 3, scope: "Array Creation", msg: "Creating array 'data' with 10 elements.", exp: "<b>data = np.array([...]):</b> Stores the dataset [1, 4, 8, 7, 5, 2, 9, 3, 6, 0] in memory.", vars: { data: "[1 4 8 7 5 2 9 3 6 0]" } },
+      { line: 4, scope: "Console Output", msg: "Printing raw dataset.", exp: "<b>print('Data =', data):</b> Displays the input NumPy array.", out: "Data = [1 4 8 7 5 2 9 3 6 0]" },
+      { line: 5, scope: "np.mean()", msg: "Calculating arithmetic average.", exp: "<b>np.mean(data):</b> Sum (45) divided by count (10) = <b>4.5</b>.", out: "Average of the data = 4.5" },
+      { line: 6, scope: "np.median()", msg: "Calculating median value.", exp: "<b>np.median(data):</b> Average of the two middle values (4 and 5) after sorting = <b>4.5</b>.", out: "Median of the data = 4.5" },
+      { line: 7, scope: "np.var()", msg: "Calculating population variance.", exp: "<b>np.var(data):</b> Mean of squared deviations from the mean = <b>8.25</b>.", out: "Variance of the data = 8.25" },
+      { line: 8, scope: "np.std()", msg: "Calculating standard deviation.", exp: "<b>np.std(data):</b> Square root of variance (√8.25) rounded to 3 decimals = <b>2.872</b>.", out: "Standard deviation of the data = 2.872" },
+      { line: 9, scope: "np.min()", msg: "Finding minimum value.", exp: "<b>np.min(data):</b> Scans the array and returns the smallest value: <b>0</b>.", out: "Minimum value in the array = 0" },
+      { line: 10, scope: "np.max()", msg: "Finding maximum value.", exp: "<b>np.max(data):</b> Scans the array and returns the largest value: <b>9</b>.", out: "maximum value in the array = 9" },
+      { line: 11, scope: "np.argmin()", msg: "Finding index of minimum value.", exp: "<b>np.argmin(data):</b> Value <code>0</code> is located at 0-based index <b>9</b>.", out: "Position of the minimum value = 9" },
+      { line: 12, scope: "np.argmax()", msg: "Finding index of maximum value.", exp: "<b>np.argmax(data):</b> Value <code>9</code> is located at 0-based index <b>6</b>.", out: "Position of the maximum value = 6" },
+      { line: 13, scope: "np.cumsum()", msg: "Computing cumulative sum.", exp: "<b>np.cumsum(data):</b> Running total of elements from index 0 to 9.", out: "Cumulative sum of the array = [1 5 13 20 25 27 36 39 45 45]" },
+      { line: 14, scope: "np.cumprod()", msg: "Computing cumulative product.", exp: "<b>np.cumprod(data):</b> Running product; becomes 0 at index 9 because the last element is 0.", out: "Cumulative product of the array = [1 4 32 224 1120 2240 20160 60480 362880 0]" },
+      { line: 15, scope: "np.sort()", msg: "Sorting array in ascending order.", exp: "<b>np.sort(data):</b> Returns a sorted copy without modifying the original <code>data</code> array.", out: "Sorted array = [0 1 2 3 4 5 6 7 8 9]" },
+      { line: 16, scope: "np.unique()", msg: "Finding unique values. Done!", exp: "<b>Completed:</b> <code>np.unique(data)</code> returns sorted distinct values in the array.", out: "Unique values in the array = [0 1 2 3 4 5 6 7 8 9]" }
+    ]
+  },
+
+  p1c: {
+    title: "Program 1(c) — Matplotlib Sine Wave Line Plot",
+    code: [
+      "# Write a program to plot a line plot using MATPLOTLIB",
+      "import matplotlib.pyplot as plt",
+      "import numpy as np",
+      "x = np.linspace(0, 10, 100)",
+      "y = np.sin(x)",
+      "plt.figure(figsize=(8, 5))",
+      "plt.plot(x, y, color='blue', linestyle='-', linewidth=2, label='Sine wave')",
+      "plt.title('Sine Wave representation')",
+      "plt.xlabel('X-axis')",
+      "plt.ylabel('Y-axis')",
+      "plt.legend()",
+      "plt.savefig('Sine Curve.jpg')",
+      "plt.show()"
+    ],
+    steps: [
+      { line: 2, scope: "Library Import", msg: "Importing Matplotlib pyplot as 'plt'.", exp: "<b>import matplotlib.pyplot as plt:</b> Loads the plotting interface for creating 2D figures.", vars: { plt: "<module 'matplotlib.pyplot'>" } },
+      { line: 3, scope: "Library Import", msg: "Importing NumPy as alias 'np'.", exp: "<b>import numpy as np:</b> Used to generate evenly spaced points and calculate sine values.", vars: { np: "<module 'numpy'>" } },
+      { line: 4, scope: "Data Generation", msg: "Generating 100 points between 0 and 10.", exp: "<b>np.linspace(0, 10, 100):</b> Creates an array of 100 evenly spaced values from 0.0 to 10.0.", vars: { x: "array([0., 0.101, ..., 10.]) (len=100)" } },
+      { line: 5, scope: "Data Generation", msg: "Computing y = sin(x).", exp: "<b>np.sin(x):</b> Applies the trigonometric sine function to each element of <code>x</code>.", vars: { y: "array([0., 0.101, ..., -0.544]) (len=100)" } },
+      { line: 6, scope: "plt.figure()", msg: "Creating a blank figure (8×5 inches).", exp: "<b>plt.figure(figsize=(8, 5)):</b> Initializes a new blank Matplotlib canvas and axes box.", plotStage: 1 },
+      { line: 7, scope: "plt.plot()", msg: "Drawing blue sine wave curve.", exp: "<b>plt.plot(x, y, ...):</b> Plots the continuous solid blue line (<code>linewidth=2</code>) connecting all 100 points.", plotStage: 2 },
+      { line: 8, scope: "plt.title()", msg: "Adding plot title.", exp: "<b>plt.title('Sine Wave representation'):</b> Places the main heading at the top of the figure.", plotStage: 3 },
+      { line: 9, scope: "plt.xlabel()", msg: "Adding X-axis label.", exp: "<b>plt.xlabel('X-axis'):</b> Labels the horizontal axis.", plotStage: 4 },
+      { line: 10, scope: "plt.ylabel()", msg: "Adding Y-axis label.", exp: "<b>plt.ylabel('Y-axis'):</b> Labels the vertical axis.", plotStage: 5 },
+      { line: 11, scope: "plt.legend()", msg: "Displaying legend box.", exp: "<b>plt.legend():</b> Renders the legend showing the <code>'Sine wave'</code> label.", plotStage: 6 },
+      { line: 12, scope: "plt.savefig()", msg: "Saving figure to 'Sine Curve.jpg'.", exp: "<b>plt.savefig('Sine Curve.jpg'):</b> Exports the current figure as a JPEG image file on disk.", out: "[File saved] 'Sine Curve.jpg' written to working directory.", plotStage: 6 },
+      { line: 13, scope: "plt.show()", msg: "Displaying final interactive plot window. Done!", exp: "<b>Completed:</b> <code>plt.show()</code> renders the completed Sine Wave figure on screen.", out: "[Display] Rendering figure: 'Sine Wave representation' (100 data points).", plotStage: 6 }
+    ]
+  }
+};
+
+// ==================== STATE & DOM ELEMENTS ====================
+let currentProgKey = "p1a";
+let stepIndex = 0;
+let variables = {};
+let stdoutBuffer = "";
+let plotStage = 0;
+
+const programSelect = document.getElementById("programSelect");
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const resetBtn = document.getElementById("resetBtn");
+const message = document.getElementById("message");
+const explanation = document.getElementById("explanation");
+const varDisplay = document.getElementById("varDisplay");
+const callStackDisplay = document.getElementById("callStackDisplay");
+const consoleOutput = document.getElementById("consoleOutput");
+const codeDisplay = document.getElementById("codeDisplay");
+const codeTitle = document.getElementById("codeTitle");
+const stepCounter = document.getElementById("stepCounter");
+const plotTitle = document.getElementById("plotTitle");
+const plotContainer = document.getElementById("plotContainer");
+const sineCanvas = document.getElementById("sineCanvas");
+
+// ==================== RENDER CODE PANEL ====================
+function renderCode(progKey) {
+  const prog = programs[progKey];
+  codeTitle.textContent = prog.title;
+  codeDisplay.innerHTML = prog.code
+    .map((line, i) => `<span id="l${i + 1}" class="line"><span class="line-num">${i + 1}</span>${escapeHtml(line)}</span>`)
+    .join("");
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function highlightLine(lineNum) {
+  document.querySelectorAll(".line").forEach(el => el.classList.remove("active"));
+  const target = document.getElementById(`l${lineNum}`);
+  if (target) {
+    target.classList.add("active");
+    target.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+}
+
+function updateVarDisplay() {
+  const entries = Object.entries(variables);
+  if (entries.length === 0) {
+    varDisplay.innerHTML = "<i>No active variables</i>";
+    return;
+  }
+  varDisplay.innerHTML = entries
+    .map(([k, v]) => `<span class="badge badge-var"><b>${k}</b> = ${escapeHtml(String(v))}</span>`)
+    .join("");
+}
+
+function updateStepCounter() {
+  const total = programs[currentProgKey].steps.length;
+  stepCounter.textContent = `Step ${stepIndex} / ${total}`;
+}
+
+// ==================== PROGRESSIVE MATPLOTLIB CANVAS ====================
+function drawSinePlot(stage) {
+  const dpr = window.devicePixelRatio || 1;
+  const rect = sineCanvas.getBoundingClientRect();
+  const w = Math.max(rect.width, 320);
+  const h = Math.max(rect.height, 180);
+  sineCanvas.width = w * dpr;
+  sineCanvas.height = h * dpr;
+
+  const ctx = sineCanvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, w, h);
+
+  if (stage === 0) {
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "12px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("Click Start and step to plt.figure() to initialize plot...", w / 2, h / 2);
+    return;
+  }
+
+  const padL = 48, padR = 18, padT = 28, padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+
+  // Background & Axes Box (Stage >= 1)
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1.2;
+  ctx.strokeRect(padL, padT, plotW, plotH);
+
+  // Subtle grid lines
+  ctx.strokeStyle = "#e2e8f0";
+  ctx.lineWidth = 0.7;
+  const yTicks = [-1.0, -0.5, 0.0, 0.5, 1.0];
+  ctx.font = "10px Arial, sans-serif";
+  ctx.fillStyle = "#334155";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+  yTicks.forEach(t => {
+    const py = padT + ((1 - t) / 2) * plotH;
+    ctx.beginPath();
+    ctx.moveTo(padL, py);
+    ctx.lineTo(padL + plotW, py);
+    ctx.stroke();
+    ctx.fillText(t.toFixed(2), padL - 6, py);
+  });
+
+  const xTicks = [0, 2, 4, 6, 8, 10];
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  xTicks.forEach(t => {
+    const px = padL + (t / 10) * plotW;
+    ctx.beginPath();
+    ctx.moveTo(px, padT);
+    ctx.lineTo(px, padT + plotH);
+    ctx.stroke();
+    ctx.fillText(String(t), px, padT + plotH + 5);
+  });
+
+  // Sine wave curve (Stage >= 2)
+  if (stage >= 2) {
+    ctx.save();
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (let i = 0; i < 100; i++) {
+      const x = (i / 99) * 10;
+      const y = Math.sin(x);
+      const px = padL + (x / 10) * plotW;
+      const py = padT + ((1 - y) / 2) * plotH;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Title (Stage >= 3)
+  if (stage >= 3) {
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "bold 12px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("Sine Wave representation", padL + plotW / 2, padT - 8);
+  }
+
+  // X-axis label (Stage >= 4)
+  if (stage >= 4) {
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "11px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("X-axis", padL + plotW / 2, h - 3);
+  }
+
+  // Y-axis label (Stage >= 5)
+  if (stage >= 5) {
+    ctx.save();
+    ctx.translate(12, padT + plotH / 2);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "11px Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Y-axis", 0, 0);
+    ctx.restore();
+  }
+
+  // Legend (Stage >= 6)
+  if (stage >= 6) {
+    const legW = 92, legH = 22;
+    const lx = padL + 8, ly = padT + plotH - legH - 8;
+    ctx.fillStyle = "rgba(255,255,255,0.92)";
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.fillRect(lx, ly, legW, legH);
+    ctx.strokeRect(lx, ly, legW, legH);
+
+    ctx.strokeStyle = "blue";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(lx + 8, ly + legH / 2);
+    ctx.lineTo(lx + 26, ly + legH / 2);
+    ctx.stroke();
+
+    ctx.fillStyle = "#111";
+    ctx.font = "11px Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("Sine wave", lx + 32, ly + legH / 2);
+  }
+}
+
+// ==================== EXECUTION CONTROLS ====================
+function reset() {
+  currentProgKey = programSelect.value;
+  stepIndex = 0;
+  variables = {};
+  stdoutBuffer = "";
+  plotStage = 0;
+
+  renderCode(currentProgKey);
+  updateVarDisplay();
+  updateStepCounter();
+
+  callStackDisplay.innerHTML = `<span class="badge badge-block">Global Scope</span>`;
+  consoleOutput.textContent = "";
+  message.textContent = "Click Start to begin tracing line-by-line.";
+  explanation.innerHTML = `<b>${programs[currentProgKey].title}:</b> Click <b>Start</b>, then step through using <b>Next Step →</b>.`;
+
+  const isPlot = currentProgKey === "p1c";
+  plotTitle.style.display = isPlot ? "block" : "none";
+  plotContainer.classList.toggle("visible", isPlot);
+  if (isPlot) {
+    setTimeout(() => drawSinePlot(0), 20);
+  }
+
+  startBtn.disabled = false;
+  nextBtn.disabled = true;
+  programSelect.disabled = false;
+}
+
+function start() {
+  stepIndex = 0;
+  variables = {};
+  stdoutBuffer = "";
+  plotStage = 0;
+  consoleOutput.textContent = "";
+  updateVarDisplay();
+
+  startBtn.disabled = true;
+  nextBtn.disabled = false;
+  programSelect.disabled = true;
+
+  nextStep();
+}
+
+function nextStep() {
+  const prog = programs[currentProgKey];
+  if (stepIndex >= prog.steps.length) return;
+
+  const step = prog.steps[stepIndex];
+  highlightLine(step.line);
+
+  callStackDisplay.innerHTML = `<span class="badge badge-block">${step.scope}</span>`;
+  message.textContent = step.msg;
+  explanation.innerHTML = step.exp;
+
+  if (step.vars) {
+    Object.assign(variables, step.vars);
+    updateVarDisplay();
+  }
+
+  if (step.out) {
+    stdoutBuffer += step.out + "\n";
+    consoleOutput.textContent = stdoutBuffer;
+    consoleOutput.scrollTop = consoleOutput.scrollHeight;
+  }
+
+  if (typeof step.plotStage === "number") {
+    plotStage = step.plotStage;
+    drawSinePlot(plotStage);
+  }
+
+  stepIndex++;
+  updateStepCounter();
+
+  if (stepIndex >= prog.steps.length) {
+    nextBtn.disabled = true;
+    startBtn.disabled = false;
+    programSelect.disabled = false;
+  }
+}
+
+programSelect.addEventListener("change", reset);
+startBtn.addEventListener("click", start);
+nextBtn.addEventListener("click", nextStep);
+resetBtn.addEventListener("click", reset);
+window.addEventListener("resize", () => {
+  if (currentProgKey === "p1c") drawSinePlot(plotStage);
+});
+
+window.onload = reset;
+</script>
+</body>
+</html>
